@@ -17,17 +17,17 @@
 }
 
 .blue {
-  color: #4285f4;
+  color: var(--ink);
 }
 
 .red {
-  color: #ea4335;
+  color: var(--ink);
 }
 
 .yellow {
-  color: #fbbc05;
+  color: var(--ink);
 }
 
 .green {
-  color: #34a853;
+  color: var(--ink);
 }

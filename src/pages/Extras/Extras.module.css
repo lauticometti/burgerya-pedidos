@@ -30,8 +30,8 @@
 }
 
 .unavailableCard {
-  border-color: rgba(255, 213, 120, 0.45);
-  background: rgba(255, 213, 120, 0.08);
+  border-color: var(--ink);
+  background: var(--soft);
 }
 
 .unavailableLabel {
@@ -40,12 +40,12 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #ffd77a;
+  color: var(--ink);
 }
 
 .unavailableBtn {
-  border-color: rgba(255, 215, 122, 0.48);
-  background: rgba(255, 215, 122, 0.16);
-  color: #ffe8b8;
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
   cursor: help;
 }

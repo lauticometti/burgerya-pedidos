@@ -7,7 +7,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(17, 17, 17, 0.92);
+  background: var(--bg);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
   padding: 12px 0;

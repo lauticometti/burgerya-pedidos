@@ -22,5 +22,5 @@
 .finalTotal {
   font-size: 16px;
   font-weight: 800;
-  color: var(--y, #ffd23f);
+  color: var(--ink);
 }

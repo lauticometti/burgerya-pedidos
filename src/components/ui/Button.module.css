@@ -1,5 +1,5 @@
 ﻿.button {
-  background: #1a1a1a;
+  background: var(--bg);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -11,8 +11,7 @@
   gap: 6px;
   text-align: center;
   line-height: 1.2;
-  transition:
-    transform 0.06s ease,
+  transition: transform 0.06s ease,
     filter 0.12s ease,
     background 0.12s ease,
     border-color 0.12s ease;
@@ -31,15 +30,15 @@
 }
 
 .primary {
-  background: var(--y);
+  background: var(--ink);
   border-color: transparent;
-  color: #111;
+  color: var(--ink);
   font-weight: 700;
 }
 
 .active {
-  background: var(--y);
-  color: #111;
+  background: var(--ink);
+  color: var(--ink);
   border-color: transparent;
   font-weight: 800;
 }

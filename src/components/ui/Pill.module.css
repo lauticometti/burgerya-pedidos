@@ -2,14 +2,14 @@
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #0f0f0f;
+  background: var(--bg);
   color: var(--text);
   font-size: 13px;
 }
 
 .active {
-  background: var(--y);
-  color: #111;
+  background: var(--ink);
+  color: var(--ink);
   border-color: transparent;
   font-weight: 800;
 }

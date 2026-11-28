@@ -4,7 +4,7 @@
   gap: 18px;
   padding: 18px;
   border-radius: 18px;
-  background: radial-gradient(120% 120% at 20% 0%, #2b1b11 0%, #0d0c0b 60%);
+  background: radial-gradient(120% 120% at 20% 0%, var(--bg) 0%, var(--bg) 60%);
   position: relative;
   overflow: hidden;
 }
@@ -14,7 +14,7 @@
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffc86a;
+  color: var(--ink);
 }
 
 .heroLead {
@@ -42,9 +42,9 @@
   gap: 14px;
   padding: 14px;
   border-radius: 16px;
-  background: #111011;
-  border: 1px solid rgba(255, 214, 102, 0.08);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  box-shadow: none;
 }
 
 .cardMeta {
@@ -59,8 +59,8 @@
   width: fit-content;
   padding: 6px 8px;
   border-radius: 10px;
-  background: rgba(255, 214, 102, 0.12);
-  color: #ffd666;
+  background: var(--soft);
+  color: var(--ink);
   font-size: 12px;
   letter-spacing: 0.02em;
 }
@@ -162,8 +162,8 @@
   margin: 12px 0 32px;
   padding: 14px;
   border-radius: 14px;
-  background: #0f0f0f;
-  border: 1px solid rgba(255, 214, 102, 0.08);
+  background: var(--bg);
+  border: 1px solid var(--hair);
 }
 
 .faq h4 {

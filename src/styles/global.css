@@ -1,17 +1,23 @@
-﻿:root {
-  --bg: #0b0b0b;
-  --panel: #111;
-  --text: #f5f5f5;
-  --muted: rgba(245, 245, 245, 0.75);
-  --line: rgba(255, 255, 255, 0.12);
+:root {
+  /* Sistema blanco y negro. Sin acento: el color lo ponen las fotos. */
+  --bg: #fff;
+  --ink: #000;
+  --on-ink: #fff;
+  --text: #000;
+  --muted: #777;
+  --line: #000; /* líneas separadoras / bordes (usar con 2px) */
+  --hair: rgba(0, 0, 0, 0.14); /* bordes finos secundarios */
+  --soft: rgba(0, 0, 0, 0.05); /* fondos sutiles */
+  --panel: #fff;
 
-  --y: #ffc62a;
-  --r: #ff3131;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --tracking-tight: -0.045em;
 
   --radius: 14px;
   --gap: 12px;
 
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow: none;
+  --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
 
   --page-width: 520px;
   --page-width-lg: 640px;
@@ -43,13 +49,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
+  font-weight: 500;
 }
 
 a {
@@ -81,7 +82,7 @@ select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px #0f0f0f inset;
-  box-shadow: 0 0 0 1000px #0f0f0f inset;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  box-shadow: 0 0 0 1000px #fff inset;
   transition: background-color 9999s ease-in-out 0s;
 }

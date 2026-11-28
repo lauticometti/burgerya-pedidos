@@ -20,7 +20,7 @@
 }
 
 .error {
-  color: #ff8a8a;
+  color: var(--ink);
   font-size: 12px;
 }
 
@@ -45,9 +45,9 @@
 .select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  border: 1px solid rgba(0,0,0,0.11);
+  background: var(--soft);
+  color: var(--ink);
 }
 
 .table {
@@ -67,8 +67,8 @@
   grid-template-columns: 1.4fr 1fr 1fr 0.7fr 0.7fr 0.9fr 0.8fr 1fr;
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0,0,0,0.09);
+  background: var(--soft);
   gap: 6px;
   align-items: center;
 }

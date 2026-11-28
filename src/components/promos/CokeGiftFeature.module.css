@@ -1,20 +1,18 @@
 /* Mismo lenguaje que la card de la recomendada (BurgerDelDia): fondo negro,
    amarillo Burger Ya y Archivo Black. El rojo Coca queda solo como acento. */
 .wrapper {
-  --gift-yellow: #ffc62a;
-  --gift-red: #e41e2b;
+  --gift-yellow: #000;
+  --gift-red: #000;
   position: relative;
   overflow: hidden;
   width: min(100%, 620px);
   margin: 0 auto 26px;
   padding: 14px 16px 18px;
   border-radius: var(--radius, 14px);
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 198, 42, 0.12), transparent 60%),
-    #0d0d0d;
-  border: 1px solid rgba(255, 198, 42, 0.28);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: radial-gradient(120% 80% at 50% 0%, var(--soft), transparent 60%),
+    var(--bg);
+  border: 1px solid var(--hair);
+  box-shadow: none;
 }
 
 .eyebrow {
@@ -25,7 +23,7 @@
   letter-spacing: 0.16em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: rgba(255, 198, 42, 0.75);
+  color: var(--ink);
 }
 
 .dot {
@@ -36,8 +34,8 @@
   display: inline-block;
   padding: 2px 8px;
   border-radius: 6px;
-  background: var(--gift-yellow);
-  color: #0b0b0b;
+  background: var(--ink);
+  color: var(--ink);
   letter-spacing: 0.06em;
 }
 
@@ -75,8 +73,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--gift-yellow);
-  color: #0b0b0b;
+  background: var(--ink);
+  color: var(--ink);
   font-family: "Archivo Black", sans-serif;
   font-size: 20px;
   line-height: 1;
@@ -119,13 +117,13 @@
   line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #f5f5f5;
+  color: var(--ink);
 }
 
 .titleAccent {
   display: block;
   margin-top: 4px;
-  color: var(--gift-yellow);
+  color: var(--ink);
 }
 
 .desc {
@@ -133,7 +131,7 @@
   max-width: 34ch;
   font-size: 14px;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
 }
 
 
@@ -146,8 +144,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: 12px;
-  background: var(--gift-yellow);
-  color: #0b0b0b;
+  background: var(--ink);
+  color: var(--ink);
   font-family: "Archivo Black", sans-serif;
   font-size: 15px;
   letter-spacing: 0.04em;
@@ -165,14 +163,14 @@
 }
 
 .cta:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .footnote {
   margin: 8px 0 0;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
 }
 
 @media (min-width: 560px) {

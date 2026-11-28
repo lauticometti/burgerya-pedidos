@@ -4,6 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { CartProvider } from "./store/CartProvider.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-900.css";
 import "./styles/global.css";
 
 const baseUrl = import.meta.env.BASE_URL;

@@ -55,12 +55,12 @@
 }
 
 .savingsPositive {
-  color: var(--y);
+  color: var(--ink);
   font-weight: 800;
 }
 
 .savingsNegative {
-  color: #ff8f8f;
+  color: var(--ink);
   font-weight: 800;
 }
 
@@ -126,9 +126,9 @@
 }
 
 .pickUnavailable {
-  border-color: rgba(255, 213, 120, 0.45);
-  background: rgba(255, 213, 120, 0.1);
-  color: #ffe5ad;
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
 }
 
 .picksWrap {
@@ -165,8 +165,8 @@
 .pickRemove {
   appearance: none;
   border: none;
-  background: rgba(0, 0, 0, 0.45);
-  color: #0a0a0a;
+  background: rgba(0,0,0,0.45);
+  color: var(--ink);
   width: 16px;
   height: 16px;
   border-radius: 999px;
@@ -181,7 +181,7 @@
 }
 
 .pickRemove:hover {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0,0,0,0.6);
 }
 
 .pickRemove:focus-visible {

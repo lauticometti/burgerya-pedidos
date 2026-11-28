@@ -3,7 +3,7 @@
   height: 24px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #1a1a1a;
+  background: var(--bg);
   color: var(--text);
   font-size: 14px;
   font-weight: 700;
@@ -13,8 +13,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition:
-    transform 0.08s ease,
+  transition: transform 0.08s ease,
     filter 0.12s ease,
     background 0.12s ease,
     border-color 0.12s ease;

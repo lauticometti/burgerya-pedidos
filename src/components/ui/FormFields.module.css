@@ -3,7 +3,7 @@
 .textarea {
   width: 100%;
   min-width: 0;
-  background: #0f0f0f;
+  background: var(--bg);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 12px;

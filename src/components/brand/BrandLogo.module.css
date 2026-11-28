@@ -1,7 +1,6 @@
 ﻿@font-face {
   font-family: "Archivo Black";
-  src:
-    url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff2")
+  src: url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff2")
       format("woff2"),
     url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff")
       format("woff");
@@ -27,10 +26,10 @@
   font-size: clamp(38px, 7vw, 68px);
   letter-spacing: -1px;
   text-transform: none;
-  color: #ffc62a;
+  color: var(--ink);
   line-height: 1;
 }
 
 .accent {
-  color: var(--y);
+  color: var(--ink);
 }

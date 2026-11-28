@@ -33,8 +33,8 @@ export default class ErrorBoundary extends React.Component {
           gap: 16,
           padding: 24,
           textAlign: "center",
-          background: "#0b0b0b",
-          color: "#f5f5f5",
+          background: "#fff",
+          color: "#000",
           fontFamily: "sans-serif",
         }}>
         <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>
@@ -50,8 +50,8 @@ export default class ErrorBoundary extends React.Component {
             padding: "10px 20px",
             borderRadius: 10,
             border: "none",
-            background: "#ffc62a",
-            color: "#0b0b0b",
+            background: "#000",
+            color: "#fff",
             fontWeight: 800,
             fontSize: 15,
             cursor: "pointer",

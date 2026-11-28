@@ -39,17 +39,17 @@
 
 .suggestionBtn:hover,
 .suggestionBtn:active {
-  background: rgba(255, 198, 42, 0.12);
+  background: var(--soft);
 }
 
 .errorText {
   font-size: 11px;
-  color: var(--r);
+  color: var(--ink);
 }
 
 .limited {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--y);
+  color: var(--ink);
 }

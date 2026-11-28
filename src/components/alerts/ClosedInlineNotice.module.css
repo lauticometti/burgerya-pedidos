@@ -6,18 +6,17 @@
   padding: 12px 14px;
   margin: 0 0 14px;
   border-radius: 12px;
-  background: #121212;
-  border: 1px dashed rgba(255, 198, 42, 0.6);
+  background: var(--bg);
+  border: 1px dashed var(--ink);
 }
 
 .dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #ffc62a;
-  box-shadow:
-    0 0 0 6px rgba(255, 198, 42, 0.18),
-    0 0 14px rgba(255, 198, 42, 0.65);
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--on-ink);
 }
 
 .textWrap {
@@ -27,13 +26,13 @@
 }
 
 .title {
-  color: #ffc62a;
+  color: var(--ink);
   font-weight: 800;
   font-size: 14px;
 }
 
 .subtitle {
-  color: rgba(245, 245, 245, 0.9);
+  color: var(--ink);
   font-weight: 600;
   font-size: 13px;
   line-height: 1.3;

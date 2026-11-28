@@ -4,7 +4,7 @@
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 198, 42, 0.7) rgba(255, 255, 255, 0.08);
+  scrollbar-color: var(--ink) transparent;
 }
 
 .varietiesList::-webkit-scrollbar {
@@ -12,18 +12,20 @@
 }
 
 .varietiesList::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--soft);
   border-radius: 999px;
 }
 
 .varietiesList::-webkit-scrollbar-thumb {
-  background: rgba(255, 198, 42, 0.65);
+  background: var(--ink);
   border-radius: 999px;
   border: 2px solid #0f0f10;
+  color: var(--on-ink);
 }
 
 .varietiesList::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 198, 42, 0.85);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .varietyOption {
@@ -32,14 +34,13 @@
   gap: 12px;
   align-items: center;
   position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: var(--soft);
+  border: 2px solid rgba(0,0,0,0.09);
   border-radius: 12px;
   padding: 12px;
   font-size: 14px;
   cursor: pointer;
-  transition:
-    background 0.12s ease,
+  transition: background 0.12s ease,
     border-color 0.12s ease,
     transform 0.08s ease;
   text-align: left;
@@ -49,35 +50,35 @@
 }
 
 .varietyOption:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 198, 42, 0.3);
+  background: var(--soft);
+  border-color: var(--ink);
 }
 
 .varietyOption:focus-visible {
-  outline: 2px solid rgba(255, 220, 60, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 .varietyOptionSelected {
-  background: rgba(255, 198, 42, 0.15);
-  border-color: rgba(255, 198, 42, 0.5);
+  background: var(--soft);
+  border-color: var(--ink);
 }
 
 .varietyOptionSelected:hover {
-  background: rgba(255, 198, 42, 0.2);
-  border-color: rgba(255, 198, 42, 0.6);
+  background: var(--soft);
+  border-color: var(--ink);
 }
 
 .varietyOptionDisabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background: rgba(255, 213, 120, 0.08);
-  border-color: rgba(255, 213, 120, 0.25);
+  background: var(--soft);
+  border-color: var(--hair);
 }
 
 .varietyOptionDisabled:hover {
-  background: rgba(255, 213, 120, 0.08);
-  border-color: rgba(255, 213, 120, 0.25);
+  background: var(--soft);
+  border-color: var(--hair);
 }
 
 .varietyImg {
@@ -86,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--soft);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -114,11 +115,11 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #ffd77a;
+  color: var(--ink);
 }
 
 .varietyCheckmark {
-  color: rgba(255, 198, 42, 0.8);
+  color: var(--ink);
   width: 24px;
   height: 24px;
   flex-shrink: 0;

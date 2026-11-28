@@ -5,19 +5,20 @@
   padding: 10px 14px;
   margin: 0 0 12px;
   border-radius: 12px;
-  background: linear-gradient(120deg, rgba(255, 198, 42, 0.12), rgba(255, 255, 255, 0.04));
-  border: 1px solid rgba(255, 198, 42, 0.32);
-  color: #ffe7a2;
+  background: linear-gradient(120deg, var(--soft), var(--soft));
+  border: 1px solid var(--ink);
+  color: var(--ink);
   font-size: 13px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
 }
 
 .dot {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--y);
-  box-shadow: 0 0 0 6px rgba(255, 198, 42, 0.15);
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--on-ink);
 }
 
 .text {

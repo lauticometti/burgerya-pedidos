@@ -19,18 +19,18 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: normal;
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  color: rgba(255, 255, 255, 0.45) !important;
+  background: var(--soft) !important;
+  border: 1px solid rgba(0,0,0,0.11) !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 
 .stepButtonActive {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: rgba(255, 255, 255, 0.92) !important;
+  background: var(--soft) !important;
+  border: 1px solid rgba(0,0,0,0.2) !important;
+  color: var(--ink) !important;
   font-weight: 600 !important;
-  box-shadow: inset 0 -1px 0 rgba(255, 198, 42, 0.28) !important;
+  box-shadow: none;
 }
 
 @media (max-width: 420px) {
@@ -82,13 +82,13 @@
 }
 
 .cokeButton {
-  background: #e0192d;
-  border-color: #b81626;
-  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
   font-weight: 800;
   font-size: 13.3px;
   letter-spacing: 0.2px;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 
 .group {
@@ -150,36 +150,35 @@
 }
 
 .upsellButton {
-  border: 1px solid rgba(255, 198, 42, 0.4);
-  background: rgba(255, 198, 42, 0.1);
-  color: #fff;
+  border: 1px solid var(--ink);
+  background: var(--soft);
+  color: var(--ink);
   font-weight: 800;
   padding: 10px 14px;
   border-radius: 14px;
 }
 
 .upsellLink {
-  border: 1px solid #ffc62a;
+  border: 1px solid var(--ink);
   background: transparent;
-  color: #ffc62a;
+  color: var(--ink);
   font-weight: 600;
   font-size: 13px;
   padding: 7px 12px;
   border-radius: 12px;
   cursor: pointer;
-  transition:
-    background 140ms ease,
+  transition: background 140ms ease,
     border-color 140ms ease,
     color 140ms ease;
 }
 
 .upsellLink:hover {
-  background: rgba(255, 198, 42, 0.12);
-  border-color: #ffc62a;
+  background: var(--soft);
+  border-color: var(--ink);
 }
 
 .upsellLink:focus-visible {
-  outline: 2px solid rgba(255, 198, 42, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -200,26 +199,26 @@
 
 .couponHint {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
 }
 
 .couponInput {
   height: 36px;
   padding: 8px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0,0,0,0.13);
+  background: var(--soft);
+  color: var(--muted);
   min-width: 200px;
   font-size: 13px;
 }
 
 .couponInput::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--muted);
 }
 
 .couponInput:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.25);
+  outline: 1px solid rgba(0,0,0,0.2);
   outline-offset: 1px;
 }
 
@@ -255,14 +254,14 @@
 
 .couponError {
   font-size: 12px;
-  color: #ff6b6b;
+  color: var(--ink);
   grid-column: 1 / -1;
 }
 
 .couponStatusLine {
   margin-top: 6px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
   display: flex;
   gap: 8px;
   align-items: center;
@@ -272,7 +271,7 @@
 .couponStatusRemove {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted);
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -281,15 +280,15 @@
 }
 
 .couponStatusRemove:hover {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
 }
 
 .couponAppliedBlock {
   margin-top: 10px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 198, 42, 0.35);
-  background: rgba(255, 198, 42, 0.06);
+  border: 1px solid var(--ink);
+  background: var(--soft);
   display: grid;
   gap: 4px;
 }
@@ -298,7 +297,7 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #ffc62a;
+  color: var(--ink);
 }
 
 .couponAppliedCode {
@@ -322,7 +321,7 @@
   margin-top: 4px;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -331,7 +330,7 @@
 }
 
 .couponAppliedRemove:hover {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
 }
 
 /* Resumen Subtotal / Descuento / Envío / Total: bloque propio con aire, para
@@ -371,7 +370,7 @@
 .totalBreakdownFinal {
   margin-top: 2px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(0,0,0,0.13);
   font-size: 16px;
   font-weight: 800;
   opacity: 1;
@@ -430,14 +429,14 @@
   margin-top: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 198, 42, 0.12);
-  border: 1px solid rgba(255, 198, 42, 0.45);
+  background: var(--soft);
+  border: 1px solid var(--ink);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .regaloScheduleNoticeWarn {
-  background: rgba(255, 49, 49, 0.16);
-  border-color: rgba(255, 49, 49, 0.5);
+  background: var(--soft);
+  border-color: var(--ink);
 }

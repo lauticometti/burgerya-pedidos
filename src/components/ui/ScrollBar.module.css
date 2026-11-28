@@ -1,6 +1,6 @@
 .track {
   height: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--soft);
   border-radius: 999px;
   margin-top: 10px;
   overflow: hidden;
@@ -8,10 +8,11 @@
 
 .fill {
   height: 100%;
-  background: var(--y, #ffc62a);
+  background: var(--ink);
   border-radius: 999px;
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 0.08s linear;
   will-change: transform;
+  color: var(--on-ink);
 }

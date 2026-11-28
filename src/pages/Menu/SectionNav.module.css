@@ -8,7 +8,7 @@
   margin-bottom: 20px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(17, 17, 17, 0.92);
+  background: var(--bg);
   backdrop-filter: blur(10px);
   width: fit-content;
 }
@@ -18,7 +18,7 @@
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -29,13 +29,13 @@
 }
 
 .chip:hover:not(.chipActive) {
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  background: var(--soft);
 }
 
 .chipActive {
-  background: var(--y);
-  color: #111;
+  background: var(--ink);
+  color: var(--ink);
   border-color: transparent;
   font-weight: 800;
 }
