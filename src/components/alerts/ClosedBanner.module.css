@@ -4,8 +4,8 @@
   gap: 8px;
   width: 100%;
   padding: 10px 16px;
-  background: oklch(57.7% .245 27.325);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
@@ -16,8 +16,8 @@
 
 .banner.preorder,
 .banner.cooking {
-  background: oklch(79.5% .184 86.047);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 /* Acento celeste (identidad Argentina), desactivado vía ARGENTINA_ACCENT_THEME=false

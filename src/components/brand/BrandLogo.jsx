@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
+import { useCart } from "../../store/useCart";
 import styles from "./BrandLogo.module.css";
 
+// Barra superior: logo a la izquierda, "carrito · N" en píldora negra a la derecha.
 export default function BrandLogo() {
+  const cart = useCart();
+  const count = cart.items.reduce((sum, item) => sum + (item.qty ?? 1), 0);
+
   function scrollToTop() {
     if (typeof window === "undefined") return;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -15,6 +20,12 @@ export default function BrandLogo() {
         onClick={scrollToTop}
         aria-label="Volver al menú de burgers">
         <div className={styles.text}>burger ya.</div>
+      </Link>
+      <Link
+        to="/carrito"
+        className={styles.cartPill}
+        aria-label={`Ver carrito, ${count} ${count === 1 ? "producto" : "productos"}`}>
+        carrito · {count}
       </Link>
     </div>
   );

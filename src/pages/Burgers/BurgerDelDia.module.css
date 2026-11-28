@@ -1,369 +1,208 @@
-/* TEMP ARGENTINA MATCH DAY FINAL: alto reducido ~35% (padding/gaps primero,
-   imagen apenas después) para que la sección BURGERS aparezca antes.
-   Revertir: volver a los valores previos (ver git log). */
+/* Recomendada del día — una sola idea, gigante.
+   Blanco y negro, Inter Black minúscula. Texto en rem para respetar el
+   tamaño de letra grande del celular. */
 .wrapper {
   position: relative;
-  border-radius: var(--radius, 14px);
-  overflow: hidden;
-  background: var(--bg);
-  border: 1px solid rgba(0,0,0,0.11);
-  box-shadow: none;
-  margin-bottom: 26px;
-  padding: 12px 16px 14px;
+  width: 100%;
   cursor: pointer;
-  width: min(100%, 620px);
-  margin-inline: auto;
 }
 
-
-.eyebrowRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding-top: 6px;
+.wrapper:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .eyebrow {
-  margin: 0 auto;
-  font-size: 18px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--ink);
-  opacity: 0.7;
-  font-family: "Archivo Black", sans-serif;
-  line-height: 1;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  line-height: 1.15;
 }
 
-.badge {
-  font-size: 14px;
+.soldOutBadge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 900;
-  font-family: "Archivo Black", sans-serif;
-  color: var(--ink);
-  background: var(--ink);
-  border-radius: 6px;
-  padding: 2px 8px;
-  letter-spacing: 0.05em;
-  line-height: 1.4;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .wrapperUnavailable .img {
   filter: grayscale(1) opacity(0.5);
 }
 
-.soldOutBadge {
-  display: block;
-  width: fit-content;
-  margin: 6px auto 0;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: var(--soft);
-  border: 1px solid var(--ink);
-  border-radius: 6px;
-  padding: 3px 10px;
-  position: relative;
-  z-index: 1;
+.body {
+  display: flex;
+  flex-direction: column;
 }
 
-.sizeBtn:disabled {
-  opacity: 0.4;
+.info {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(3rem, 22vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+
+.desc {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.friendsDayNote {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.imgWrap {
+  margin: 1.5rem -0.5rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+  object-fit: contain;
+  filter: var(--photo-shadow);
+}
+
+.buy {
+  margin-top: 1.25rem;
+}
+
+.price {
+  margin: 0;
+  font-size: clamp(2.6rem, 15vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.priceNote {
+  margin: 0.35rem 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.cta:disabled {
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
-.sizeBtn:disabled:hover {
-  border-color: rgba(0,0,0,0.13);
-  background: var(--soft);
-  transform: none;
+.sizeButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
-/* TEMP ARGENTINA MATCH DAY: quitar este bloque (o poner MATCH_DAY_CAMPAIGN=false) para revertir */
+.sizeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sizeBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sizeBtnPriceOriginal {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* TEMP ARGENTINA MATCH DAY (solo si MATCH_DAY_CAMPAIGN): versión sobria. */
 .matchDayHead {
-  --argentina-celeste: #000;
-  text-align: center;
-  padding-top: 12px;
-  margin-bottom: 2px;
+  margin: 0 0 0.75rem;
 }
 
-.matchDayBar {
-  display: block;
-  width: 36px;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
-  margin: 0 auto 5px;
+.matchDayBar,
+.matchDayDecor,
+.decorPennants,
+.decorString,
+.decorPennantsGhost {
+  display: none;
 }
 
 .matchDayEyebrow {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .matchDayTitle {
   margin: 0;
-  font-size: clamp(19px, 5vw, 27px);
+  font-size: clamp(2.4rem, 16vw, 5rem);
   font-weight: 900;
-  line-height: 0.96;
-  letter-spacing: -0.01em;
-  font-family: "Archivo Black", sans-serif;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
-.matchDayTitleWhite {
-  color: var(--ink);
-}
-
+.matchDayTitleWhite,
 .matchDayTitleAccent {
   color: var(--ink);
 }
 
 .matchDaySubline {
-  margin: 9px 0 0;
-  font-size: 14px;
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  line-height: 1.35;
-}
-
-/* TEMP ARGENTINA MATCH DAY: decoración festiva, no interactiva. Quitar (o MATCH_DAY_CAMPAIGN=false) para revertir. */
-.matchDayDecor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  color: var(--ink);
-  z-index: 0;
-}
-
-.matchDayHead,
-.body {
-  position: relative;
-  z-index: 1;
-}
-
-.decorPennants {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  opacity: 0.9;
-}
-
-.decorString {
-  opacity: 0.5;
-}
-
-.decorPennantsGhost {
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  right: 0;
-  opacity: 0.08;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.imgWrap {
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-top: 0;
-  margin-bottom: 4px;
-  overflow: visible;
-}
-
-.img {
-  width: 72%;
-  max-width: 420px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
-  pointer-events: none;
-  user-select: none;
-  display: block;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  width: 100%;
-}
-
-.name {
-  margin: 0;
-  font-size: clamp(28px, 7vw, 38px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  font-family: "Archivo Black", sans-serif;
-}
-
-.papas {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  opacity: 0.9;
-}
-
-.desc {
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink);
-  opacity: 0.55;
-  line-height: 1.4;
-}
-
-/* Día del Amigo (2026-07-20): frase discreta, sin combos ni descuentos. */
-.friendsDayNote {
-  margin: 2px 0 0;
-  font-size: 12px;
-  font-style: italic;
-  color: var(--ink);
-  opacity: 0.7;
-  line-height: 1.3;
-}
-
-.sizeButtons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  width: 100%;
-  margin-top: 2px;
-}
-
-.sizeBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 9px 6px;
-  background: var(--soft);
-  border: 1px solid rgba(0,0,0,0.13);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: border-color 80ms, background 80ms, transform 80ms;
-  font: inherit;
-}
-
-.sizeBtn:hover {
-  border-color: var(--ink);
-  background: var(--soft);
-  transform: translateY(-1px);
-}
-
-.sizeBtn:active {
-  transform: translateY(0);
-}
-
-.sizeBtnLabel {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
-
-.sizeBtnPrice {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--ink);
-  line-height: 1;
-}
-
-.sizeBtnPriceOriginal {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-decoration: line-through;
-  line-height: 1;
-}
-
-.sizeBtnFeatured {
-  border: 2px solid var(--ink);
-  background: var(--soft);
-}
-
-.sizeBtnFeatured .sizeBtnLabel {
-  color: var(--ink);
-  font-weight: 900;
-}
-
-.sizeBtnFeatured:hover {
-  background: var(--soft);
-  transform: translateY(-1px);
-}
-
-.sizeBtnWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.featuredTag,
-.featuredTagSpacer {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1;
-  display: block;
-}
-
-.featuredTag {
-  color: var(--ink);
-  opacity: 0.85;
-  font-family: "Archivo Black", sans-serif;
-}
-
-.featuredTagSpacer {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* ── Breakpoints ── */
-
-@media (max-width: 390px) {
-  .wrapper {
-    padding: 10px 14px 12px;
-  }
-  .eyebrowRow {
-    margin-bottom: 10px;
-  }
-  .img {
-    width: 82%;
-    max-width: 320px;
-  }
-  .imgWrap {
-    margin-bottom: 4px;
-  }
-}
-
-@media (min-width: 521px) and (max-width: 760px) {
-  .img {
-    width: 68%;
-    max-width: 380px;
-  }
-}
-
-@media (min-width: 761px) {
-  .img {
-    width: 64%;
-    max-width: 400px;
-  }
+  font-weight: 500;
 }

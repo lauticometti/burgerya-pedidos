@@ -11,25 +11,42 @@
 
 .wrap {
   display: flex;
-  justify-content: center;
-  margin: 4px 0 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
 }
 
 .link {
   text-decoration: none;
   color: inherit;
   display: inline-block;
+  min-width: 0;
 }
 
 .text {
   font-family: "Archivo Black", system-ui, sans-serif;
-  font-size: clamp(38px, 7vw, 68px);
-  letter-spacing: -1px;
+  font-size: clamp(1.4rem, 7vw, 1.75rem);
+  letter-spacing: -0.02em;
   text-transform: none;
   color: var(--ink);
   line-height: 1;
+  white-space: nowrap;
 }
 
-.accent {
-  color: var(--ink);
+.cartPill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
 }
