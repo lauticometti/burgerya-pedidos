@@ -199,7 +199,7 @@
 
 .modeBtnActive {
   background: var(--ink);
-  color: var(--ink);
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 
@@ -430,7 +430,7 @@
   padding: 0.85rem 1rem;
   border-radius: 10px;
   background: var(--ink);
-  color: var(--ink);
+  color: var(--on-ink);
   font-weight: 900;
   font-size: 0.95rem;
   letter-spacing: 0.03em;

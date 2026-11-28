@@ -92,7 +92,7 @@
   border: 1px solid var(--ink);
   border-radius: 10px;
   background: var(--ink);
-  color: var(--ink);
+  color: var(--on-ink);
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 800;

@@ -8,7 +8,7 @@
   padding: 14px;
   border: 1px solid rgba(0,0,0,0.11);
   background: var(--soft);
-  color: white;
+  color: var(--ink);
 
   display: flex;
   align-items: center;

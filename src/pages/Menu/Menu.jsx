@@ -4,7 +4,7 @@ import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import ArgentinaNamesNotice from "../../components/alerts/ArgentinaNamesNotice";
 import BrandLogo from "../../components/brand/BrandLogo";
 import Page from "../../components/layout/Page";
-import FloatingCartPill from "../../components/cart/FloatingCartPill";
+import { OPENING_COPY } from "../../constants/openingCopy";
 import { useCart } from "../../store/useCart";
 import { resolvePublicPath } from "../../utils/assetPath";
 import {
@@ -52,7 +52,6 @@ import {
   useRegaloState,
   useWhenSelection,
 } from "../../utils/regaloCampaign";
-import { getRegaloCartDiscount } from "../../utils/cartLineTotals";
 import styles from "./Menu.module.css";
 
 
@@ -112,6 +111,7 @@ export default function Menu() {
     isCokeGiftActive,
     isFlash15Active,
     isFlash15SoldOut,
+    showInlineNotice,
   } = useStoreStatus();
   const storeParts = { dateKey: storeDateKey, minutes: storeMinutes };
   const { canAddItem, showUnavailableError } = useListingPageActions();
@@ -348,6 +348,7 @@ export default function Menu() {
       <ArgentinaNamesNotice />
       <SectionNav active={activeSection} onSelect={scrollToSection} />
       <ClosedInlineNotice />
+      {showInlineNotice ? null : <p className={styles.openingLine}>{OPENING_COPY}</p>}
 
       {/* ── BURGERS ── */}
       <section
@@ -424,11 +425,8 @@ export default function Menu() {
 
 
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>
-            Burgers
-            <span className={styles.sectionTitleSide}>con papas</span>
-          </h2>
-          <p className={styles.sectionSub}>Smash. Cheddar. Punto.</p>
+          <h2 className={styles.sectionTitle}>burgers.</h2>
+          <p className={styles.sectionSub}>todas con papas.</p>
           <MatchDayBadge>Las titulares</MatchDayBadge>
         </div>
 
@@ -516,7 +514,7 @@ export default function Menu() {
                               }
                               addBurgerToCart(burger, size, {}, { skipScroll: true });
                             }}>
-                            <span className={styles.priceBtnLabel}>{label}</span>
+                            <span className={styles.priceBtnLabel} aria-hidden="true">{label.charAt(0)}</span>
                             {showRegaloPrices && size !== "triple" ? (
                               <>
                                 <span className={styles.priceBtnOriginal}>
@@ -565,7 +563,7 @@ export default function Menu() {
         id="section-papas"
         className={styles.section}>
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Papas extra</h2>
+          <h2 className={styles.sectionTitle}>papas extra.</h2>
           <p className={styles.sectionSub}>Las burgers del menú ya incluyen papas. Estas son porciones extra.</p>
           <MatchDayBadge>Para compartir</MatchDayBadge>
         </div>
@@ -620,7 +618,7 @@ export default function Menu() {
         className={styles.section}>
         <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
-            Dips
+            dips.
             <MatchDayBadge>Para mojar todo</MatchDayBadge>
           </h2>
         </div>
@@ -689,7 +687,7 @@ export default function Menu() {
         className={styles.section}>
         <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
-            Bebidas
+            bebidas.
             <MatchDayBadge>Sumá bebida</MatchDayBadge>
           </h2>
         </div>
@@ -836,11 +834,6 @@ export default function Menu() {
         onClose={cokePromo.cancel}
       />
 
-      <FloatingCartPill
-        total={regalo.applies ? cart.total - getRegaloCartDiscount(cart.items) : cart.total}
-        itemCount={cart.items.reduce((sum, i) => sum + (i.qty ?? 1), 0)}
-        visible={cart.items.length > 0 && !modalOpen}
-      />
     </Page>
   );
 }

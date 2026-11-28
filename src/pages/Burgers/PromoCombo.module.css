@@ -143,7 +143,7 @@
   margin-top: 2px;
   align-self: stretch;
   background: var(--ink);
-  color: var(--ink);
+  color: var(--on-ink);
   border: none;
   border-radius: 10px;
   padding: 10px 16px;

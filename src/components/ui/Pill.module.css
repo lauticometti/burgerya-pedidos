@@ -9,7 +9,7 @@
 
 .active {
   background: var(--ink);
-  color: var(--ink);
+  color: var(--on-ink);
   border-color: transparent;
   font-weight: 800;
 }
