@@ -11,6 +11,13 @@ import {
   getArgentinaTimeParts,
 } from "./storeClosedMode";
 import { getDailyFeaturePrices } from "./dailyFeaturePromo";
+import {
+  isDomingoCrazyDay,
+  DOMINGO_CRAZY_BURGER_ID,
+  DOMINGO_CRAZY_SIZE,
+  DOMINGO_CRAZY_PRICE,
+  DOMINGO_CRAZY_OFFER_ID,
+} from "./domingoCrazy";
 
 // Configurable manual offers remain empty unless explicitly activated.
 export const BURGER_PRICE_OFFERS = [];
@@ -77,6 +84,18 @@ function getDailyFeatureOffer(burger, size, date = getStoreNow()) {
   };
 }
 
+// Domingo Crazy (ver utils/domingoCrazy.js): solo la Cheese doble, solo por fecha.
+function getDomingoCrazyOffer(burger, size, date = getStoreNow()) {
+  if (burger?.id !== DOMINGO_CRAZY_BURGER_ID || size !== DOMINGO_CRAZY_SIZE) return null;
+  if (!isDomingoCrazyDay(getArgentinaTimeParts(date).dateKey)) return null;
+  return {
+    id: DOMINGO_CRAZY_OFFER_ID,
+    finalPrice: DOMINGO_CRAZY_PRICE,
+    label: "Domingo Crazy",
+    badgeText: "DOMINGO CRAZY",
+  };
+}
+
 export function isTriplePromoEligibleBurger(burger) {
   return (
     typeof burger?.prices?.doble === "number" &&
@@ -102,6 +121,7 @@ function getActiveOffer(burger, size, date = getStoreNow()) {
     getAutomaticOffer(burger, size, date),
     getDailyFeatureOffer(burger, size, date),
     getFlash15Offer(burger, size, date),
+    getDomingoCrazyOffer(burger, size, date),
     ...BURGER_PRICE_OFFERS,
   ].filter(Boolean);
 

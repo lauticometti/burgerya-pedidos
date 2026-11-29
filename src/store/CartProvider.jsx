@@ -14,6 +14,7 @@ import {
 import { useStoreStatus, getPricingDateForWhen } from "../utils/storeClosedMode";
 import { useWhenSelection } from "../utils/regaloCampaign";
 import { buildBurgerVariantDraft } from "../utils/cartKeys";
+import { DOMINGO_CRAZY_OFFER_ID } from "../utils/domingoCrazy";
 import {
   createFriesUpgradeEntry,
   stripDisabledFriesUpgrades,
@@ -298,7 +299,10 @@ export function CartProvider({ children }) {
       // Líneas de combo con precio fijo (ej. Combo completo): el precio lo
       // decide el banner del combo, no el repricing automático de ofertas
       // (recomendada del día, flash, etc.) — así nunca se les pisa el total.
-      if (item.meta?.comboLocked) return acc;
+      // Excepción: Domingo Crazy sí se reprecia, para que un carrito guardado
+      // vuelva solo al precio normal (y se desbloquee) cuando termina la fecha.
+      const wasCrazy = item.meta?.comboLockedBy === DOMINGO_CRAZY_OFFER_ID;
+      if (item.meta?.comboLocked && !wasCrazy) return acc;
 
       const burger = burgersById[item.meta?.burgerId];
       const size = item.meta?.size;
@@ -315,7 +319,15 @@ export function CartProvider({ children }) {
         offerId: priceInfo.offerId,
         offerLabel: priceInfo.offerLabel,
       };
+      const isCrazy = priceInfo.offerId === DOMINGO_CRAZY_OFFER_ID;
+      if (isCrazy || wasCrazy) {
+        nextMeta.comboLocked = isCrazy;
+        nextMeta.comboLockedBy = isCrazy ? DOMINGO_CRAZY_OFFER_ID : null;
+      }
+      const lockChanged = (isCrazy || wasCrazy) &&
+        item.meta?.comboLockedBy !== nextMeta.comboLockedBy;
       const hasChanged =
+        lockChanged ||
         item.unitPrice !== priceInfo.finalPrice ||
         item.meta?.basePrice !== nextMeta.basePrice ||
         item.meta?.discountAmount !== nextMeta.discountAmount ||

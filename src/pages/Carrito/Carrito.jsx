@@ -35,7 +35,7 @@ import { computeCheckoutTotals } from "../../utils/checkoutTotals";
 import useCarritoTimeSlots from "./useCarritoTimeSlots";
 import useCouponCode from "./useCouponCode";
 import useDbardoCodes from "./useDbardoCodes";
-import { normalizeDbardoCode, DBARDO_COMBO_BLOCKED_MESSAGE } from "../../utils/coupons";
+import { normalizeDbardoCode, getDbardoBlockedMessage } from "../../utils/coupons";
 import CartUpsellBanner, { shouldShowBebidaUpsell } from "./CartUpsellBanner";
 import CartDipUpsellBanner from "./CartDipUpsellBanner";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
@@ -223,7 +223,7 @@ export default function Carrito() {
   React.useEffect(() => {
     if (comboInCart && dbardoActive) {
       dbardo.clearDbardoCodes();
-      toast.error(DBARDO_COMBO_BLOCKED_MESSAGE);
+      toast.error(getDbardoBlockedMessage(cart.items));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [comboInCart, dbardoActive]);
