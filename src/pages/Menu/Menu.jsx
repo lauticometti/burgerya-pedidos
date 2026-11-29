@@ -494,7 +494,7 @@ export default function Menu() {
                 {showRegaloPrices ? (
                   <span className={`${styles.badge} ${styles.regaloBadge}`}>{REGALO_BADGE}</span>
                 ) : featuredTagFor(burger.id) ? (
-                  <span className={styles.badge}>{featuredTagFor(burger.id)}</span>
+                  <span className={styles.recoBadge}>{featuredTagFor(burger.id)}</span>
                 ) : entry.badge ? (
                   <span className={styles.badge}>{entry.badge}</span>
                 ) : null}
