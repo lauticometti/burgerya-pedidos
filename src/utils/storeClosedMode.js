@@ -1,3 +1,4 @@
+import { TEST_FORCE_OPEN } from "./testMode";
 import { useSyncExternalStore } from "react";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { isRegaloWindowActive } from "./regaloCampaign";
@@ -678,17 +679,19 @@ function getBannerState(parts) {
   );
 }
 
-export function getStoreStatus(date = null) {
+// `forceOpen`: solo el modo de prueba fuera de producción (utils/testMode.js).
+export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}) {
   const resolvedDate = date instanceof Date ? date : getNowDate();
   const parts = getArgentinaTimeParts(resolvedDate);
   const promoStatus = getFridayPromoStatus(parts);
   const dailyFeature = getDailyFeature(resolvedDate);
   const nextOpenText = getNextOpenText(parts);
   const isOpenNow =
-    !FORCE_CLOSED &&
-    !isTempClosureActive(parts) &&
-    (FORCE_OPEN ||
-      getActiveShift(parts.day, parts.minutes, parts.dateKey) !== null);
+    forceOpen ||
+    (!FORCE_CLOSED &&
+      !isTempClosureActive(parts) &&
+      (FORCE_OPEN ||
+        getActiveShift(parts.day, parts.minutes, parts.dateKey) !== null));
 
   // Campaña regalo: mientras la ventana esta activa, ninguna otra promo
   // (recomendada del dia, triple=doble) compite ni se acumula con el descuento.
@@ -710,7 +713,11 @@ export function getStoreStatus(date = null) {
         reopenText: nextOpenText,
       };
 
-  const bannerState = getBannerState(parts);
+  const realBannerState = getBannerState(parts);
+  const bannerState =
+    forceOpen && realBannerState.type === "closed"
+      ? { type: "cooking", message: "modo de prueba: abierto." }
+      : realBannerState;
 
   const isFlash15Active =
     parts.dateKey === FLASH_15_DATE_KEY && parts.minutes < FLASH_15_END_MINUTES;
