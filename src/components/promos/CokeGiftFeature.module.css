@@ -34,7 +34,7 @@
 }
 
 .burger {
-  width: 55%;
+  width: 100%;
   height: auto;
   filter: var(--photo-shadow);
 }

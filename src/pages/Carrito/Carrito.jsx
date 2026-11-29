@@ -15,6 +15,7 @@ import PaymentScheduleCard from "../../components/carrito/PaymentScheduleCard";
 import BebidasModal from "../../components/carrito/BebidasModal";
 import CartGroupsList from "../../components/carrito/CartGroupsList";
 import PageTitle from "../../components/ui/PageTitle";
+import { TextareaField } from "../../components/ui/FormFields";
 import BrandLogo from "../../components/brand/BrandLogo";
 import styles from "./Carrito.module.css";
 import {
@@ -402,7 +403,7 @@ export default function Carrito() {
   }, [cart.items.length, promoState.missingForGift, promoState.qualifiesGift]);
 
   return (
-    <Page>
+    <Page className={styles.lower}>
       <BrandLogo />
       <CarritoHeader onClear={cart.clear} />
 
@@ -436,7 +437,7 @@ export default function Carrito() {
           isActive={step === 1}
           onClick={() => setStep(1)}
           className={`${styles.stepButton}${step === 1 ? ` ${styles.stepButtonActive}` : ""}`}>
-          1. Chequear pedido
+          1. pedido
         </Button>
         <Button
           size="sm"
@@ -444,7 +445,7 @@ export default function Carrito() {
           onClick={() => setStep(2)}
           disabled={!canContinue}
           className={`${styles.stepButton}${step === 2 ? ` ${styles.stepButtonActive}` : ""}`}>
-          2. Datos de entrega y pago
+          2. entrega y pago
         </Button>
       </div>
 
@@ -612,6 +613,20 @@ export default function Carrito() {
           ) : null}
 
           <TotalsBreakdown totals={totals} discountLabel={discountLabel} subtotalLabel={subtotalLabel} />
+
+          {/* Aclaración de TODO el pedido (la misma que se ve en el paso 2). */}
+          {cart.items.length > 0 ? (
+            <section className={styles.notesBlock}>
+              <h2 className={styles.notesTitle}>aclaraciones.</h2>
+              <TextareaField
+                aria-label="Aclaraciones del pedido"
+                placeholder="¿Alguna otra aclaración? (opcional)"
+                value={notes}
+                onChange={(event) => setNotes(event.target.value)}
+                rows={2}
+              />
+            </section>
+          ) : null}
 
         </>
       ) : (

@@ -610,28 +610,10 @@ export default function Menu() {
             <button
               key={item.id}
               type="button"
-              className={item.img ? styles.bebidaCard : styles.papasCard}
+              className={styles.papasCard}
               onClick={() => openPapasModal(item.size)}>
-              {item.img ? (
-                <>
-                  <div className={styles.bebidaInfo}>
-                    <span className={styles.bebidaName}>{item.label}</span>
-                    <span className={styles.bebidaPrice}>{formatMoney(item.basePrice)}</span>
-                  </div>
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.label}
-                      className={styles.bebidaImg}
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <span className={styles.papasName}>{item.label}</span>
-                  <span className={styles.papasPrice}>{formatMoney(item.basePrice)}</span>
-                </>
-              )}
+              <span className={styles.papasName}>{item.label}</span>
+              <span className={styles.papasPrice}>{formatMoney(item.basePrice)}</span>
             </button>
           ))}
         </div>
@@ -683,23 +665,10 @@ export default function Menu() {
                   {item.ingredients ? (
                     <span className={styles.dipIngredients}>{item.ingredients}</span>
                   ) : null}
-                  {unavailable ? (
-                    <span className={styles.bebidaPrice}>
-                      {item.unavailableReason || "no disponible"}
-                    </span>
-                  ) : (
-                    <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
-                  )}
                 </div>
-                {item.img && (
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.name}
-                      className={styles.bebidaImg}
-                    />
-                  </div>
-                )}
+                <span className={styles.bebidaPrice}>
+                  {unavailable ? item.unavailableReason || "agotado" : formatMoney(item.price)}
+                </span>
               </button>
             );
           })}
@@ -758,25 +727,12 @@ export default function Menu() {
                 <div className={styles.bebidaInfo}>
                   <span className={styles.bebidaName}>{item.name}</span>
                   {item.subtitle ? (
-                    <span className={styles.bebidaPrice} style={{ opacity: 0.4, fontSize: "11px" }}>{item.subtitle}</span>
+                    <span className={styles.dipDesc}>{item.subtitle}</span>
                   ) : null}
-                  {unavailable ? (
-                    <span className={styles.bebidaPrice}>
-                      {getUnavailableReason(item)}
-                    </span>
-                  ) : (
-                    <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
-                  )}
                 </div>
-                {item.img && (
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.name}
-                      className={`${styles.bebidaImg}${["coca_175", "coca_zero_175"].includes(item.id) ? ` ${styles.bebidaLarge}` : ""}`}
-                    />
-                  </div>
-                )}
+                <span className={styles.bebidaPrice}>
+                  {unavailable ? getUnavailableReason(item) : formatMoney(item.price)}
+                </span>
               </button>
             );
           })}

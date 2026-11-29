@@ -90,17 +90,7 @@ export default function ComboCompletoBanner({ onAdd }) {
           alt={burger.name}
           className={styles.photo}
         />
-        <img
-          src={resolvePublicPath("/combos/papas-chicas-cono.webp")}
-          alt="Papas"
-          className={styles.photo}
-        />
-        <img
-          src={resolvePublicPath(bebida.img)}
-          alt={bebida.name}
-          className={styles.photo}
-        />
-        <img src={resolvePublicPath(dip.img)} alt={dip.name} className={styles.photo} />
+
       </div>
 
       <p className={styles.price}>{formatMoney(COMBO_COMPLETO_PRICE)}</p>

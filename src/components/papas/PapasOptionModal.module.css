@@ -1,4 +1,4 @@
-﻿.backdrop {
+.backdrop {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.7);
@@ -12,14 +12,14 @@
 .card {
   width: 100%;
   max-width: 420px;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 80px);
   background: var(--bg);
   border: 0;
   border-radius: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: 0.75rem;
+  padding: 1rem;
 }
 
 .header {
@@ -38,18 +38,15 @@
 }
 
 .desc {
-  font-size: 12px;
-  opacity: 0.75;
-  margin-top: 4px;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
 .list {
   display: grid;
-  gap: 10px;
+  gap: 0.5rem;
   overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink) transparent;
 }
 
 .list::-webkit-scrollbar {
@@ -74,16 +71,15 @@
 }
 
 .row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: center;
   position: relative;
-  background: var(--soft);
-  border: 1px solid rgba(0,0,0,0.09);
-  border-radius: 12px;
-  padding: 10px;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 .rowUnavailable {
@@ -126,7 +122,9 @@
 }
 
 .rowName {
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
 
 .unavailableHint {
@@ -138,8 +136,11 @@
 }
 
 .rowPrice {
-  opacity: 0.8;
-  font-weight: 700;
+  margin-left: auto;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
 }
 
 .radio {
@@ -193,4 +194,15 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.footer button {
+  width: 100%;
+  min-height: 56px;
+}
+
+/* Minúscula como el resto de la marca (también en los botones). */
+.card,
+.card button {
+  text-transform: lowercase;
 }

@@ -15,7 +15,6 @@ import { FRIES_UPGRADE_LABELS, hasFriesUpgrade } from "../../utils/friesUpgrade"
 
 export default function CartItemCard({
   item,
-  onChangeNote,
   onOpenModify,
   onDecrease,
   onIncrease,
@@ -188,21 +187,6 @@ export default function CartItemCard({
                 : FRIES_UPGRADE_LABELS.idle}
             </Button>
           ) : null}
-        </div>
-      ) : null}
-
-      {!isPromo &&
-      !isBurger &&
-      item.meta?.type !== "papas" &&
-      item.meta?.type !== "bebida" ? (
-        <div className={styles.noteEditor}>
-          <TextareaField
-            placeholder="¿Alguna otra aclaración? (opcional)"
-            value={item.note || ""}
-            onChange={(event) => onChangeNote?.(event.target.value)}
-            rows={1}
-            className={styles.noteInput}
-          />
         </div>
       ) : null}
 

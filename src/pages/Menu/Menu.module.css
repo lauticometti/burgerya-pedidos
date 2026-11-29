@@ -343,7 +343,8 @@
   justify-content: space-between;
   gap: 1rem;
   width: 100%;
-  padding: 1rem 0;
+  min-height: 4.5rem;
+  padding: 0.9rem 0;
   border: 0;
   border-top: 2px solid var(--line);
   background: none;
@@ -382,11 +383,19 @@
   overflow-wrap: anywhere;
 }
 
+.bebidaName::after,
+.papasName::after {
+  content: ".";
+}
+
 .bebidaPrice,
 .papasPrice {
-  font-size: 1.15rem;
+  flex: none;
+  max-width: 45%;
+  font-size: 1.25rem;
   font-weight: 900;
   letter-spacing: var(--tracking-tight);
+  text-align: right;
 }
 
 .dipDesc,
@@ -395,25 +404,6 @@
   font-weight: 500;
   color: var(--muted);
   line-height: 1.3;
-}
-
-.bebidaImgWrap {
-  flex: none;
-  width: 5rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.bebidaImg {
-  width: auto;
-  max-width: 100%;
-  max-height: 5rem;
-  object-fit: contain;
-  filter: var(--photo-shadow);
-}
-
-.bebidaLarge {
-  max-height: 6.5rem;
 }
 
 /* ── Campaña regalo: etiqueta, precio habitual tachado y precio promo ── */
