@@ -41,7 +41,7 @@ describe("Domingo Crazy (29/11/2026)", () => {
     expect(line("simple", TODAY).meta.comboLocked).toBeUndefined();
   });
 
-  it("WhatsApp marca solo la línea en promo", () => {
+  it("WhatsApp: la cheese en promo sale como cualquier otra, sin leyenda", () => {
     const message = decodeURIComponent(
       buildWhatsAppText({
         name: "Test",
@@ -51,8 +51,9 @@ describe("Domingo Crazy (29/11/2026)", () => {
         totals: { productsSubtotal: 23000, discountAmount: 0, deliveryFee: 0, grandTotal: 23000 },
       }),
     );
-    expect(message).toContain("1 Cheese doble (DOMINGO CRAZY)");
-    expect(message).not.toContain("Cheese simple (DOMINGO CRAZY)");
+    expect(message).toMatch(/^1 Cheese doble$/m);
+    expect(message).toMatch(/^1 Cheese simple$/m);
+    expect(message).not.toContain("DOMINGO CRAZY");
   });
 
   it("la recomendada del domingo no cambia", () => {

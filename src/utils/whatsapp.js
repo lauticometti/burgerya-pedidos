@@ -8,7 +8,6 @@ import {
   formatPromoPicks,
   formatItemModifiers,
 } from "./whatsappFormatters";
-import { DOMINGO_CRAZY_OFFER_ID } from "./domingoCrazy";
 
 // Nombre a usar en el mensaje de WhatsApp: el argentino directo (sin tachado,
 // esto es texto plano) si hay mapeo vigente, si no el nombre original.
@@ -155,12 +154,7 @@ export function buildWhatsAppText({
       } else {
         const sizeLabel = it.meta?.burgerId === "cheese_promo" ? null : getSizeLabel(it);
         const sizeSuffix = sizeLabel ? ` ${sizeLabel}` : "";
-        // Marca la línea en promo para controlar el precio al verificar el pago.
-        const promoSuffix =
-          it.meta?.offerId === DOMINGO_CRAZY_OFFER_ID ? " (DOMINGO CRAZY)" : "";
-        lines.push(
-          `${it.qty} ${capitalize(displayName(it.name).toLowerCase())}${sizeSuffix}${promoSuffix}`,
-        );
+        lines.push(`${it.qty} ${capitalize(displayName(it.name).toLowerCase())}${sizeSuffix}`);
       }
 
       if (it.removedIngredients?.length) {
