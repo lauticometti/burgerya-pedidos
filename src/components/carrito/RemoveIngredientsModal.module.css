@@ -72,6 +72,8 @@
 .rowOn {
   border-color: var(--ink);
   background: var(--soft);
+  border-color: var(--ink);
+  border-width: 2px;
 }
 
 .rowForced {

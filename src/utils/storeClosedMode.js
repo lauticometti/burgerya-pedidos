@@ -553,6 +553,19 @@ function getNextOpenText(parts) {
   return `Podés pedir el ${DAY_NAMES[(day + dayOffset) % 7]} desde las ${shift.label}`;
 }
 
+// Texto del banner de local cerrado ("cerrados. abrimos hoy a las 19:30.").
+// Solo cambia cómo se presenta: usa el mismo próximo turno que getNextOpenText.
+function getClosedBannerMessage(parts) {
+  if (FORCE_CLOSED) return "cerrados. volvemos pronto.";
+  const { day, minutes, dateKey } = parts;
+  const next = getNextShift(day, minutes, dateKey);
+  if (!next) return "cerrados. volvemos pronto.";
+  const { shift, dayOffset } = next;
+  if (dayOffset === 0) return `cerrados. abrimos hoy a las ${shift.label}.`;
+  if (dayOffset === 1) return `cerrados. abrimos mañana a las ${shift.label}.`;
+  return `cerrados. abrimos el ${DAY_NAMES[(day + dayOffset) % 7]} a las ${shift.label}.`;
+}
+
 // Al abrir, hay una ventana de "pre-pedido" antes de que arranque la cocina
 // ("ya podés hacer tu pedido, empezamos a cocinar a las X").
 const PREORDER_WINDOW_MINUTES = 30;
@@ -604,7 +617,7 @@ function getBannerState(parts) {
     return applyFriendsDayPrefix(
       {
         type: "closed",
-        message: `Estamos cerrados. ${getNextOpenText(parts)}.`,
+        message: getClosedBannerMessage(parts),
       },
       dateKey,
     );
@@ -659,7 +672,7 @@ function getBannerState(parts) {
   return applyFriendsDayPrefix(
     {
       type: "closed",
-      message: `Estamos cerrados. ${getNextOpenText(parts)}.`,
+      message: getClosedBannerMessage(parts),
     },
     dateKey,
   );

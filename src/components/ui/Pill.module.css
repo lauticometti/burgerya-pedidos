@@ -1,16 +1,14 @@
-﻿.pill {
-  padding: 6px 10px;
+.pill {
+  padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   background: var(--bg);
-  color: var(--text);
-  font-size: 13px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
 }
 
 .active {
   background: var(--ink);
   color: var(--on-ink);
-  border-color: transparent;
-  font-weight: 800;
 }
-

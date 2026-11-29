@@ -27,21 +27,21 @@
 
 .success {
   background: var(--bg);
-  border: 1px solid var(--ink);
+  border: 2px solid var(--ink);
   box-shadow: none;
   color: var(--ink);
 }
 
 .error {
   background: var(--bg);
-  border: 1px solid var(--ink);
+  border: 2px solid var(--ink);
   box-shadow: none;
   color: var(--ink);
 }
 
 .promo {
   background: var(--bg);
-  border: 1px solid var(--ink);
+  border: 2px solid var(--ink);
   box-shadow: none;
   color: var(--ink);
 }
@@ -151,4 +151,8 @@
     transform: translateY(0);
     opacity: 1;
   }
+}
+
+.error .title::before {
+  content: "! ";
 }

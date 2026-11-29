@@ -111,7 +111,7 @@ export default function Menu() {
     isCokeGiftActive,
     isFlash15Active,
     isFlash15SoldOut,
-    showInlineNotice,
+    bannerState,
   } = useStoreStatus();
   const storeParts = { dateKey: storeDateKey, minutes: storeMinutes };
   const { canAddItem, showUnavailableError } = useListingPageActions();
@@ -344,11 +344,14 @@ export default function Menu() {
 
   return (
     <Page>
-      <BrandLogo />
+      {/* Barra fija: logo + "carrito · N" + pestañas, visible durante todo el scroll. */}
+      <div className={styles.stickyTop}>
+        <BrandLogo />
+        <SectionNav active={activeSection} onSelect={scrollToSection} />
+      </div>
       <ArgentinaNamesNotice />
-      <SectionNav active={activeSection} onSelect={scrollToSection} />
       <ClosedInlineNotice />
-      {showInlineNotice ? null : <p className={styles.openingLine}>{OPENING_COPY}</p>}
+      {bannerState?.type === "closed" ? null : <p className={styles.openingLine}>{OPENING_COPY}</p>}
 
       {/* ── BURGERS ── */}
       <section

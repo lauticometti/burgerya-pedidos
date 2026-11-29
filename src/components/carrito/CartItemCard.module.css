@@ -199,6 +199,8 @@
 .removalOptionOn {
   border-color: var(--ink);
   background: var(--soft);
+  border-color: var(--ink);
+  border-width: 2px;
 }
 
 .removalCheckbox {
@@ -322,6 +324,9 @@
   border-color: var(--ink) !important;
   background: var(--soft) !important;
   font-weight: 700;
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  border-color: var(--ink) !important;
 }
 
 @media (max-width: 540px) {

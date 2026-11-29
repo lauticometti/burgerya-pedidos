@@ -31,6 +31,9 @@
   color: var(--ink) !important;
   font-weight: 600 !important;
   box-shadow: none;
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  border-color: var(--ink) !important;
 }
 
 @media (max-width: 420px) {
@@ -256,6 +259,8 @@
   font-size: 12px;
   color: var(--ink);
   grid-column: 1 / -1;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .couponStatusLine {
@@ -439,4 +444,12 @@
 .regaloScheduleNoticeWarn {
   background: var(--soft);
   border-color: var(--ink);
+}
+
+.couponError::before {
+  content: "! ";
+}
+
+.regaloScheduleNoticeWarn::before {
+  content: "! ";
 }

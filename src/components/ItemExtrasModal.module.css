@@ -87,6 +87,8 @@
   border-color: var(--ink);
   background: var(--soft);
   cursor: help;
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .rowUnavailable::after {

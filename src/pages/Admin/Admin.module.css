@@ -22,6 +22,8 @@
 .error {
   color: var(--ink);
   font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .header {
@@ -86,4 +88,8 @@
 .state {
   font-size: 12px;
   font-weight: 700;
+}
+
+.error::before {
+  content: "! ";
 }

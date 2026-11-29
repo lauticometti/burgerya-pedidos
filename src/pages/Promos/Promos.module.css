@@ -129,6 +129,8 @@
   border-color: var(--ink);
   background: var(--soft);
   color: var(--ink);
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .picksWrap {

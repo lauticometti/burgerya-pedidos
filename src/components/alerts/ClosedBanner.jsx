@@ -5,7 +5,9 @@ import styles from "./ClosedBanner.module.css";
 export default function ClosedBanner() {
   const { bannerState } = useStoreStatus();
 
-  if (!bannerState) return null;
+  // Un solo mensaje de horario: el banner es solo para local cerrado. Abierto,
+  // la home muestra la línea de OPENING_COPY (constants/openingCopy.js).
+  if (!bannerState || bannerState.type !== "closed") return null;
 
   // Recolorea el banner (rojo/amarillo → celeste) como acento de identidad
   // Argentina, sin depender de si hay campaña de partido activa.

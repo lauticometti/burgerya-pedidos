@@ -48,12 +48,20 @@
 
 .name {
   margin: 0;
-  font-size: clamp(3rem, 22vw, 7.5rem);
+  /* "smoklahoma" (el nombre más largo) mide 6.04em en Inter 900: a 320px
+     (288px útiles) entra en una línea con 14vw (aun con scrollbar de 15px). */
+  font-size: min(14vw, 5rem);
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: var(--tracking-tight);
   text-transform: lowercase;
-  overflow-wrap: anywhere;
+  /* Las palabras nunca se cortan: nombre en una línea, tamaño en otra. */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.nameSize {
+  display: block;
 }
 
 .desc {

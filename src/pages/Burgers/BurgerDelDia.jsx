@@ -117,7 +117,9 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
               as="h2"
               className={styles.name}
               name={burger.name}
-              suffix={heroSize ? ` ${heroSize}.` : "."}
+              suffix={
+                <span className={styles.nameSize}>{heroSize ? `${heroSize}.` : "."}</span>
+              }
             />
           )}
           {getEffectiveNotice(burger) ? (

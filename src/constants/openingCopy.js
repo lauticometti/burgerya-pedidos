@@ -1,10 +1,5 @@
-// Texto de la línea de horario que se ve arriba de la recomendada del día.
-// Es solo copy: los horarios reales (cocina, apertura, cierre) salen de
-// utils/schedule.js y no dependen de este texto.
-// Para cambiar de texto, apuntá OPENING_COPY a la otra opción.
-export const OPENING_COPY_OPTIONS = {
-  simple: "abierto desde las 20hs",
-  anticipado: "pedí desde las 19:30 · salen desde las 20:15",
-};
-
-export const OPENING_COPY = OPENING_COPY_OPTIONS.simple;
+// Línea de horario de la home cuando el local está abierto. Es solo copy:
+// los horarios reales (apertura, cocina, cierre) salen de utils/schedule.js.
+// Con el local cerrado no se muestra: ahí manda el banner negro de cierre.
+export const OPENING_COPY =
+  "pedí desde las 19:30 · los que piden antes de las 20, salen primero.";

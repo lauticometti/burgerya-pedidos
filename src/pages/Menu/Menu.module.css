@@ -3,6 +3,20 @@
    negras de 2px, fotos a la derecha con drop-shadow suave. Todo el texto en
    rem para respetar el tamaño de letra grande del celular (125/150/200%). */
 
+/* ── Barra superior fija ── */
+.stickyTop {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 calc(-1 * var(--page-padding)) 1.5rem;
+  padding: 0.6rem var(--page-padding) 0;
+  background: var(--bg);
+}
+
+.stickyTop > div:first-child {
+  margin-bottom: 0.4rem;
+}
+
 /* ── Secciones ── */
 .section {
   margin-bottom: 3.5rem;
@@ -184,12 +198,13 @@
   grid-row: 2;
   align-self: end;
   margin: 0 0 0.5rem;
-  font-size: clamp(1.35rem, 7vw, 2.8rem);
+  /* "smoklahoma" = 6.04em; la columna de texto es ~58% del ancho útil. */
+  font-size: min(8vw, 2.6rem);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: var(--tracking-tight);
   text-transform: lowercase;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .burgerNotice {

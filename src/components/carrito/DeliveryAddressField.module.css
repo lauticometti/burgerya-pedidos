@@ -45,6 +45,8 @@
 .errorText {
   font-size: 11px;
   color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .limited {
@@ -52,4 +54,8 @@
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
+}
+
+.errorText::before {
+  content: "! ";
 }

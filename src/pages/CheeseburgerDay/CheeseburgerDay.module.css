@@ -446,6 +446,8 @@
   background: var(--bg);
   color: var(--ink);
   font-size: 0.78rem;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 @media (min-width: 400px) {

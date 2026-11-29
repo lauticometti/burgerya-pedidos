@@ -28,9 +28,17 @@
 .button:disabled {
   opacity: 0.6;
   cursor: default;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .error {
   font-size: 12px;
   color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.error::before {
+  content: "! ";
 }

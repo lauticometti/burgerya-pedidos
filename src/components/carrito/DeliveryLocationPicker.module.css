@@ -40,6 +40,9 @@
   border-color: var(--ink);
   background: var(--soft);
   color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
 }
 
 .methodPanel {
@@ -71,6 +74,8 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .geoNotice {
@@ -101,4 +106,8 @@
 
 .geoConfirm:active {
   transform: scale(0.98);
+}
+
+.labelHintWarn::before {
+  content: "! ";
 }
