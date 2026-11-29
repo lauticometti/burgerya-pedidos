@@ -24,6 +24,12 @@ import { toast } from "../../utils/toast";
 import { createDipItem } from "../../utils/cartItemBuilders";
 import ComboPremiumBanner from "./ComboPremiumBanner";
 import ComboCompletoBanner, { isComboCompletoActive } from "./ComboCompletoBanner";
+import DomingoCrazyBanner from "./DomingoCrazyBanner";
+import {
+  isDomingoCrazyDay,
+  DOMINGO_CRAZY_BURGER_ID,
+  DOMINGO_CRAZY_SIZE,
+} from "../../utils/domingoCrazy";
 import { useListingPageActions } from "../../hooks/useListingPageActions";
 import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { useCarouselControls } from "../../hooks/useCarouselControls";
@@ -130,6 +136,7 @@ export default function Menu() {
   const [activeBurger, setActiveBurger] = React.useState(null);
   const [modalOrigin, setModalOrigin] = React.useState(null);
   const [modalSkipScroll, setModalSkipScroll] = React.useState(false);
+  const [modalInitialSize, setModalInitialSize] = React.useState(null);
 
   // Papas modal state
   const [papasModalOpen, setPapasModalOpen] = React.useState(false);
@@ -259,7 +266,7 @@ export default function Menu() {
   }
 
   // Burger actions
-  function openBurger(burger, evt) {
+  function openBurger(burger, evt, initialSize = null) {
     if (isItemUnavailable(burger)) {
       notifyUnavailableBurger(burger, getUnavailableReason(burger));
       return;
@@ -273,6 +280,7 @@ export default function Menu() {
         }
       : null;
     setModalOrigin(origin);
+    setModalInitialSize(initialSize);
     setActiveBurger(burger);
     setModalOpen(true);
   }
@@ -375,6 +383,18 @@ export default function Menu() {
           <div className={styles.recapStrip}>
             <strong>{REGALO_RECAP_TITLE}</strong> {REGALO_RECAP_SUBTITLE}
           </div>
+        ) : null}
+        {/* Domingo Crazy (solo 29/11): protagonista. La recomendada del día
+            queda debajo, en segundo plano. */}
+        {isDomingoCrazyDay(storeDateKey) && burgersById[DOMINGO_CRAZY_BURGER_ID] ? (
+          <DomingoCrazyBanner
+            burger={burgersById[DOMINGO_CRAZY_BURGER_ID]}
+            unavailable={isItemUnavailable(burgersById[DOMINGO_CRAZY_BURGER_ID])}
+            onOrder={(evt) => {
+              setModalSkipScroll(true);
+              openBurger(burgersById[DOMINGO_CRAZY_BURGER_ID], evt, DOMINGO_CRAZY_SIZE);
+            }}
+          />
         ) : null}
         {/* Promo Coca de regalo (dobles y triples): reemplaza a la recomendada mientras dura. */}
         {regalo.campaignActive ? null : cokeGiftOn ? (
@@ -763,6 +783,7 @@ export default function Menu() {
         open={modalOpen}
         burger={activeBurger}
         origin={modalOrigin}
+        initialSize={modalInitialSize}
         onClose={() => {
           setModalOpen(false);
           setActiveBurger(null);

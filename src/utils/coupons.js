@@ -2,6 +2,10 @@ import { getPapasUpgradePrice } from "./papasPricing";
 import { burgers } from "../data/menu";
 import { getBurgerPrice } from "./burgerPricing";
 import {
+  hasDomingoCrazyInCart,
+  DOMINGO_CRAZY_BLOCKED_MESSAGE,
+} from "./domingoCrazy";
+import {
   giveawayCoupons,
   GIVEAWAY_COUPON_EXPIRY_TS,
 } from "../data/giveawayCoupons";
@@ -346,6 +350,13 @@ export function normalizeDbardoCode(code) {
 export const DBARDO_COMBO_BLOCKED_MESSAGE =
   "Los códigos D BARDO no se pueden usar con el combo completo.";
 
+// Mensaje según qué promo bloqueó el pedido.
+export function getDbardoBlockedMessage(cartItems = []) {
+  return hasDomingoCrazyInCart(cartItems)
+    ? DOMINGO_CRAZY_BLOCKED_MESSAGE
+    : DBARDO_COMBO_BLOCKED_MESSAGE;
+}
+
 export function evaluateDbardoStack({
   codes = [],
   cartItems = [],
@@ -403,7 +414,7 @@ export function evaluateDbardoStack({
     }
     seen.add(normalized);
     if (comboInCart) {
-      entries.push({ code: dbardo.code, error: DBARDO_COMBO_BLOCKED_MESSAGE });
+      entries.push({ code: dbardo.code, error: getDbardoBlockedMessage(cartItems) });
       continue;
     }
     if (!active) {
@@ -559,6 +570,11 @@ export function evaluateCoupon({
   }
 
   const nowTs = now.getTime();
+
+  // Domingo Crazy no se combina con ningún cupón ni regalo.
+  if (hasDomingoCrazyInCart(cartItems)) {
+    return { error: DOMINGO_CRAZY_BLOCKED_MESSAGE, discount: 0 };
+  }
 
   if (NORMALIZED_COMBO_CODES.has(normalized)) {
     return { error: "Ese código expiró", discount: 0 };

@@ -20,7 +20,7 @@ import styles from "./BurgerModal.module.css";
 const SIZE_ORDER = ["simple", "doble", "triple"];
 const SIZE_LABEL = { simple: "Simple", doble: "Doble", triple: "Triple" };
 
-export default function BurgerModal({ open, burger, origin, onClose, onAdd }) {
+export default function BurgerModal({ open, burger, origin, initialSize = null, onClose, onAdd }) {
   const regalo = useRegaloState();
   const [show, setShow] = React.useState(false);
 
@@ -57,7 +57,9 @@ export default function BurgerModal({ open, burger, origin, onClose, onAdd }) {
   React.useEffect(() => {
     if (!open || !burger) return;
     const first =
-      SIZE_ORDER.find((candidate) => burger.prices?.[candidate] != null) || null;
+      initialSize && burger.prices?.[initialSize] != null
+        ? initialSize
+        : SIZE_ORDER.find((candidate) => burger.prices?.[candidate] != null) || null;
     const forcedIds = getEffectiveForcedRemovals(burger).map((r) => r.id);
     setWantsPapas(false);
     setPapasImprovements([]);
@@ -75,7 +77,7 @@ export default function BurgerModal({ open, burger, origin, onClose, onAdd }) {
       papasOpen: false,
       papasDraftIds: [],
     });
-  }, [open, burger]);
+  }, [open, burger, initialSize]);
 
   useEscapeToClose(open && !hasNestedModalOpen, onClose);
 

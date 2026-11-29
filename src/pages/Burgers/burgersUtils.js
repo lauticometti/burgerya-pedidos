@@ -1,6 +1,7 @@
 import { toast } from "../../utils/toast";
 import { buildBurgerLineKey } from "../../utils/cartKeys";
 import { getArgentinaName } from "../../utils/argentinaNames";
+import { DOMINGO_CRAZY_OFFER_ID } from "../../utils/domingoCrazy";
 
 export function notifyUnavailableBurger(burger, reason = "no disponible por hoy") {
   const displayName = getArgentinaName(burger.name) || burger.name;
@@ -63,6 +64,10 @@ export function buildBurgerCartItem(
       friesId: papasIds[0] || null,
       papasIds,
       removedIngredientIds: removedIds,
+      // Domingo Crazy: la línea no admite cupones ni regalos.
+      ...(priceInfo.offerId === DOMINGO_CRAZY_OFFER_ID
+        ? { comboLocked: true, comboLockedBy: DOMINGO_CRAZY_OFFER_ID }
+        : {}),
     },
   };
 }
