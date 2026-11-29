@@ -1,11 +1,14 @@
-﻿.card {
-  margin-bottom: 12px;
+.card {
+  margin-bottom: 0;
+  padding: 1.25rem 0;
 }
 
 .title {
-  margin-bottom: 8px;
-  opacity: 0.85;
-  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .fields {
@@ -15,8 +18,10 @@
 }
 
 .question {
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .choiceRow {
@@ -27,7 +32,7 @@
 
 .choiceButton {
   appearance: none;
-  border: 1px solid var(--ink);
+  border: 2px solid var(--ink);
   background: var(--bg);
   color: var(--ink);
   border-radius: 999px;
@@ -36,7 +41,8 @@
   padding: 8px 16px;
   font-size: 14px;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
   white-space: normal;
   cursor: pointer;
   transition: transform 0.06s ease,
@@ -53,8 +59,7 @@
 .choiceButtonActive {
   background: var(--ink);
   color: var(--on-ink);
-  border-color: transparent;
-  box-shadow: none;
+  border-color: var(--ink);
 }
 
 .splitPayRow {
@@ -72,9 +77,9 @@
 }
 
 .splitPayLabel {
-  font-size: 12px;
-  font-weight: 700;
-  opacity: 0.7;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--muted);
 }
 
 .slotButton {
@@ -82,8 +87,8 @@
   text-align: left;
   background: var(--bg);
   color: var(--text);
-  border: 1px solid var(--ink);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
   padding: 12px 36px 12px 12px;
   font-size: 15px;
   font-weight: 700;
@@ -109,18 +114,18 @@
 }
 
 .emptySlots {
-  font-size: 13px;
-  opacity: 0.8;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .slotSelector select {
   appearance: none;
   width: 100%;
-  background: var(--bg) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc62a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 12px center;
+  background: var(--bg) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 12px center;
   background-size: 20px;
   padding: 12px 36px 12px 12px;
-  border: 1px solid var(--ink);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
   color: var(--ink);
   font-size: 15px;
   font-weight: 700;

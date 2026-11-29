@@ -10,10 +10,10 @@
   gap: 8px;
   width: 100%;
   appearance: none;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   background: var(--panel);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: 999px;
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 700;

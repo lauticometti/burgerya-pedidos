@@ -8,9 +8,8 @@
   right: 0;
   bottom: 0;
   background: var(--bg);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
+  border-top: 2px solid var(--line);
+  padding: 0.75rem 0;
   z-index: 40;
 }
 

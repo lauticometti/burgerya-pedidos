@@ -11,21 +11,21 @@
   gap: 8px;
   min-height: 36px;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: 14px;
   font-size: 13px;
   line-height: 1.25;
 }
 
 .covered {
-  border: 1px solid var(--ink);
-  background: var(--soft);
+  border: 2px solid var(--ink);
+  background: var(--bg);
 }
 
 .uncovered {
-  border: 1px solid var(--ink);
-  background: var(--soft);
-  color: var(--text);
-  font-weight: 700;
+  border: 2px dashed var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .iconOk,
@@ -45,8 +45,8 @@
 .label {
   flex: 1;
   min-width: 0;
-  font-weight: 700;
-  opacity: 0.9;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
 
 .price {

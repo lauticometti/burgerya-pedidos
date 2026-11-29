@@ -17,10 +17,10 @@
   justify-content: center;
   gap: 4px;
   appearance: none;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   background: var(--panel);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 10px 6px;
   font-size: 12px;
   line-height: 1.2;
