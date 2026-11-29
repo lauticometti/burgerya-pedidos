@@ -4,6 +4,8 @@ import { dbardoCoupons } from "../data/dbardoCoupons";
 import { getBurgerPriceInfo } from "./burgerPricing";
 import { buildBurgerCartItem } from "../pages/Burgers/burgersUtils";
 import { evaluateCoupon, evaluateDbardoStack } from "./coupons";
+import { buildWhatsAppText } from "./whatsapp";
+import { getDailyFeature } from "./dailyFeaturePromo";
 import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
 
 const TODAY = new Date("2026-11-29T21:00:00-03:00");
@@ -37,6 +39,25 @@ describe("Domingo Crazy (29/11/2026)", () => {
   it("solo la línea en promo queda bloqueada", () => {
     expect(line("doble", TODAY).meta.comboLocked).toBe(true);
     expect(line("simple", TODAY).meta.comboLocked).toBeUndefined();
+  });
+
+  it("WhatsApp marca solo la línea en promo", () => {
+    const message = decodeURIComponent(
+      buildWhatsAppText({
+        name: "Test",
+        pay: "Transferencia",
+        deliveryMode: "Retiro",
+        items: [line("doble", TODAY), line("simple", TODAY)],
+        totals: { productsSubtotal: 23000, discountAmount: 0, deliveryFee: 0, grandTotal: 23000 },
+      }),
+    );
+    expect(message).toContain("1 Cheese doble (DOMINGO CRAZY)");
+    expect(message).not.toContain("Cheese simple (DOMINGO CRAZY)");
+  });
+
+  it("la recomendada del domingo no cambia", () => {
+    expect(getDailyFeature(TODAY).burgerId).toBe("lautiboom");
+    expect(getBurgerPriceInfo(byId("lautiboom"), "doble", TODAY).finalPrice).toBe(15000);
   });
 
   it("no se combina con cupones ni con D BARDO", () => {

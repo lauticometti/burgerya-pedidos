@@ -20,7 +20,7 @@ import styles from "./BurgerModal.module.css";
 const SIZE_ORDER = ["simple", "doble", "triple"];
 const SIZE_LABEL = { simple: "Simple", doble: "Doble", triple: "Triple" };
 
-export default function BurgerModal({ open, burger, origin, initialSize = null, onClose, onAdd }) {
+export default function BurgerModal({ open, burger, origin, initialSize = null, tag = null, onClose, onAdd }) {
   const regalo = useRegaloState();
   const [show, setShow] = React.useState(false);
 
@@ -211,6 +211,8 @@ export default function BurgerModal({ open, burger, origin, initialSize = null, 
               decoding="async"
               fetchPriority="high"
             />
+
+            {tag ? <div className={styles.tag}>{tag}</div> : null}
 
             <div className={styles.name}>
               <ProductName name={burger.name} />

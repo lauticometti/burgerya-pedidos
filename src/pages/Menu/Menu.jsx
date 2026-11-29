@@ -161,6 +161,11 @@ export default function Menu() {
   const featuredBurger = dailyFeatureBurgerId
     ? burgersById[dailyFeatureBurgerId]
     : null;
+  // Con Domingo Crazy arriba, la recomendada se marca en su fila y su modal.
+  const featuredTagFor = (burgerId) =>
+    isDomingoCrazyDay(storeDateKey) && burgerId && burgerId === dailyFeatureBurgerId
+      ? `recomendada del ${dailyFeatureWeekdayLabel.toLowerCase()}`
+      : null;
 
   const burgerItems = React.useMemo(
     () =>
@@ -384,8 +389,8 @@ export default function Menu() {
             <strong>{REGALO_RECAP_TITLE}</strong> {REGALO_RECAP_SUBTITLE}
           </div>
         ) : null}
-        {/* Domingo Crazy (solo 29/11): protagonista. La recomendada del día
-            queda debajo, en segundo plano. */}
+        {/* Domingo Crazy (solo 29/11): único protagonista de arriba. La
+            recomendada del día conserva precio y se marca en su fila y modal. */}
         {isDomingoCrazyDay(storeDateKey) && burgersById[DOMINGO_CRAZY_BURGER_ID] ? (
           <DomingoCrazyBanner
             burger={burgersById[DOMINGO_CRAZY_BURGER_ID]}
@@ -397,7 +402,7 @@ export default function Menu() {
           />
         ) : null}
         {/* Promo Coca de regalo (dobles y triples): reemplaza a la recomendada mientras dura. */}
-        {regalo.campaignActive ? null : cokeGiftOn ? (
+        {regalo.campaignActive || isDomingoCrazyDay(storeDateKey) ? null : cokeGiftOn ? (
           <CokeGiftFeature
             onCta={() =>
               burgersListRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
@@ -489,6 +494,8 @@ export default function Menu() {
                 }}>
                 {showRegaloPrices ? (
                   <span className={`${styles.badge} ${styles.regaloBadge}`}>{REGALO_BADGE}</span>
+                ) : featuredTagFor(burger.id) ? (
+                  <span className={styles.badge}>{featuredTagFor(burger.id)}</span>
                 ) : entry.badge ? (
                   <span className={styles.badge}>{entry.badge}</span>
                 ) : null}
@@ -784,6 +791,7 @@ export default function Menu() {
         burger={activeBurger}
         origin={modalOrigin}
         initialSize={modalInitialSize}
+        tag={featuredTagFor(activeBurger?.id)}
         onClose={() => {
           setModalOpen(false);
           setActiveBurger(null);
