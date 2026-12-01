@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--scrim);
   z-index: 50;
   opacity: 0;
   clip-path: circle(0 at var(--origin-x, 50%) var(--origin-y, 50%));

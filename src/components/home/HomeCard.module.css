@@ -8,7 +8,7 @@
 }
 
 .card:hover {
-  border-color: rgba(0,0,0,0.2);
+  border-color: var(--hair-strong);
   background: var(--soft);
 }
 
@@ -56,8 +56,8 @@
   background: linear-gradient(
     180deg,
     var(--soft) 0%,
-    rgba(0,0,0,0.45) 55%,
-    rgba(0,0,0,0.78) 100%
+    var(--scrim-weak) 55%,
+    var(--scrim-strong) 100%
   );
 }
 

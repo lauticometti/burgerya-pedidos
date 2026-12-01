@@ -28,3 +28,6 @@ dist-ssr
 *.sln
 *.sw?
 .git-credentials
+
+# Capturas del navegador de pruebas
+.playwright-mcp/

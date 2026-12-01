@@ -47,7 +47,7 @@
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  filter: var(--photo-shadow);
 
   @media (min-width: 520px) {
     width: 190px;
@@ -68,7 +68,7 @@
   left: -6px;
   transform: rotate(-6deg) scale(1.08);
   z-index: 2;
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65))
+  filter: var(--photo-shadow)
     drop-shadow(0 0 12px var(--ink));
 }
 

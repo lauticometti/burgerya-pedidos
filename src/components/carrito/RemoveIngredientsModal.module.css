@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: var(--scrim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,7 +58,7 @@
 .list::-webkit-scrollbar-thumb {
   background: var(--ink);
   border-radius: 999px;
-  border: 2px solid #0f0f10;
+  border: 2px solid var(--line);
   color: var(--on-ink);
 }
 
@@ -69,7 +69,7 @@
   padding: 10px;
   border-radius: 10px;
   background: var(--soft);
-  border: 1px solid rgba(0,0,0,0.09);
+  border: 1px solid var(--hair-weak);
 }
 
 .rowOn {

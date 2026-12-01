@@ -1,7 +1,7 @@
 ﻿.section {
   border-radius: 18px;
   padding: 14px;
-  border: 1px solid rgba(0,0,0,0.11);
+  border: 1px solid var(--hair-weak);
   margin-bottom: 14px;
 }
 
@@ -68,12 +68,12 @@
       var(--bg),
       transparent 70%
     ),
-    linear-gradient(135deg, var(--bg), rgba(0,0,0,0.8));
+    linear-gradient(135deg, var(--bg), var(--scrim-strong));
   box-shadow: none;
 }
 
 .especial {
-  border-color: rgba(0,0,0,0.2);
+  border-color: var(--hair-strong);
   background: radial-gradient(
       900px 360px at 0% 0%,
       var(--soft),
