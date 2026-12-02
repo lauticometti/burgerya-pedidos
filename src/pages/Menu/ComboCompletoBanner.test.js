@@ -60,12 +60,13 @@ describe("el combo no acumula con otras promos", () => {
     const date = new Date("2026-11-23T20:00:00-03:00");
     const { burgerItem } = buildComboCompletoCartItems(date);
 
-    // BURGER10 estuvo vigente el 4 y 5/11 — se simula esa fecha para probar
-    // la lógica sin depender de que el cupón siga activo hoy.
+    // BURGER10 está vigente el 2 y 3/12 — se simula esa fecha para probar
+    // la lógica sin depender de que el cupón siga activo cuando se corra
+    // este test (la ventana se mueve cada vez que se reactiva el cupón).
     const result = evaluateCoupon({
       code: "BURGER10",
       cartItems: [burgerItem],
-      now: new Date("2026-11-04T20:00:00-03:00"),
+      now: new Date("2026-12-02T20:00:00-03:00"),
     });
 
     expect(result.discount).toBe(0);

@@ -7,7 +7,7 @@ import { computeCheckoutTotals } from "./checkoutTotals";
 import { getRegaloState } from "./regaloCampaign";
 import { isCokePromoAvailable } from "./cokePromo";
 
-const NOW = new Date("2026-11-04T20:00:00-03:00");
+const NOW = new Date("2026-12-02T20:00:00-03:00");
 const burger = (overrides = {}) => ({
   key: "burger:cheese:doble",
   qty: 1,
@@ -53,13 +53,13 @@ describe("BURGER10: base exclusiva de hamburguesas", () => {
 
 describe("BURGER10: limites absolutos en Buenos Aires", () => {
   it.each([
-    ["2026-11-04T02:59:59.999Z", false],
-    ["2026-11-04T03:00:00.000Z", true],
-    ["2026-11-05T00:00:00-03:00", true],
-    ["2026-11-06T02:59:59.999Z", true],
-    ["2026-11-06T03:00:00.000Z", false],
-    ["2026-11-06T03:00:00.001Z", false],
-    ["2026-11-11T20:00:00-03:00", false],
+    ["2026-12-02T02:59:59.999Z", false],
+    ["2026-12-02T03:00:00.000Z", true],
+    ["2026-12-03T00:00:00-03:00", true],
+    ["2026-12-04T02:59:59.999Z", true],
+    ["2026-12-04T03:00:00.000Z", false],
+    ["2026-12-04T03:00:00.001Z", false],
+    ["2026-12-09T20:00:00-03:00", false],
   ])("%s: activo=%s", (date, active) => {
     const result = evaluate([burger()], new Date(date));
     expect(result.discount).toBe(active ? 1550 : 0);
@@ -91,8 +91,8 @@ describe("BURGER10: promociones sin acumulacion", () => {
   });
 
   it.each([
-    ["2026-11-04T20:00:00-03:00", "american"],
-    ["2026-11-05T20:00:00-03:00", "smoklahoma"],
+    ["2026-12-02T20:00:00-03:00", "american"],
+    ["2026-12-03T20:00:00-03:00", "smoklahoma"],
   ])("usa los precios automaticos reales del %s", (date, id) => {
     const now = new Date(date);
     const menuBurger = burgers.find((item) => item.id === id);

@@ -164,8 +164,8 @@ describe("TRIPLE", () => {
 });
 
 describe("BURGER10", () => {
-  const WEDNESDAY = new Date("2026-11-04T20:00:00-03:00");
-  const THURSDAY = new Date("2026-11-05T20:00:00-03:00");
+  const WEDNESDAY = new Date("2026-12-02T20:00:00-03:00");
+  const THURSDAY = new Date("2026-12-03T20:00:00-03:00");
   const SIMPLE_CON_CEBOLLA = {
     ...SIMPLE,
     key: "burger:cheese:simple:cebolla",
@@ -195,14 +195,14 @@ describe("BURGER10", () => {
     );
   });
 
-  it("vale miercoles 4/11 y jueves 5/11, no antes ni despues (BA)", () => {
+  it("vale miercoles 2/12 y jueves 3/12, no antes ni despues (BA)", () => {
     expect(evalCode("BURGER10", [DOBLE], WEDNESDAY).appliedCode).toBe("BURGER10");
     expect(evalCode("BURGER10", [DOBLE], THURSDAY).appliedCode).toBe("BURGER10");
-    expect(evalCode("BURGER10", [DOBLE], new Date("2026-11-03T23:59:59-03:00")).error).toBe(
-      "BURGER10 es válido miércoles 4/11 y jueves 5/11 (BA)",
+    expect(evalCode("BURGER10", [DOBLE], new Date("2026-12-01T23:59:59-03:00")).error).toBe(
+      "BURGER10 es válido miércoles 2/12 y jueves 3/12 (BA)",
     );
-    expect(evalCode("BURGER10", [DOBLE], new Date("2026-11-06T00:00:00-03:00")).error).toBe(
-      "BURGER10 es válido miércoles 4/11 y jueves 5/11 (BA)",
+    expect(evalCode("BURGER10", [DOBLE], new Date("2026-12-04T00:00:00-03:00")).error).toBe(
+      "BURGER10 es válido miércoles 2/12 y jueves 3/12 (BA)",
     );
   });
 });
