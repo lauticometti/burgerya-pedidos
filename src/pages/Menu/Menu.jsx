@@ -141,6 +141,7 @@ export default function Menu() {
 
   // Section nav active tracking
   const [activeSection, setActiveSection] = React.useState("burgers");
+  const stickyTopRef = React.useRef(null);
   const burgersRef = React.useRef(null);
   const papasRef = React.useRef(null);
   const dipsRef = React.useRef(null);
@@ -201,8 +202,26 @@ export default function Menu() {
   const dipsControls = useCarouselControls(dipsScrollRef, 220);
   const bebidasControls = useCarouselControls(bebidasScrollRef, 220);
 
-  // Marcar sección activa: elegir la sección cuyo tope cruzó la línea
-  // de activación (40% del viewport). Robusto para secciones cortas como Dips.
+  // Altura real de la barra fija (cambia con el tamaño de letra y el ancho):
+  // la usan scroll-margin-top de las secciones y el aire final en el CSS.
+  React.useLayoutEffect(() => {
+    const el = stickyTopRef.current;
+    if (!el) return undefined;
+    const root = document.documentElement;
+    const write = () => root.style.setProperty("--menu-sticky-h", `${el.offsetHeight}px`);
+    write();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(write);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--menu-sticky-h");
+    };
+  }, []);
+
+  // Marcar sección activa: la última cuyo tope ya pasó por debajo de la barra
+  // fija (+ 8px de aire). Como el final de la página tiene espacio de sobra,
+  // incluso Dips y Bebidas pueden llegar hasta ahí.
   React.useEffect(() => {
     const refs = [
       { id: "burgers", ref: burgersRef },
@@ -212,7 +231,8 @@ export default function Menu() {
     ];
 
     function updateActive() {
-      const line = window.innerHeight * 0.4;
+      const stickyH = stickyTopRef.current?.offsetHeight ?? 0;
+      const line = stickyH + 8 + 4;
       let current = refs[0].id;
       for (const { id, ref } of refs) {
         const el = ref.current;
@@ -265,6 +285,7 @@ export default function Menu() {
 
   function scrollToSection(id) {
     const map = { burgers: burgersRef, papas: papasRef, dips: dipsRef, bebidas: bebidasRef };
+    // scroll-margin-top (CSS) deja el título justo debajo de la barra fija.
     map[id]?.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -355,7 +376,7 @@ export default function Menu() {
   return (
     <Page>
       {/* Barra fija: logo + "carrito · N" + pestañas, visible durante todo el scroll. */}
-      <div className={styles.stickyTop}>
+      <div className={styles.stickyTop} ref={stickyTopRef}>
         <BrandLogo />
         <SectionNav active={activeSection} onSelect={scrollToSection} />
       </div>

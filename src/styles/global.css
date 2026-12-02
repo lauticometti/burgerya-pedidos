@@ -18,6 +18,7 @@
   --scrim: rgba(0, 0, 0, 0.7); /* fondo de los modales */
   --scrim-weak: rgba(0, 0, 0, 0.45);
   --scrim-strong: rgba(0, 0, 0, 0.8);
+  --modal-scrim: rgba(0, 0, 0, 0.6); /* overlay de los popups */
 
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --tracking-tight: -0.045em;
@@ -50,6 +51,7 @@
     --scrim: rgba(0, 0, 0, 0.8);
     --scrim-weak: rgba(0, 0, 0, 0.55);
     --scrim-strong: rgba(0, 0, 0, 0.88);
+    --modal-scrim: rgba(0, 0, 0, 0.75);
     --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
   }
 }

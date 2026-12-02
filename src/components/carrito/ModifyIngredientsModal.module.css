@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: var(--scrim);
+  background: var(--modal-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,8 +14,8 @@
   max-width: 400px;
   max-height: 82vh;
   background: var(--bg);
-  border: 0;
-  border-radius: 24px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
   padding: 14px;
   display: flex;
   flex-direction: column;

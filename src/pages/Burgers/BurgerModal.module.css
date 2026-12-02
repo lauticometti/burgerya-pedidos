@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: var(--scrim);
+  background: var(--modal-scrim);
   z-index: 50;
   opacity: 0;
   clip-path: circle(0 at var(--origin-x, 50%) var(--origin-y, 50%));
@@ -32,9 +32,10 @@
   width: 100%;
   max-width: min(100vw, 720px);
   max-height: 92vh;
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--radius) var(--radius) 0 0;
   background: var(--bg);
-  border: 0;
+  border: 2px solid var(--text);
+  border-bottom-width: 0;
   overflow: hidden;
   position: relative;
   margin: 0;

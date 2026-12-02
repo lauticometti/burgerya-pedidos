@@ -20,11 +20,15 @@
 /* ── Secciones ── */
 .section {
   margin-bottom: 3.5rem;
-  scroll-margin-top: 1rem;
+  /* Barra fija (altura real medida en Menu.jsx) + 8px de aire. */
+  scroll-margin-top: calc(var(--menu-sticky-h, 7rem) + 8px);
 }
 
+/* La última sección llena al menos una pantalla bajo la barra: así Dips y
+   Bebidas también pueden subir hasta quedar justo debajo de las pestañas. */
 .section:last-of-type {
   margin-bottom: 0;
+  min-height: calc(100svh - var(--menu-sticky-h, 7rem) - 8px);
 }
 
 .sectionHead {
