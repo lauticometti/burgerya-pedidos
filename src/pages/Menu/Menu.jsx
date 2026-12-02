@@ -1,4 +1,5 @@
 import React from "react";
+import { createBebidaItem, createCervezaItem } from "../../utils/cartItemBuilders";
 import { burgers, papas as papasData, bebidas, dips, cervezas } from "../../data/menu";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import ArgentinaNamesNotice from "../../components/alerts/ArgentinaNamesNotice";
@@ -739,13 +740,7 @@ export default function Menu() {
                     });
                     return;
                   }
-                  cart.add({
-                    key: `${isCerveza ? "cerveza" : "bebida"}:${item.id}`,
-                    name: item.orderName || item.name,
-                    qty: 1,
-                    unitPrice: item.price,
-                    meta: { type: isCerveza ? "cerveza" : "bebida" },
-                  });
+                  cart.add(isCerveza ? createCervezaItem(item) : createBebidaItem(item));
                   toast.added(item.name);
                 }}>
                 <div className={styles.bebidaInfo}>
