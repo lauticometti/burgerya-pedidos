@@ -8,7 +8,7 @@
   --ink: #000; /* fondo de botones y píldoras negras */
   --on-ink: #fff; /* texto sobre --ink */
   --text: #111;
-  --muted: #777;
+  --muted: #595959; /* 7:1 sobre blanco */
   --line: #000; /* líneas separadoras / bordes (usar con 2px) */
   --hair-weak: rgba(0, 0, 0, 0.09); /* bordes finos, los más suaves */
   --hair: rgba(0, 0, 0, 0.14); /* bordes finos secundarios */

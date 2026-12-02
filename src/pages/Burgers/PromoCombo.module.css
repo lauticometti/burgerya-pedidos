@@ -123,9 +123,8 @@
 
 .includesLine {
   margin: 0 0 4px 0;
-  font-size: 11px;
-  color: var(--text);
-  opacity: 0.7;
+  font-size: 0.875rem;
+  color: var(--muted);
   line-height: 1.2;
 }
 

@@ -33,7 +33,7 @@
 }
 
 .mapHint {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -64,7 +64,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 

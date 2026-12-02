@@ -35,8 +35,8 @@
 }
 
 .subtitle {
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .actions {

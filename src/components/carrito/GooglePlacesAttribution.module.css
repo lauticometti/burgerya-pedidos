@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 0.875rem;
   padding: 2px 2px;
-  opacity: 0.85;
+  color: var(--muted);
 }
 
 .prefix {

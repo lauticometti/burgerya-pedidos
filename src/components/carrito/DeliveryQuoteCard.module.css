@@ -1,6 +1,6 @@
 .hint {
-  font-size: 12px;
-  opacity: 0.65;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* Cubierto y fuera de cobertura comparten la misma forma: UNA linea baja. */

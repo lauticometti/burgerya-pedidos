@@ -4,14 +4,14 @@
 
 .pageNote {
   margin: 0 0 14px;
-  font-size: 13px;
-  opacity: 0.8;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .sectionTitle {
   margin-bottom: 8px;
-  opacity: 0.85;
   font-weight: 700;
+  color: var(--muted);
 }
 
 .row {
@@ -37,21 +37,21 @@
 
 .price {
   margin-top: 10px;
-  opacity: 0.9;
+  color: var(--muted);
 }
 
 .unitPrice {
-  font-size: 12px;
-  opacity: 0.85;
+  font-size: 0.875rem;
   margin-left: 6px;
+  color: var(--muted);
 }
 
 .savings {
   margin-top: 6px;
   display: grid;
   gap: 2px;
-  font-size: 12px;
-  opacity: 0.85;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .savingsPositive {
@@ -70,9 +70,9 @@
 }
 
 .subtle {
-  font-size: 13px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   margin-top: 2px;
+  color: var(--muted);
 }
 
 .pickGroups {
@@ -192,13 +192,13 @@
 }
 
 .empty {
-  opacity: 0.7;
+  color: var(--muted);
 }
 
 .remaining {
   margin-top: 10px;
-  font-size: 13px;
-  opacity: 0.75;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 

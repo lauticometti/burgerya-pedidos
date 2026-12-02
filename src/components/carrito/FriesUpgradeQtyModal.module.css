@@ -35,8 +35,8 @@
 }
 
 .subtitle {
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .stepper {
@@ -55,15 +55,15 @@
 
 .scope {
   text-align: center;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 700;
-  opacity: 0.85;
+  color: var(--muted);
 }
 
 .detail {
   text-align: center;
-  font-size: 12px;
-  opacity: 0.65;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .actions {

@@ -157,10 +157,12 @@ export default function Menu() {
   const featuredBurger = dailyFeatureBurgerId
     ? burgersById[dailyFeatureBurgerId]
     : null;
-  // Con Domingo Crazy arriba, la recomendada se marca en su fila y su modal.
+  // La recomendada se marca todos los días en su fila y su modal.
   const featuredTagFor = (burgerId) =>
-    isDomingoCrazyDay(storeDateKey) && burgerId && burgerId === dailyFeatureBurgerId
-      ? `recomendada del ${dailyFeatureWeekdayLabel.toLowerCase()}`
+    burgerId && burgerId === dailyFeatureBurgerId
+      ? dailyFeatureWeekdayLabel
+        ? `recomendada del ${dailyFeatureWeekdayLabel.toLowerCase()}`
+        : "recomendada de hoy"
       : null;
 
   const burgerItems = React.useMemo(

@@ -118,7 +118,7 @@
 
 .cokePromoRibbonSub,
 .cokePromoRibbonNote {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.3;
@@ -330,7 +330,7 @@
 }
 
 .priceBtnOriginal {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: line-through;
@@ -458,7 +458,7 @@
 }
 
 .regaloOriginal {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: line-through;
@@ -475,7 +475,7 @@
 .recapStrip {
   margin: 0 0 1rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.35;
 }

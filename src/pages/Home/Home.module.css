@@ -28,14 +28,14 @@
 }
 
 .subtitle {
-  opacity: 0.75;
   margin-bottom: 12px;
+  color: var(--muted);
 }
 
 .scheduleHint {
-  font-size: 12px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   margin-bottom: 12px;
+  color: var(--muted);
 }
 
 .cards {
