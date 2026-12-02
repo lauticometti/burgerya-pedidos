@@ -23,8 +23,19 @@ export const COMBO_COMPLETO_DIP_ID = "dip_mil_islas";
 export const COMBO_COMPLETO_PRICE = 18000;
 const COMBO_COMPLETO_NOTE = "Combo completo";
 
-export function isComboCompletoActive(parts = getArgentinaTimeParts()) {
+// INTERRUPTOR GENERAL. En false el combo no se muestra ni se puede agregar,
+// sea cual sea la fecha. Para reactivarlo: ponerlo en true Y cambiar
+// COMBO_COMPLETO_DATE_KEY por el día de la promo (sale solo a las 00hs).
+// OJO al reactivar: el dip del combo sale de regalo (el ajuste del precio fijo
+// va entero en el dip), lo que choca con la regla "ningún dip es gratis".
+export const COMBO_COMPLETO_ENABLED = false;
+
+export function isComboCompletoDate(parts = getArgentinaTimeParts()) {
   return parts.dateKey === COMBO_COMPLETO_DATE_KEY;
+}
+
+export function isComboCompletoActive(parts = getArgentinaTimeParts()) {
+  return COMBO_COMPLETO_ENABLED && isComboCompletoDate(parts);
 }
 
 // Arma las 3 líneas del combo (burger + bebida + dip). Pura, sin tocar el
@@ -63,7 +74,7 @@ export function buildComboCompletoCartItems(date = new Date()) {
 
 export default function ComboCompletoBanner({ onAdd }) {
   const cart = useCart();
-  const built = buildComboCompletoCartItems();
+  const built = COMBO_COMPLETO_ENABLED ? buildComboCompletoCartItems() : null;
   if (!built) return null;
   const { burger, bebida, dip, burgerItem, bebidaItem, dipItem } = built;
 
@@ -71,7 +82,7 @@ export default function ComboCompletoBanner({ onAdd }) {
     isItemUnavailable(burger) || isItemUnavailable(bebida) || isItemUnavailable(dip);
 
   function handleAdd() {
-    if (unavailable) return;
+    if (!COMBO_COMPLETO_ENABLED || unavailable) return;
     cart.add(burgerItem);
     cart.add(bebidaItem);
     cart.add(dipItem);

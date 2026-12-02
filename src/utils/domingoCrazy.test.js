@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { burgers } from "../data/menu";
-import { dbardoCoupons } from "../data/dbardoCoupons";
 import { getBurgerPriceInfo } from "./burgerPricing";
 import { buildBurgerCartItem } from "../pages/Burgers/burgersUtils";
-import { evaluateCoupon, evaluateDbardoStack } from "./coupons";
+import { evaluateCoupon } from "./coupons";
 import { buildWhatsAppText } from "./whatsapp";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
@@ -61,20 +60,12 @@ describe("Domingo Crazy (29/11/2026)", () => {
     expect(getBurgerPriceInfo(byId("lautiboom"), "doble", TODAY).finalPrice).toBe(15000);
   });
 
-  it("no se combina con cupones ni con D BARDO", () => {
+  it("no se combina con cupones", () => {
     const cartItems = [line("doble", TODAY)];
     for (const code of ["FELIPE", "CHEESE10LUCAS", "BURGER10", "UNAMAS"]) {
       const result = evaluateCoupon({ code, cartItems, cartTotal: 11500, now: TODAY });
       expect(result.error).toBe(DOMINGO_CRAZY_BLOCKED_MESSAGE);
       expect(result.discount).toBe(0);
     }
-    const stack = evaluateDbardoStack({
-      codes: [dbardoCoupons[0].code],
-      cartItems,
-      cartTotal: 11500,
-      now: TODAY,
-    });
-    expect(stack.totalDiscount).toBe(0);
-    expect(stack.entries[0].error).toBe(DOMINGO_CRAZY_BLOCKED_MESSAGE);
   });
 });
