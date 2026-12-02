@@ -137,6 +137,7 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
             alt={burger.name}
             width={900}
             height={560}
+            fetchPriority="high"
             className={styles.img}
           />
         </div>
@@ -175,7 +176,7 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
                       e.stopPropagation();
                       onAddToCart(burger, size);
                     }}
-                    aria-label={`${info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(info.finalPrice)}, agregar ${burger.name} ${label}`}>
+                    aria-label={`${label.charAt(0)} ${info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(info.finalPrice)}, agregar ${burger.name} ${label}`}>
                     <span aria-hidden="true">{label.charAt(0)}</span>
                     {info.hasDiscount ? (
                       <span className={styles.sizeBtnPriceOriginal}>{formatMoney(info.basePrice)}</span>
