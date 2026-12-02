@@ -15,7 +15,7 @@ export default function CokeGiftFeature({ onCta }) {
         <div className={styles.visual} aria-hidden="true">
           <img
             className={styles.burger}
-            src={resolvePublicPath("/burgers/bacon.svg")}
+            src={resolvePublicPath("/burgers/bacon.webp")}
             alt=""
             loading="eager"
             decoding="async"

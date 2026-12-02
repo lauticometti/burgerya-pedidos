@@ -5,10 +5,10 @@ import ClosedBanner from '../alerts/ClosedBanner';
 export default function Page({ children, className = '' }) {
   const classes = [styles.page, className].filter(Boolean).join(' ');
   return (
-    <div className={classes}>
+    <main className={classes}>
       <ClosedBanner />
       <OpenTodayAlert />
       {children}
-    </div>
+    </main>
   );
 }

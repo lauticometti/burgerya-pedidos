@@ -65,13 +65,13 @@ export default function PromoCombo({ visible = PROMO_VISIBLE }) {
     <div className={styles.wrapper} aria-label="Promoción Corta la Semana">
       <div className={styles.burgerStage}>
         <img
-          src="/burgers/lautiboom.svg"
+          src="/burgers/lautiboom.webp"
           alt=""
           aria-hidden="true"
           className={`${styles.burgerImg} ${styles.burgerBack}`}
         />
         <img
-          src="/burgers/bacon.svg"
+          src="/burgers/bacon.webp"
           alt=""
           aria-hidden="true"
           className={`${styles.burgerImg} ${styles.burgerFront}`}

@@ -18,13 +18,13 @@ export default function BrandLogo() {
         to="/"
         className={styles.link}
         onClick={scrollToTop}
-        aria-label="Volver al menú de burgers">
+        aria-label="burger ya. Volver al menú de burgers">
         <div className={styles.text}>burger ya.</div>
       </Link>
       <Link
         to="/carrito"
         className={styles.cartPill}
-        aria-label={`Ver carrito, ${count} ${count === 1 ? "producto" : "productos"}`}>
+        aria-label={`carrito · ${count} ${count === 1 ? "producto" : "productos"}. Ver carrito`}>
         carrito · {count}
       </Link>
     </div>

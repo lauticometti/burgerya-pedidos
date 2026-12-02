@@ -485,7 +485,6 @@ export default function Menu() {
                 className={`${styles.burgerCard} ${isUnavailable ? styles.cardUnavailable : ""}`}
                 role="button"
                 tabIndex={0}
-                aria-label={`Ver opciones de ${burger.name}`}
                 onClick={(evt) => openBurger(burger, evt)}
                 onKeyDown={(evt) => {
                   if (evt.key === "Enter" || evt.key === " ") {
@@ -505,6 +504,8 @@ export default function Menu() {
                     className={`${styles.burgerImg}${burger.id === "smoklahoma" ? ` ${styles.burgerImgSmoklahoma}` : ""}`}
                     src={resolvePublicPath(burger.img || "/burgers/placeholder.svg")}
                     alt={burger.name}
+                    width={900}
+                    height={560}
                     loading={i < 2 ? "eager" : "lazy"}
                     fetchPriority={i < 2 ? "high" : "auto"}
                     decoding="async"
@@ -535,7 +536,7 @@ export default function Menu() {
                             type="button"
                             className={styles.priceBtn}
                             disabled={isUnavailable}
-                            aria-label={`Agregar ${burger.name} ${label} por ${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}`}
+                            aria-label={`${(showRegaloPrices && size !== "triple") || info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}, agregar ${burger.name} ${label}`}
                             onClick={(evt) => {
                               evt.stopPropagation();
                               if (isUnavailable) {
