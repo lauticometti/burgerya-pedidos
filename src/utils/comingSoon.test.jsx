@@ -17,12 +17,14 @@ import BebidasModal from "../components/carrito/BebidasModal";
 const byId = (id) => bebidas.find((b) => b.id === id);
 
 describe("bebidas próximamente: datos", () => {
-  it("las 5 nuevas están con comingSoon, sin foto y con su precio", () => {
+  it("las 7 nuevas están con comingSoon, sin foto y con su precio", () => {
     const expected = {
       sprite_600: 2500,
       sprite_175: byId("coca_175").price,
       aquarius_pera_600: 2500,
       aquarius_pera_225: 4500,
+      aquarius_manzana_600: 2500,
+      aquarius_manzana_225: 4500,
       smart_water_591: 2500,
     };
     for (const [id, price] of Object.entries(expected)) {
@@ -34,6 +36,9 @@ describe("bebidas próximamente: datos", () => {
       expect("isAvailable" in b).toBe(false);
     }
     expect(byId("sprite_175").price).toBe(4500);
+    expect(bebidas.filter((b) => b.comingSoon).map((b) => b.id).sort()).toEqual(
+      Object.keys(expected).sort(),
+    );
   });
 
   it("las Coca siguen a la venta", () => {

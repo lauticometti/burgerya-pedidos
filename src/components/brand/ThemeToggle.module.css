@@ -1,0 +1,15 @@
+.toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  white-space: nowrap;
+}

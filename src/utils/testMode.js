@@ -15,11 +15,45 @@ export function shouldForceOpen({ search = "", vercelEnv = "", hostname = "", is
   return isDev;
 }
 
+const STORAGE_KEY = "burgerya:modo-prueba";
+
+// El parámetro se recuerda en la pestaña (sessionStorage) para no perderlo al
+// recargar o volver a entrar sin él. ?abierto=0 lo apaga. Los mismos candados
+// de shouldForceOpen valen también para lo recordado.
+export function resolveTestMode({ search = "", storage, ...env }) {
+  const param = new URLSearchParams(search).get("abierto");
+  let remembered = false;
+  try {
+    if (param !== null && param !== "1") storage?.removeItem(STORAGE_KEY);
+    remembered = param === null && storage?.getItem(STORAGE_KEY) === "1";
+  } catch {
+    // storage bloqueado: vale solo el parámetro de la URL
+  }
+  const active = shouldForceOpen({ ...env, search: remembered ? "?abierto=1" : search });
+  if (active) {
+    try {
+      storage?.setItem(STORAGE_KEY, "1");
+    } catch {
+      // sin storage sigue valiendo mientras no se recargue
+    }
+  }
+  return active;
+}
+
+function getSessionStorage() {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
 // Se lee una sola vez al cargar: sigue valiendo al navegar al carrito sin
 // recargar la página.
 export const TEST_FORCE_OPEN =
   typeof window !== "undefined" &&
-  shouldForceOpen({
+  resolveTestMode({
+    storage: getSessionStorage(),
     search: window.location.search,
     vercelEnv: typeof __VERCEL_ENV__ === "undefined" ? "" : __VERCEL_ENV__,
     hostname: window.location.hostname,

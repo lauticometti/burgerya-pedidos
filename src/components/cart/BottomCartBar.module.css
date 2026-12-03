@@ -9,8 +9,9 @@
   justify-content: center;
   min-height: 56px;
   padding: 0.75rem var(--page-padding) calc(0.75rem + env(safe-area-inset-bottom, 0px));
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--bar-bg);
+  color: var(--bar-text);
+  border: var(--bar-border-w) solid var(--bar-border);
   font-size: 1.05rem;
   font-weight: 900;
   letter-spacing: var(--tracking-tight);

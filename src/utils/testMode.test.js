@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldForceOpen } from "./testMode";
+import { resolveTestMode, shouldForceOpen } from "./testMode";
 import { getStoreStatus } from "./storeClosedMode";
 
 // Domingo 29/11/2026 17:30 (BA): antes de abrir.
@@ -8,6 +8,39 @@ const PREVIEW_HOST = "burgerya-pedidos-abc.vercel.app";
 
 const statusFor = (params) =>
   getStoreStatus(CLOSED_TIME, { forceOpen: shouldForceOpen(params) });
+
+const memoryStorage = () => {
+  const data = new Map();
+  return {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => data.set(k, String(v)),
+    removeItem: (k) => data.delete(k),
+  };
+};
+
+describe("modo de prueba recordado en la pestaña", () => {
+  const preview = { vercelEnv: "preview", hostname: PREVIEW_HOST };
+
+  it("sigue activo al recargar sin el parámetro y se apaga con ?abierto=0", () => {
+    const storage = memoryStorage();
+    expect(resolveTestMode({ ...preview, storage, search: "?abierto=1" })).toBe(true);
+    expect(resolveTestMode({ ...preview, storage, search: "" })).toBe(true);
+    expect(resolveTestMode({ ...preview, storage, search: "?abierto=0" })).toBe(false);
+    expect(resolveTestMode({ ...preview, storage, search: "" })).toBe(false);
+  });
+
+  it("lo recordado no vale en producción ni en burgerya.com.ar", () => {
+    const storage = memoryStorage();
+    storage.setItem("burgerya:modo-prueba", "1");
+    expect(resolveTestMode({ storage, vercelEnv: "production", hostname: PREVIEW_HOST })).toBe(false);
+    expect(resolveTestMode({ storage, vercelEnv: "preview", hostname: "burgerya.com.ar" })).toBe(false);
+  });
+
+  it("con el storage bloqueado sigue valiendo el parámetro", () => {
+    const storage = { getItem() { throw new Error("x"); }, setItem() { throw new Error("x"); }, removeItem() { throw new Error("x"); } };
+    expect(resolveTestMode({ ...preview, storage, search: "?abierto=1" })).toBe(true);
+  });
+});
 
 describe("modo de prueba ?abierto=1", () => {
   it("en producción sigue cerrado", () => {

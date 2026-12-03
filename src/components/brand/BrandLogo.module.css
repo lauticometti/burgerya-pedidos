@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -38,6 +38,33 @@
   color: var(--ink);
   line-height: 1;
   white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* Pantallas de 320px: la píldora se angosta para que el botón de tema entre en
+   la misma fila sin empujar nada. */
+@media (max-width: 359px) {
+  .wrap {
+    column-gap: 4px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .actions .cartPill {
+    padding: 0 0.5rem;
+  }
+
+  .actions button {
+    padding: 0 0.25rem;
+  }
 }
 
 .cartPillPulse {

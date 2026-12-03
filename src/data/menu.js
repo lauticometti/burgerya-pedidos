@@ -263,6 +263,20 @@ export const bebidas = [
     comingSoon: true,
   },
   {
+    id: "aquarius_manzana_600",
+    name: "Aquarius Manzana 600ml",
+    orderName: "Aquarius Manzana 600",
+    price: 2500,
+    comingSoon: true,
+  },
+  {
+    id: "aquarius_manzana_225",
+    name: "Aquarius Manzana 2.25L",
+    orderName: "Aquarius Manzana 2.25",
+    price: 4500,
+    comingSoon: true,
+  },
+  {
     id: "smart_water_591",
     name: "Smart Water 591ml",
     orderName: "Smart Water 591",
