@@ -39,3 +39,14 @@ Punto de retorno vigente:
   deployment de producción `8249770247`, estado `success`.
 - Para volver: en Vercel, deployment `8245782765` > "Promote to Production".
   Después, `git revert -m 1 a404c27` en `main` para que el código coincida con la web.
+
+## 03/12/2026 · publicación de bebidas-proximamente
+
+Punto de retorno vigente:
+
+- Commit en `main` antes de publicar: `cd16c85`.
+- Deployment de producción: id `8249782352`.
+- Merge publicado: `8d0bb66` (merge commit de `bebidas-proximamente` hasta `3935409`).
+- Para volver: en Vercel, deployment `8249782352` > "Promote to Production".
+  Después, `git revert -m 1 8d0bb66` en `main` para que el código coincida con la web.
+- Ojo: volver reactiva CHEESE10LUCAS y reabre `/dbadmin`.
