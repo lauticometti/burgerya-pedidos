@@ -582,3 +582,14 @@ describe("FELIPE", () => {
     expect(result.discount).toBe(15500);
   });
 });
+
+describe("CHEESE10LUCAS (dado de baja 03/12/2026)", () => {
+  it("devuelve 'expiró' aunque haya una Cheese doble en el carrito", () => {
+    for (const input of ["CHEESE10LUCAS", "cheese10lucas", " Cheese10Lucas "]) {
+      const result = evaluateCoupon({ code: input, cartItems: [DOBLE], cartTotal: 29000, now: new Date("2026-12-03T20:00:00-03:00") });
+      expect(result.error).toBe("Ese código expiró");
+      expect(result.discount).toBe(0);
+      expect(result.appliedCode).toBeUndefined();
+    }
+  });
+});

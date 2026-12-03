@@ -80,7 +80,6 @@ const FELIPE_COUPON_EXPIRY_TS = Date.parse("2026-11-23T00:00:00-03:00");
 // ============================================================================
 
 const COMBO_TARGETS = { simple: 12990, doble: 15990 };
-const CHEESE_10_LUCAS_TARGET = 10000;
 
 export function normalizeCouponInput(value = "") {
   return value
@@ -121,16 +120,6 @@ function computeComboDiscount(cartItems = []) {
     const target = COMBO_TARGETS[size];
     if (!target) return sum;
     const diff = Math.max(0, (it.unitPrice || 0) - target);
-    return sum + diff * (it.qty || 0);
-  }, 0);
-}
-
-function computeCheese10LucasDiscount(cartItems = []) {
-  return cartItems.reduce((sum, it) => {
-    if (it.meta?.type !== "burger") return sum;
-    if ((it.meta?.burgerId || "").toLowerCase() !== "cheese") return sum;
-    if (it.meta?.size !== "doble") return sum;
-    const diff = Math.max(0, (it.unitPrice || 0) - CHEESE_10_LUCAS_TARGET);
     return sum + diff * (it.qty || 0);
   }, 0);
 }
@@ -665,19 +654,9 @@ if (normalized === COUPON_CODES.weekend20) {
     };
   }
 
+  // CHEESE10LUCAS dado de baja el 03/12/2026.
   if (normalized === COUPON_CODES.cheese10Lucas) {
-    const discount = computeCheese10LucasDiscount(cartItems);
-    if (discount <= 0) {
-      return {
-        error: `${COUPON_CODES.cheese10Lucas} es Cheese doble a $10.000: agregá una Cheese doble al carrito`,
-        discount: 0,
-      };
-    }
-    return {
-      appliedCode: COUPON_CODES.cheese10Lucas,
-      discount,
-      message: `${COUPON_CODES.cheese10Lucas} aplicado: Cheese doble con papas a $10.000`,
-    };
+    return { error: "Ese código expiró", discount: 0 };
   }
 
   if (normalized === COUPON_CODES.miercoles16) {
