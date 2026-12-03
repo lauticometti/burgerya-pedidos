@@ -12,6 +12,8 @@ import {
   getEffectiveNotice,
   getUnavailableReason,
   isItemUnavailable,
+  isComingSoon,
+  COMING_SOON_LABEL,
 } from "../../utils/availability";
 import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 import { formatMoney } from "../../utils/formatMoney";
@@ -726,6 +728,22 @@ export default function Menu() {
           onMouseLeave={bebidasControls.onMouseLeave}>
           {[...cervezas, ...bebidas].map((item) => {
             const isCerveza = item.subtitle !== undefined;
+            if (isComingSoon(item)) {
+              // Próximamente: en gris, sin botón de agregar y sin tachado
+              // (en el menú el tachado significa descuento).
+              return (
+                <div
+                  key={item.id}
+                  className={`${styles.bebidaCard} ${styles.bebidaComingSoon}`}
+                  aria-label={`${item.name}, ${COMING_SOON_LABEL} ${formatMoney(item.price)}`}>
+                  <div className={styles.bebidaInfo}>
+                    <span className={styles.bebidaName}>{item.name}</span>
+                    <span className={styles.comingSoonTag}>{COMING_SOON_LABEL}</span>
+                  </div>
+                  <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
+                </div>
+              );
+            }
             const unavailable = isItemUnavailable(item);
             return (
               <button

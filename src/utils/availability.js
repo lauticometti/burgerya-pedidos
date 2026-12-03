@@ -37,7 +37,18 @@ function isBeforeExactDeadline(until) {
   return Date.now() < deadline;
 }
 
+// "Próximamente": producto anunciado que todavía no se vende. Es una bandera
+// permanente (comingSoon: true en menu.js), independiente del stock por turno:
+// el cambio de turno solo repone lo marcado con isAvailable: 0, nunca esto.
+// Para activarlo, borrar la línea comingSoon del producto en menu.js.
+export const COMING_SOON_LABEL = "próximamente.";
+
+export function isComingSoon(item) {
+  return item?.comingSoon === true;
+}
+
 export function isItemUnavailable(item) {
+  if (isComingSoon(item)) return true;
   const flag = item?.isAvailable;
   const flaggedUnavailable = flag === 0 || flag === false;
   if (!flaggedUnavailable) return false;
@@ -50,6 +61,7 @@ export function isItemAvailable(item) {
 }
 
 export function getUnavailableReason(item) {
+  if (isComingSoon(item)) return COMING_SOON_LABEL;
   return item?.unavailableReason || UNAVAILABLE_REASON_DEFAULT;
 }
 

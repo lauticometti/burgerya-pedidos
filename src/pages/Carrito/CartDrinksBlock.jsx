@@ -7,12 +7,17 @@ import styles from "./CartDrinksBlock.module.css";
 // Bloque "agregá una bebida." debajo de los ítems del carrito. Usa los mismos
 // constructores de ítem que el menú (createBebidaItem / createCervezaItem), así
 // que el ítem, su key y su precio son idénticos a agregarla desde el menú.
-export default function CartDrinksBlock({ onAdd }) {
+// Muestra solo las primeras CART_DRINKS_PREVIEW disponibles (las "próximamente"
+// cuentan como no disponibles) y el resto queda en el popup "ver todas las bebidas".
+export const CART_DRINKS_PREVIEW = 3;
+
+export default function CartDrinksBlock({ onAdd, onShowAll }) {
   const drinks = [
     ...bebidas.map((item) => ({ item, build: createBebidaItem })),
     ...cervezas.map((item) => ({ item, build: createCervezaItem })),
   ].filter(({ item }) => !isItemUnavailable(item));
   if (!drinks.length) return null;
+  const preview = drinks.slice(0, CART_DRINKS_PREVIEW);
 
   return (
     <section className={styles.block} aria-labelledby="cart-drinks-title">
@@ -20,7 +25,7 @@ export default function CartDrinksBlock({ onAdd }) {
         agregá una bebida.
       </h2>
       <ul className={styles.list}>
-        {drinks.map(({ item, build }) => (
+        {preview.map(({ item, build }) => (
           <li key={item.id} className={styles.row}>
             <div className={styles.info}>
               <span className={styles.name}>{item.name}</span>
@@ -36,6 +41,11 @@ export default function CartDrinksBlock({ onAdd }) {
           </li>
         ))}
       </ul>
+      {onShowAll ? (
+        <button type="button" className={styles.showAll} onClick={onShowAll}>
+          ver todas las bebidas
+        </button>
+      ) : null}
     </section>
   );
 }

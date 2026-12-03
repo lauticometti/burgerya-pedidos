@@ -42,7 +42,11 @@ export default function useBebidaModal({ cart, bebidaItems }) {
     });
 
     toast.added(
-      selected.length === 1 ? selected[0].name : "Bebidas y Cervezas",
+      selected.length === 1
+        ? selected[0].name
+        : selected.some((item) => item._itemType === "cerveza")
+          ? "bebidas y cervezas"
+          : "bebidas",
     );
 
     closeBebidaModal();

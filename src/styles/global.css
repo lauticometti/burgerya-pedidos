@@ -1,6 +1,6 @@
 :root {
   /* Sistema blanco y negro. Sin acento: el color lo ponen las fotos.
-     Claro = sitio actual (texto #111). Oscuro = prefers-color-scheme, sin botón.
+     Claro = sitio actual (texto #111). Oscuro = sistema o botón claro/oscuro.
      Los CSS de los componentes usan SOLO estos tokens, nunca colores sueltos. */
   color-scheme: light dark;
 
@@ -15,6 +15,10 @@
   --hair-strong: rgba(0, 0, 0, 0.2); /* bordes finos con más presencia */
   --soft: rgba(0, 0, 0, 0.05); /* fondos sutiles */
   --panel: #fff;
+  --bar-bg: var(--ink); /* barra "ver pedido" */
+  --bar-text: var(--on-ink);
+  --bar-border: transparent;
+  --bar-border-w: 0px;
   --scrim: rgba(0, 0, 0, 0.7); /* fondo de los modales */
   --scrim-weak: rgba(0, 0, 0, 0.45);
   --scrim-strong: rgba(0, 0, 0, 0.8);
@@ -35,8 +39,12 @@
   --page-padding-lg: 20px;
 }
 
+/* Oscuro. Sin elección guardada sigue al sistema; data-theme en <html> (botón
+   claro/oscuro, ver utils/theme.js) le gana. Los dos bloques tienen que ser
+   idénticos: lo controla utils/theme.test.js. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0b0b0b;
     --ink: #f2f2f2;
     --on-ink: #0b0b0b;
@@ -53,7 +61,39 @@
     --scrim-strong: rgba(0, 0, 0, 0.88);
     --modal-scrim: rgba(0, 0, 0, 0.75);
     --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+    --bar-bg: #0b0b0b; /* barra "ver pedido": en oscuro es negra con borde claro */
+    --bar-text: #f2f2f2;
+    --bar-border: #f2f2f2;
+    --bar-border-w: 2px;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --ink: #f2f2f2;
+  --on-ink: #0b0b0b;
+  --text: #f2f2f2;
+  --muted: #9a9a9a;
+  --line: #f2f2f2;
+  --hair-weak: rgba(242, 242, 242, 0.12);
+  --hair: rgba(242, 242, 242, 0.2);
+  --hair-strong: rgba(242, 242, 242, 0.3);
+  --soft: rgba(242, 242, 242, 0.07);
+  --panel: #0b0b0b;
+  --scrim: rgba(0, 0, 0, 0.8);
+  --scrim-weak: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(0, 0, 0, 0.88);
+  --modal-scrim: rgba(0, 0, 0, 0.75);
+  --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  --bar-bg: #0b0b0b; /* barra "ver pedido": en oscuro es negra con borde claro */
+  --bar-text: #f2f2f2;
+  --bar-border: #f2f2f2;
+  --bar-border-w: 2px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
