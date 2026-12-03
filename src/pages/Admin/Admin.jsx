@@ -13,7 +13,8 @@ import {
 import styles from "./Admin.module.css";
 
 const SESSION_KEY = "burgerya_dbadmin_login";
-const ADMIN_PASS = import.meta.env.VITE_DBADMIN_PASSWORD || "changeme";
+// Sin clave por defecto: si VITE_DBADMIN_PASSWORD no está cargada, no entra nadie.
+const ADMIN_PASS = import.meta.env.VITE_DBADMIN_PASSWORD || "";
 
 function useSessionAuth() {
   const [isAuthed, setIsAuthed] = React.useState(false);
@@ -25,7 +26,7 @@ function useSessionAuth() {
   }, []);
 
   function login(pass) {
-    const success = pass === ADMIN_PASS;
+    const success = ADMIN_PASS !== "" && pass === ADMIN_PASS;
     if (success && typeof window !== "undefined") {
       window.sessionStorage.setItem(SESSION_KEY, "1");
     }

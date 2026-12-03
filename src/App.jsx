@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import ToastHost from "./components/ToastHost/ToastHost";
 import WhatsAppFab from "./components/ui/WhatsAppFab";
 import BottomCartBar from "./components/cart/BottomCartBar";
@@ -11,7 +11,6 @@ import Menu from "./pages/Menu/Menu";
 // import Promos from "./pages/Promos/Promos";
 import Carrito from "./pages/Carrito/Carrito";
 import Papas from "./pages/Papas/Papas";
-import Admin from "./pages/Admin/Admin";
 import Envios from "./pages/Envios/Envios";
 import CheeseburgerDay from "./pages/CheeseburgerDay/CheeseburgerDay";
 import SoldOut from "./pages/SoldOut/SoldOut";
@@ -323,13 +322,20 @@ function MaintenancePage() {
   );
 }
 
+// /dbadmin BLOQUEADO (03/12/2026): solo guardaba cupones en el navegador de
+// quien lo usaba y ningún cliente los veía (los cupones reales están en
+// utils/coupons.js). La ruta redirige al inicio. El código sigue en
+// pages/Admin/Admin.jsx: para volver atrás, importar Admin y usar <Admin />
+// acá (y cargar VITE_DBADMIN_PASSWORD en Vercel: sin ella no deja entrar).
+const DBADMIN_ROUTE_ELEMENT = <Navigate to="/" replace />;
+
 export default function App() {
-  // Sold out: tapa toda la web con el aviso, pero /dbadmin sigue andando.
+  // Sold out: tapa toda la web con el aviso.
   // Para desactivar: SOLD_OUT_ENABLED = false en pages/SoldOut/soldOutConfig.js.
   if (SOLD_OUT_ENABLED) {
     return (
       <Routes>
-        <Route path="/dbadmin" element={<Admin />} />
+        <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
         <Route path="*" element={<SoldOut />} />
       </Routes>
     );
@@ -352,8 +358,7 @@ export default function App() {
     <>
       <ToastHost />
       <Routes>
-        {/* /dbadmin siempre disponible, incluso durante el evento */}
-        <Route path="/dbadmin" element={<Admin />} />
+        <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
 
         {isCheeseburgerDayActive ? (
           <Route path="*" element={<CheeseburgerDay />} />
