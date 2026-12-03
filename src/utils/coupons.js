@@ -44,6 +44,7 @@ export const COUPON_CODES = {
   unamas: "UNAMAS",
   cortasemana10: "CORTASEMANA10",
   felipe: "FELIPE",
+  diciembre10: "DICIEMBRE10",
 };
 
 // Variantes toleradas para que los clientes puedan escribir "combo ya" con espacios o guiones.
@@ -66,6 +67,7 @@ const BURGER10_COUPON_EXPIRY_TS = Date.parse("2026-12-04T00:00:00-03:00"); // ve
 const UNAMAS_COUPON_EXPIRY_TS = Date.parse("2026-10-21T23:50:00-03:00"); // vale solo miércoles 21/10/2026 hasta las 23:50 (BA)
 const CORTASEMANA10_COUPON_START_TS = Date.parse("2026-10-28T00:00:00-03:00"); // miércoles 28/10/2026 00:00 (BA)
 const CORTASEMANA10_COUPON_EXPIRY_TS = Date.parse("2026-10-30T00:00:00-03:00"); // vence viernes 30/10/2026 00:00 (BA) -> vale miércoles 28/10 y jueves 29/10
+const DICIEMBRE10_COUPON_EXPIRY_TS = Date.parse("2026-12-11T00:00:00-03:00"); // vence viernes 11/12/2026 00:00 (BA) -> vale hasta el jueves 10/12 inclusive
 
 // ============================================================================
 // FELIPE — descuento de fin de semana (sábado 21 y domingo 22/11/2026).
@@ -207,6 +209,10 @@ function isCortasemana10CouponActive(nowTs = Date.now()) {
     nowTs >= CORTASEMANA10_COUPON_START_TS &&
     nowTs < CORTASEMANA10_COUPON_EXPIRY_TS
   );
+}
+
+function isDiciembre10CouponActive(nowTs = Date.now()) {
+  return nowTs < DICIEMBRE10_COUPON_EXPIRY_TS;
 }
 
 // Códigos "doble -> triple gratis" (código -> vencimiento). Para sumar otro
@@ -738,6 +744,32 @@ if (normalized === COUPON_CODES.weekend20) {
       message: discount > 0
         ? `${COUPON_CODES.burger10} aplicado: 10% off en todas las burgers`
         : `${COUPON_CODES.burger10}: se mantienen las promociones de mayor o igual descuento`,
+    };
+  }
+
+  // Mismas condiciones que BURGER10 (solo burgers, completa hasta el 10% si
+  // la recomendada del día ya trae un descuento automático menor), pero con
+  // vigencia más larga. Reutiliza computeBurger10Discount a propósito.
+  if (normalized === COUPON_CODES.diciembre10) {
+    if (!isDiciembre10CouponActive(nowTs)) {
+      return {
+        error: `${COUPON_CODES.diciembre10} ya venció`,
+        discount: 0,
+      };
+    }
+    const discount = computeBurger10Discount(cartItems);
+    if (!cartItems.some((item) => item.meta?.type === "burger" && item.qty > 0 && item.unitPrice > 0)) {
+      return {
+        error: `${COUPON_CODES.diciembre10} es 10% off en burgers: agregá una burger al carrito`,
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.diciembre10,
+      discount,
+      message: discount > 0
+        ? `${COUPON_CODES.diciembre10} aplicado: 10% off en todas las burgers`
+        : `${COUPON_CODES.diciembre10}: se mantienen las promociones de mayor o igual descuento`,
     };
   }
 

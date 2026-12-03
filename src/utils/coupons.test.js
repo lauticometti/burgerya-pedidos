@@ -207,6 +207,45 @@ describe("BURGER10", () => {
   });
 });
 
+describe("DICIEMBRE10", () => {
+  const SOME_DAY = new Date("2026-12-03T20:00:00-03:00");
+
+  it("acepta el codigo sin importar mayusculas ni espacios", () => {
+    for (const input of ["DICIEMBRE10", "diciembre10", "  Diciembre10 "]) {
+      expect(evalCode(input, [DOBLE], SOME_DAY).appliedCode).toBe("DICIEMBRE10");
+    }
+  });
+
+  it("10% off sobre todas las burgers del carrito (misma base que BURGER10)", () => {
+    const result = evalCode("DICIEMBRE10", [SIMPLE, DOBLE], SOME_DAY);
+    expect(result.discount).toBe(1100 + 2900); // 10% de 11000 y de 2x14500
+    expect(result.message).toBe("DICIEMBRE10 aplicado: 10% off en todas las burgers");
+  });
+
+  it("sin burgers en el carrito pide agregar una", () => {
+    expect(evalCode("DICIEMBRE10", [], SOME_DAY).error).toBe(
+      "DICIEMBRE10 es 10% off en burgers: agregá una burger al carrito",
+    );
+  });
+
+  it("vale hasta el jueves 10/12 23:59 inclusive y vence el viernes 11/12 00:00 (BA)", () => {
+    expect(evalCode("DICIEMBRE10", [DOBLE], new Date("2026-12-03T00:00:00-03:00")).appliedCode).toBe("DICIEMBRE10");
+    expect(evalCode("DICIEMBRE10", [DOBLE], new Date("2026-12-10T23:59:59-03:00")).appliedCode).toBe("DICIEMBRE10");
+    expect(evalCode("DICIEMBRE10", [DOBLE], new Date("2026-12-11T00:00:00-03:00")).error).toBe(
+      "DICIEMBRE10 ya venció",
+    );
+  });
+
+  it("completa hasta el 10% si la recomendada del dia ya trae un descuento menor (misma logica que BURGER10)", () => {
+    const item = {
+      key: "burger:cheese:doble", qty: 2, unitPrice: 15000,
+      meta: { type: "burger", basePrice: 16500, offerId: "daily_feature" },
+    };
+    const result = evalCode("DICIEMBRE10", [item], SOME_DAY);
+    expect(result.discount).toBe(300); // 10% de 2x16500=3300, ya hay 2x1500=3000, completa 300
+  });
+});
+
 describe("CORTASEMANA10", () => {
   const WEDNESDAY = new Date("2026-10-28T20:00:00-03:00");
   const THURSDAY = new Date("2026-10-29T20:00:00-03:00");
