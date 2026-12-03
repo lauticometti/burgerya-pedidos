@@ -14,7 +14,7 @@ export const burgers = [
     prices: { simple: 11500, doble: 15500, triple: 19500 },
     desc: "Pan de papa, carne smash, cheddar",
     removableIngredients: [{ id: "cheddar", label: "Cheddar" }],
-    img: "/burgers/cheese.svg",
+    img: "/burgers/cheese.webp",
     isAvailable: 1,
   },
 
@@ -33,7 +33,7 @@ export const burgers = [
       { id: "mil_islas", label: "Salsa Mil Islas" },
       { id: "caramelized_onion", label: "Cebolla caramelizada" },
     ],
-    img: "/burgers/lautiboom.svg",
+    img: "/burgers/lautiboom.webp",
     isAvailable: 1,
   },
   {
@@ -53,7 +53,7 @@ export const burgers = [
       { id: "onion", label: "Cebolla" },
       { id: "mil_islas", label: "Salsa Mil Islas" },
     ],
-    img: "/burgers/american.svg",
+    img: "/burgers/american.webp",
     isAvailable: 1,
   },
   {
@@ -66,7 +66,7 @@ export const burgers = [
       { id: "cheddar", label: "Cheddar" },
       { id: "bacon", label: "Bacon" },
     ],
-    img: "/burgers/bacon.svg",
+    img: "/burgers/bacon.webp",
     isAvailable: 1,
   },
 
@@ -87,7 +87,7 @@ export const burgers = [
       { id: "tomato", label: "Tomate" },
       { id: "caramelized_onion", label: "Cebolla caramelizada" },
     ],
-    img: "/burgers/bbqueen.svg",
+    img: "/burgers/bbqueen.webp",
     isAvailable: 1,
   },
   {
@@ -102,7 +102,7 @@ export const burgers = [
       { id: "mil_islas", label: "Salsa Mil Islas" },
       { id: "bacon", label: "Bacon" },
     ],
-    img: "/burgers/smoklahoma.svg",
+    img: "/burgers/smoklahoma.webp",
     isAvailable: 1,
   },
 ];
@@ -181,7 +181,7 @@ export const papas = [
     name: "Porción grande sola",
     price: 9000,
     isAvailable: 1,
-    img: "/papas/papas-grandes.png",
+    img: "/papas/papas-grandes.webp",
   },
 ];
 
@@ -191,7 +191,7 @@ export const dips = [
     name: "Dip de salsa secreta",
     ingredients: "Mayonesa, ketchup, mostaza y algo más.",
     price: 1000,
-    img: "/dips/dip-salsa-secreta.svg",
+    img: "/dips/dip-salsa-secreta.webp",
     isAvailable: 0,
     unavailableReason: "Vuelve mañana",
     unavailableSince: "2026-11-05",

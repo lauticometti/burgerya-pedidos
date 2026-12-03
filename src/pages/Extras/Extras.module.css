@@ -13,8 +13,8 @@
 }
 
 .total {
-  opacity: 0.9;
   font-weight: 700;
+  color: var(--muted);
 }
 
 .list {

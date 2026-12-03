@@ -90,7 +90,7 @@
 }
 
 .metaSmall {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
   margin-top: 4px;
@@ -103,7 +103,7 @@
 }
 
 .removedLine {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -123,7 +123,7 @@
 
 .priceBefore {
   white-space: nowrap;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
   text-decoration: line-through;
 }
@@ -169,8 +169,8 @@
 }
 
 .removalSubtitle {
-  font-size: 12px;
-  opacity: 0.8;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .removalGrid {
@@ -187,7 +187,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  border: 1px solid rgba(0,0,0,0.13);
+  border: 1px solid var(--hair);
   background: var(--soft);
 }
 

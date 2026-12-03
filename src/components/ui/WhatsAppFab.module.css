@@ -2,7 +2,8 @@
   position: fixed;
   /* Chico y pegado abajo para no tapar títulos ni el botón "pedir". */
   right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* Con la barra "ver pedido" visible, sube por encima de ella. */
+  bottom: calc(12px + var(--bottom-bar-h, env(safe-area-inset-bottom, 0px)));
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -37,6 +38,6 @@
 @media (min-width: 640px) {
   .fab {
     right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + var(--bottom-bar-h, env(safe-area-inset-bottom, 0px)));
   }
 }

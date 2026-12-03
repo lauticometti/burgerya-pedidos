@@ -6,7 +6,7 @@
   overflow: hidden;
   border-radius: 22px;
   padding: 12px;
-  border: 1px solid rgba(0,0,0,0.13);
+  border: 1px solid var(--hair);
   margin-bottom: 40px;
   background: var(--section-bg);
   box-shadow: none;
@@ -35,9 +35,9 @@
 
 .sectionSubtitle {
   margin: 0;
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 0.875rem;
   text-shadow: none;
+  color: var(--muted);
 }
 
 
@@ -60,46 +60,26 @@
 
 .sectionGustan {
   --section-bg:
-    radial-gradient(
-      130% 160% at -12% -30%,
-      rgba(255, 173, 102, 0.6),
-      transparent 56%
-    ),
-    linear-gradient(145deg, rgba(255, 121, 30, 0.55), rgba(120, 38, 8, 0.5));
+    var(--soft);
   border-color: var(--ink);
 }
 
 .sectionRompen {
   --section-bg:
-    radial-gradient(
-      120% 150% at -10% -35%,
-      rgba(255, 244, 171, 0.72),
-      transparent 58%
-    ),
-    linear-gradient(145deg, rgba(255, 212, 78, 0.5), rgba(152, 105, 12, 0.44));
+    var(--soft);
   border-color: var(--ink);
 }
 
 .sectionDeluxe {
   --section-bg:
-    radial-gradient(
-      120% 150% at -6% -35%,
-      rgba(255, 214, 125, 0.3),
-      transparent 55%
-    ),
-    linear-gradient(150deg, rgba(23, 20, 14, 0.95), rgba(5, 5, 4, 0.95));
+    var(--soft);
   border-color: var(--ink);
   box-shadow: none;
 }
 
 .sectionDesafio {
   --section-bg:
-    radial-gradient(
-      120% 170% at -15% -40%,
-      rgba(255, 120, 66, 0.75),
-      transparent 56%
-    ),
-    linear-gradient(145deg, rgba(255, 74, 30, 0.56), rgba(116, 11, 8, 0.58));
+    var(--soft);
   border-color: var(--ink);
 }
 
@@ -208,14 +188,14 @@
 }
 
 .cardDesc {
-  font-size: 12px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-top: 2px;
+  color: var(--muted);
 }
 
 .unavailable {
@@ -241,7 +221,7 @@
   padding: 7px 8px;
   border-radius: 12px;
   background: var(--soft);
-  border: 1px solid rgba(0,0,0,0.09);
+  border: 1px solid var(--hair-weak);
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -251,7 +231,7 @@
 
 .cardPriceItem:hover:not(:disabled),
 .cardPriceItem:focus-visible {
-  border-color: rgba(0,0,0,0.2);
+  border-color: var(--hair-strong);
   background: var(--soft);
   transform: translateY(-1px);
   outline: none;
@@ -267,7 +247,7 @@
 }
 
 .cardPriceLabel {
-  font-size: 10px;
+  font-size: 0.875rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -281,7 +261,7 @@
 }
 
 .cardPriceValueOriginal {
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--muted);
   text-decoration: line-through;
@@ -435,7 +415,7 @@
 
 .promoBannerSub {
   font-size: 0;
-  opacity: 0.7;
+  color: var(--muted);
 }
 
 .promoBannerSub::before {
@@ -464,7 +444,7 @@
 
 /* ── Sección HOY ── */
 .sectionHoy {
-  --section-bg: linear-gradient(145deg, rgba(30, 25, 5, 0.95), rgba(15, 12, 2, 0.97));
+  --section-bg: var(--soft);
   --card-media-height: clamp(270px, 54vw, 414px);
   border-color: var(--ink);
   box-shadow: none;
@@ -544,7 +524,7 @@
 }
 
 .cardPriceHoyLabel {
-  font-size: 11px;
+  font-size: 0.875rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -552,7 +532,7 @@
 }
 
 .cardPriceOriginal {
-  font-size: 11px;
+  font-size: 0.875rem;
   text-decoration: line-through;
   color: var(--muted);
   line-height: 1;

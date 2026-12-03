@@ -1,14 +1,24 @@
 :root {
-  /* Sistema blanco y negro. Sin acento: el color lo ponen las fotos. */
+  /* Sistema blanco y negro. Sin acento: el color lo ponen las fotos.
+     Claro = sitio actual (texto #111). Oscuro = prefers-color-scheme, sin botón.
+     Los CSS de los componentes usan SOLO estos tokens, nunca colores sueltos. */
+  color-scheme: light dark;
+
   --bg: #fff;
-  --ink: #000;
-  --on-ink: #fff;
-  --text: #000;
-  --muted: #777;
+  --ink: #000; /* fondo de botones y píldoras negras */
+  --on-ink: #fff; /* texto sobre --ink */
+  --text: #111;
+  --muted: #595959; /* 7:1 sobre blanco */
   --line: #000; /* líneas separadoras / bordes (usar con 2px) */
+  --hair-weak: rgba(0, 0, 0, 0.09); /* bordes finos, los más suaves */
   --hair: rgba(0, 0, 0, 0.14); /* bordes finos secundarios */
+  --hair-strong: rgba(0, 0, 0, 0.2); /* bordes finos con más presencia */
   --soft: rgba(0, 0, 0, 0.05); /* fondos sutiles */
   --panel: #fff;
+  --scrim: rgba(0, 0, 0, 0.7); /* fondo de los modales */
+  --scrim-weak: rgba(0, 0, 0, 0.45);
+  --scrim-strong: rgba(0, 0, 0, 0.8);
+  --modal-scrim: rgba(0, 0, 0, 0.6); /* overlay de los popups */
 
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --tracking-tight: -0.045em;
@@ -23,6 +33,27 @@
   --page-width-lg: 640px;
   --page-padding: 16px;
   --page-padding-lg: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0b;
+    --ink: #f2f2f2;
+    --on-ink: #0b0b0b;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --line: #f2f2f2;
+    --hair-weak: rgba(242, 242, 242, 0.12);
+    --hair: rgba(242, 242, 242, 0.2);
+    --hair-strong: rgba(242, 242, 242, 0.3);
+    --soft: rgba(242, 242, 242, 0.07);
+    --panel: #0b0b0b;
+    --scrim: rgba(0, 0, 0, 0.8);
+    --scrim-weak: rgba(0, 0, 0, 0.55);
+    --scrim-strong: rgba(0, 0, 0, 0.88);
+    --modal-scrim: rgba(0, 0, 0, 0.75);
+    --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  }
 }
 
 *,
@@ -82,7 +113,7 @@ select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px #fff inset;
-  box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
   transition: background-color 9999s ease-in-out 0s;
 }

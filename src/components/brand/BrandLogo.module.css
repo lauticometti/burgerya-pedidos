@@ -40,6 +40,20 @@
   white-space: nowrap;
 }
 
+.cartPillPulse {
+  animation: pillPulse 450ms ease-out;
+}
+
+@keyframes pillPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartPillPulse { animation: none; }
+}
+
 .cartPill {
   flex: none;
   display: inline-flex;

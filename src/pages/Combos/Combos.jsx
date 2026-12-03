@@ -30,7 +30,7 @@ const COMBOS = [
     size: "simple",
     price: 14000,
     sizeLabel: "1 burger simple a elección",
-    img: "/burgers/american.svg",
+    img: "/burgers/american.webp",
     highlight: "Incluye papas + Coca 600ml",
   },
   {
@@ -39,7 +39,7 @@ const COMBOS = [
     size: "doble",
     price: 17000,
     sizeLabel: "1 burger doble a elección",
-    img: "/burgers/bacon.svg",
+    img: "/burgers/bacon.webp",
     highlight: "Incluye papas + Coca 600ml",
   },
 ];
@@ -120,7 +120,7 @@ export default function Combos() {
               <div className={styles.cardSides}>
                 <img
                   className={styles.sideImage}
-                  src={resolvePublicPath("/combos/3.png")}
+                  src={resolvePublicPath("/combos/3.webp")}
                   alt="Coca 600ml"
                   loading="lazy"
                 />

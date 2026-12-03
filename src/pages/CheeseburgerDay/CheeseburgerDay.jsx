@@ -152,7 +152,7 @@ export default function CheeseburgerDay() {
       </p>
 
       <img
-        src="/burgers/cheese.svg"
+        src="/burgers/cheese.webp"
         alt="Cheese Doble + Papas"
         className={styles.heroImg}
         onError={(e) => { e.target.style.display = "none"; }}
