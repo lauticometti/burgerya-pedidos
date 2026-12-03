@@ -2,6 +2,7 @@ import React from "react";
 import { WHATSAPP_NUMBER } from "../../data/menu";
 import { buildWhatsAppText } from "../../utils/whatsapp";
 import { resolveMixedPayment } from "../../utils/checkoutTotals";
+import { getComingSoonCartItems } from "../../utils/comingSoon";
 
 // Logica pura (sin hooks) para poder testearla directo, sin renderer de
 // React de por medio. useCheckoutValidation de abajo es solo el wrapper con
@@ -55,8 +56,13 @@ export function computeCheckoutValidation({
   const mixed = isMixedPay ? resolveMixedPayment({ cashInput: payCashAmount, total: grandTotal }) : null;
   const hasMixedPayOk = !isMixedPay || (mixed.valid && mixed.cash + mixed.transfer === grandTotal);
 
+  // Productos "próximamente" (bandera comingSoon en menu.js) no se pueden
+  // enviar aunque hayan quedado en un carrito guardado.
+  const comingSoonItems = getComingSoonCartItems(items);
+
   const canSend =
     items.length > 0 &&
+    comingSoonItems.length === 0 &&
     !!name.trim() &&
     !!pay.trim() &&
     hasAddressOk &&
@@ -65,6 +71,9 @@ export function computeCheckoutValidation({
     hasDeliveryMode;
 
   const missingFields = [
+    comingSoonItems.length > 0
+      ? `sacar del carrito ${comingSoonItems.map((item) => item.name).join(", ")} (todavía no disponible)`
+      : null,
     !hasDeliveryMode ? "entrega" : null,
     hasDeliveryMode && !name.trim() ? "nombre" : null,
     hasDeliveryMode && isDelivery && !attemptedLocation ? "dirección" : null,

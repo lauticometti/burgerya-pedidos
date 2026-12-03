@@ -37,7 +37,7 @@ import useCarritoTimeSlots from "./useCarritoTimeSlots";
 import useCouponCode from "./useCouponCode";
 import useDbardoCodes from "./useDbardoCodes";
 import { normalizeDbardoCode, getDbardoBlockedMessage } from "../../utils/coupons";
-import CartUpsellBanner, { shouldShowBebidaUpsell } from "./CartUpsellBanner";
+import CartUpsellBanner from "./CartUpsellBanner";
 import CartDipUpsellBanner from "./CartDipUpsellBanner";
 import CartDrinksBlock from "./CartDrinksBlock";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
@@ -494,20 +494,12 @@ export default function Carrito() {
                 cart.add(item);
                 toast.added(item.name);
               }}
+              onShowAll={() => bebidaModal.openBebidaModal()}
             />
           ) : null}
           {cart.items.length > 0 ? (
             <div className={styles.addRow}>
               <div className={styles.addLeft}>
-                {!shouldShowBebidaUpsell(cart.items) ? (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    className={styles.drinkCta}
-                    onClick={() => bebidaModal.openBebidaModal()}>
-                    Agregar bebidas
-                  </Button>
-                ) : null}
               </div>
               <div className={styles.addRight}>
                 {(!appliedCoupon || dbardoActive) && !couponsBlocked ? (

@@ -387,6 +387,20 @@
   cursor: not-allowed;
 }
 
+/* Próximamente: gris legible (token --muted, no opacidad), sin cursor de
+   botón y sin tachado (el tachado en el menú significa descuento). */
+.bebidaComingSoon {
+  color: var(--muted);
+  cursor: default;
+}
+
+.comingSoonTag {
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+}
+
 .papasCard:focus-visible,
 .bebidaCard:focus-visible {
   outline: 2px solid var(--ink);

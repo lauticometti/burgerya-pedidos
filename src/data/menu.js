@@ -231,6 +231,44 @@ export const bebidas = [
     isAvailable: 1,
     img: "/bebidas/coca-cola-zero-175l.webp",
   },
+  // Próximamente (pedidas al proveedor). Se ven en el menú en gris, sin botón
+  // de agregar, y no se pueden enviar. Para activar una: borrar su línea
+  // "comingSoon: true".
+  {
+    id: "sprite_600",
+    name: "Sprite 600ml",
+    orderName: "Sprite 600",
+    price: 2500,
+    comingSoon: true,
+  },
+  {
+    id: "sprite_175",
+    name: "Sprite 1.75L",
+    orderName: "Sprite 1.75",
+    price: 4500, // mismo precio que la Coca 1.75L
+    comingSoon: true,
+  },
+  {
+    id: "aquarius_pera_600",
+    name: "Aquarius Pera 600ml",
+    orderName: "Aquarius Pera 600",
+    price: 2500,
+    comingSoon: true,
+  },
+  {
+    id: "aquarius_pera_225",
+    name: "Aquarius Pera 2.25L",
+    orderName: "Aquarius Pera 2.25",
+    price: 4500,
+    comingSoon: true,
+  },
+  {
+    id: "smart_water_591",
+    name: "Smart Water 591ml",
+    orderName: "Smart Water 591",
+    price: 2500,
+    comingSoon: true,
+  },
 ];
 
 export const cervezas = [];

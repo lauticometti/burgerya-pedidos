@@ -20,6 +20,11 @@ export default function BebidasModal({
 
   if (!open) return null;
 
+  // "y cervezas" solo si hay alguna cerveza para pedir.
+  const hasCervezas = (items || []).some(
+    (item) => item._itemType === "cerveza" && !isItemUnavailable(item),
+  );
+
   const totalQty = (items || []).reduce((sum, item) => {
     if (isItemUnavailable(item)) return sum;
     return sum + (quantities?.[item.id] || 0);
@@ -34,9 +39,13 @@ export default function BebidasModal({
         aria-modal="true">
         <div className={baseStyles.header}>
           <div>
-            <div className={baseStyles.title}>Bebidas y Cervezas</div>
+            <div className={baseStyles.title}>
+              {hasCervezas ? "bebidas y cervezas." : "bebidas."}
+            </div>
             <div className={baseStyles.desc}>
-              Sumá una bebida o cerveza para acompañar tu pedido.
+              {hasCervezas
+                ? "Sumá una bebida o cerveza para acompañar tu pedido."
+                : "Sumá una bebida para acompañar tu pedido."}
             </div>
           </div>
           <CloseButton onClick={onClose} aria-label="Cerrar" />
