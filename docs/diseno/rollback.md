@@ -23,3 +23,19 @@ Punto de retorno si algo de `auditoria-dic` sale mal después de publicarse:
 - Deployment de producción de Vercel: id `8152966662`, creado el 29/11/2026 23:11 UTC.
 - URL del deployment: https://burgerya-pedidos-kag06qivt-lauticomettis-projects.vercel.app
 - Para volver: en Vercel, ese deployment > "Promote to Production" (o `git revert -m 1` del merge).
+
+## Producción antes de publicar `auditoria-dic` (03/12/2026)
+
+Ojo: la sección anterior (`2d8f31e` / `8152966662`) quedó vieja. Antes del merge,
+`main` ya tenía los cupones BURGER10 (`3a9a623`) y DICIEMBRE10 (`73257a3`) en
+producción. Volver a `8152966662` **saca el cupón DICIEMBRE10**.
+
+Punto de retorno vigente:
+
+- Commit: `73257a3` ("Cupón DICIEMBRE10: 10% off en burgers hasta el jueves 10/12 inclusive").
+- Deployment de producción: id `8245782765`, creado el 03/12/2026 03:38 UTC.
+- URL del deployment: https://burgerya-pedidos-g2qfidxoq-lauticomettis-projects.vercel.app
+- Merge publicado: `a404c27` (merge commit de `auditoria-dic`, padres `73257a3` y `229f09e`),
+  deployment de producción `8249770247`, estado `success`.
+- Para volver: en Vercel, deployment `8245782765` > "Promote to Production".
+  Después, `git revert -m 1 a404c27` en `main` para que el código coincida con la web.
