@@ -1,15 +1,14 @@
 .toggle {
   flex: none;
-  min-height: 44px;
-  padding: 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
   border: 2px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--bg);
   color: var(--text);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 900;
-  letter-spacing: var(--tracking-tight);
-  text-transform: lowercase;
-  white-space: nowrap;
 }

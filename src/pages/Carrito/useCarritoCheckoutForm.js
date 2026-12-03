@@ -1,5 +1,8 @@
 import React from "react";
 import { DELIVERY_ENABLED } from "../../data/menu";
+import { safeStorage } from "../../utils/safeStorage";
+
+const storage = safeStorage();
 
 const STORAGE_KEY = "burgerya_carrito_form";
 const VALID_WHEN_OPTIONS = ["Ahora", "Mas tarde"];
@@ -33,9 +36,9 @@ export default function useCarritoCheckoutForm() {
 
   // Load from localStorage on mount
   React.useEffect(() => {
-    if (typeof window === "undefined" || !window.localStorage) return;
+    if (typeof window === "undefined") return;
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = storage.getItem(STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (!VALID_WHEN_OPTIONS.includes(saved.whenMode)) {
@@ -56,11 +59,11 @@ export default function useCarritoCheckoutForm() {
       delete saved.address;
       delete saved.payTransferAmount; // versiones viejas: ahora es derivado
 
-      const resetVersion = window.localStorage.getItem(WHEN_MODE_RESET_KEY);
+      const resetVersion = storage.getItem(WHEN_MODE_RESET_KEY);
       if (resetVersion !== WHEN_MODE_RESET_VERSION) {
         saved.whenMode = "Ahora";
         saved.whenSlot = "";
-        window.localStorage.setItem(
+        storage.setItem(
           WHEN_MODE_RESET_KEY,
           WHEN_MODE_RESET_VERSION,
         );
@@ -74,11 +77,11 @@ export default function useCarritoCheckoutForm() {
 
   // Persist to localStorage on change
   React.useEffect(() => {
-    if (typeof window === "undefined" || !window.localStorage) return;
+    if (typeof window === "undefined") return;
     try {
       // Sin ubicacion ni direccion: se confirman en cada visita (ver arriba).
       const { selectedLocation: _location, address: _address, ...persistable } = formData;
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable));
+      storage.setItem(STORAGE_KEY, JSON.stringify(persistable));
     } catch {
       // ignore storage errors
     }

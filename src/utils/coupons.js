@@ -1,3 +1,4 @@
+import { safeStorage } from "./safeStorage";
 import { getPapasUpgradePrice } from "./papasPricing";
 import { burgers } from "../data/menu";
 import { getBurgerPrice } from "./burgerPricing";
@@ -876,10 +877,7 @@ if (normalized === COUPON_CODES.weekend20) {
   return { error: "Código inválido", discount: 0 };
 }
 
-export const couponStorage = (() => {
-  if (typeof window === "undefined") return null;
-  return window.localStorage;
-})();
+export const couponStorage = typeof window === "undefined" ? null : safeStorage();
 
 const ADMIN_COUPONS_KEY = "burgerya:coupons";
 

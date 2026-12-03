@@ -1,4 +1,5 @@
 import React from "react";
+import ComingSoonDrinks from "./ComingSoonDrinks";
 import { createBebidaItem, createCervezaItem } from "../../utils/cartItemBuilders";
 import { burgers, papas as papasData, bebidas, dips, cervezas } from "../../data/menu";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
@@ -13,7 +14,6 @@ import {
   getUnavailableReason,
   isItemUnavailable,
   isComingSoon,
-  COMING_SOON_LABEL,
 } from "../../utils/availability";
 import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 import { formatMoney } from "../../utils/formatMoney";
@@ -378,7 +378,7 @@ export default function Menu() {
 
   return (
     <Page>
-      {/* Barra fija: logo + "carrito · N" + pestañas, visible durante todo el scroll. */}
+      {/* Barra fija: logo + botón de tema + pestañas, visible durante todo el scroll. */}
       <div className={styles.stickyTop} ref={stickyTopRef}>
         <BrandLogo />
         <SectionNav active={activeSection} onSelect={scrollToSection} />
@@ -726,24 +726,8 @@ export default function Menu() {
           onMouseMove={bebidasControls.onMouseMove}
           onMouseUp={bebidasControls.onMouseUp}
           onMouseLeave={bebidasControls.onMouseLeave}>
-          {[...cervezas, ...bebidas].map((item) => {
+          {[...cervezas, ...bebidas].filter((item) => !isComingSoon(item)).map((item) => {
             const isCerveza = item.subtitle !== undefined;
-            if (isComingSoon(item)) {
-              // Próximamente: en gris, sin botón de agregar y sin tachado
-              // (en el menú el tachado significa descuento).
-              return (
-                <div
-                  key={item.id}
-                  className={`${styles.bebidaCard} ${styles.bebidaComingSoon}`}
-                  aria-label={`${item.name}, ${COMING_SOON_LABEL} ${formatMoney(item.price)}`}>
-                  <div className={styles.bebidaInfo}>
-                    <span className={styles.bebidaName}>{item.name}</span>
-                    <span className={styles.comingSoonTag}>{COMING_SOON_LABEL}</span>
-                  </div>
-                  <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
-                </div>
-              );
-            }
             const unavailable = isItemUnavailable(item);
             return (
               <button
@@ -776,6 +760,7 @@ export default function Menu() {
         </div>
         </div>
         <ScrollBar progress={bebidasProgress} />
+        <ComingSoonDrinks items={[...cervezas, ...bebidas]} />
       </section>
 
       <BurgerModal
