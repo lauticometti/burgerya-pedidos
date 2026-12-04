@@ -61,3 +61,12 @@ Punto de retorno vigente:
 - Para volver: en Vercel, deployment `8270561302` > "Promote to Production".
   Después, `git revert -m 1 518e63e` en `main` para que el código coincida con la web.
 - Ojo: volver trae de nuevo la pantalla en blanco cuando el navegador bloquea el almacenamiento.
+
+## Producción antes de publicar `cheese-cuadruple` (04/12/2026)
+
+- Commit: `fcc482b` (main, "Rollback: punto de retorno antes de publicar bebidas-ajustes").
+- Deployment de producción: id `8270768355`, creado el 03/12/2026 22:25 UTC.
+- URL del deployment: https://burgerya-pedidos-piw7ccdmg-lauticomettis-projects.vercel.app
+- Merge publicado: `f0c2d2c` (padres `fcc482b` y `0090365`), deployment `8291093910`, estado `success`.
+- Para volver: en Vercel, deployment `8270768355` > "Promote to Production".
+  Después, `git revert -m 1 f0c2d2c` en `main` para que el código coincida con la web.
