@@ -19,12 +19,13 @@ function displayName(name) {
 }
 
 /**
- * Get size label for an item (simple, doble, triple)
+ * Get size label for an item (simple, doble, triple, cuádruple)
  */
 export function getSizeLabel(item) {
   if (item.meta?.size === "doble") return item.qty > 1 ? "dobles" : "doble";
   if (item.meta?.size === "triple") return item.qty > 1 ? "triples" : "triple";
   if (item.meta?.size === "simple") return item.qty > 1 ? "simples" : "simple";
+  if (item.meta?.size === "cuadruple") return item.qty > 1 ? "cuádruples" : "cuádruple";
   return "";
 }
 

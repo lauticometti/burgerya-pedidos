@@ -29,7 +29,7 @@ export const BURGER_PRICE_OFFERS = [];
 // pisan ni se acumulan. Ventana (fecha/hora) definida en storeClosedMode.js,
 // única fuente de verdad también para el banner con cuenta regresiva.
 function getFlash15Offer(burger, size, date = getStoreNow()) {
-  if (size === "triple") return null;
+  if (size !== "simple" && size !== "doble") return null;
   const parts = getArgentinaTimeParts(date);
   if (parts.dateKey !== FLASH_15_DATE_KEY || parts.minutes >= FLASH_15_END_MINUTES) {
     return null;

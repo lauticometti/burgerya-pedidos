@@ -84,7 +84,9 @@ export default function CartItemCard({
         ? "triple"
         : item.meta?.size === "simple"
           ? "simple"
-          : null;
+          : item.meta?.size === "cuadruple"
+            ? "cuádruple"
+            : null;
   const description = item.meta?.description;
   const removedIngredients = item.removedIngredients || [];
   const showRemoveButton = !locked && !isCokePromo;

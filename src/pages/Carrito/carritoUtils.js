@@ -24,7 +24,9 @@ export function getUndoLabel(item) {
         ? "triple"
         : item.meta?.size === "simple"
           ? "simple"
-          : "";
+          : item.meta?.size === "cuadruple"
+            ? "cuádruple"
+            : "";
 
   const baseName = item.name || "producto";
   return { name: baseName, suffix: sizeLabel ? ` ${sizeLabel}` : "" };
