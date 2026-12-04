@@ -41,6 +41,7 @@ export function getRegaloCartDiscount(items) {
     (sum, it) =>
       it.meta?.type === "burger" &&
       it.meta?.size !== "triple" &&
+      it.meta?.size !== "cuadruple" &&
       !it.meta?.comboLocked
         ? sum + it.qty * getRegaloDiscount(it.unitPrice)
         : sum,

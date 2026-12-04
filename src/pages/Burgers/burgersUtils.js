@@ -2,6 +2,7 @@ import { toast } from "../../utils/toast";
 import { buildBurgerLineKey } from "../../utils/cartKeys";
 import { getArgentinaName } from "../../utils/argentinaNames";
 import { DOMINGO_CRAZY_OFFER_ID } from "../../utils/domingoCrazy";
+import { getSizeDisplayName } from "../../utils/burgerSizes";
 
 export function notifyUnavailableBurger(burger, reason = "no disponible por hoy") {
   const displayName = getArgentinaName(burger.name) || burger.name;
@@ -77,5 +78,5 @@ export function buildBurgerAddedToastText(burgerName, size, burgerId) {
   if (burgerId === "cheese_promo") {
     return `${displayName} agregado`;
   }
-  return `${displayName} ${size} agregado`;
+  return `${displayName} ${getSizeDisplayName(size)} agregado`;
 }

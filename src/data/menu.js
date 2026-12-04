@@ -11,7 +11,12 @@ export const burgers = [
     id: "cheese",
     name: "Cheese",
     tier: "BASICA",
-    prices: { simple: 11500, doble: 15500, triple: 19500 },
+    prices: { simple: 11500, doble: 15500, triple: 19500, cuadruple: 23000 },
+    // Cuádruple (4 carnes), botón directo en la fila. Para sacarla de venta:
+    // isAvailable: 0 (queda apagada hasta volver a 1). Para que vuelva sola al
+    // próximo turno, sumar además unavailableSince: "AAAA-MM-DD" (hoy, miércoles
+    // a domingo) y unavailableShift: "noche".
+    sizeStock: { cuadruple: { isAvailable: 1, unavailableReason: "sin stock" } },
     desc: "Pan de papa, carne smash, cheddar",
     removableIngredients: [{ id: "cheddar", label: "Cheddar" }],
     img: "/burgers/cheese.webp",

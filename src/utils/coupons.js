@@ -20,7 +20,7 @@ import {
 // cupón aplicado y por la etiqueta en la línea del carrito.
 export function getGiveawayBenefitLabel({ targetBurgerName, targetSize }) {
   if (!targetBurgerName) return "";
-  if (targetSize === "triple") {
+  if (targetSize === "triple" || targetSize === "cuadruple") {
     return `Premio aplicado: valor de ${targetBurgerName} doble`;
   }
   return `${targetBurgerName}${targetSize ? ` ${targetSize}` : ""} gratis`;

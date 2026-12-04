@@ -16,6 +16,11 @@ import {
   isComingSoon,
 } from "../../utils/availability";
 import { getBurgerPriceInfo } from "../../utils/burgerPricing";
+import {
+  CUADRUPLE_SIZE,
+  getBurgerSizeUnavailableReason,
+  isBurgerSizeUnavailable,
+} from "../../utils/burgerSizes";
 import { formatMoney } from "../../utils/formatMoney";
 import { indexById } from "../../utils/indexing";
 import {
@@ -317,8 +322,8 @@ export default function Menu() {
     { removedIngredients = [], extras = [], papas = [] } = {},
     { skipScroll = false } = {},
   ) {
-    if (isItemUnavailable(burger)) {
-      notifyUnavailableBurger(burger, getUnavailableReason(burger));
+    if (isBurgerSizeUnavailable(burger, size)) {
+      notifyUnavailableBurger(burger, getBurgerSizeUnavailableReason(burger, size));
       return;
     }
 
@@ -501,6 +506,13 @@ export default function Menu() {
             const simplePrice = getBurgerPriceInfo(burger, "simple", flash15PricingDate);
             const doublePrice = getBurgerPriceInfo(burger, "doble", flash15PricingDate);
             const triplePrice = getBurgerPriceInfo(burger, "triple", flash15PricingDate);
+            const cuadruplePrice = getBurgerPriceInfo(burger, CUADRUPLE_SIZE, flash15PricingDate);
+            const cuadrupleOff = isBurgerSizeUnavailable(burger, CUADRUPLE_SIZE);
+            const cuadrupleText = `cuádruple · ${
+              cuadrupleOff
+                ? getBurgerSizeUnavailableReason(burger, CUADRUPLE_SIZE).toLowerCase()
+                : formatMoney(cuadruplePrice.finalPrice)
+            }`;
 
             return (
               <article
@@ -599,6 +611,23 @@ export default function Menu() {
                           ) : null}
                         </div>
                       ))}
+                    {/* Cuádruple: venta directa, sin popup. */}
+                    {cuadruplePrice.basePrice > 0 ? (
+                      <div className={styles.priceBtnWrap}>
+                        <button
+                          type="button"
+                          className={styles.priceBtn}
+                          disabled={cuadrupleOff}
+                          aria-label={`${cuadrupleText}, agregar ${burger.name} cuádruple`}
+                          onClick={(evt) => {
+                            evt.stopPropagation();
+                            addBurgerToCart(burger, CUADRUPLE_SIZE, {}, { skipScroll: true });
+                          }}
+                          onKeyDown={(evt) => evt.stopPropagation()}>
+                          <span className={styles.priceBtnValue}>{cuadrupleText}</span>
+                        </button>
+                      </div>
+                    ) : null}
                   </div>
                   {isUnavailable ? (
                     <p className={styles.unavailableMsg}>{unavailableReason}</p>
