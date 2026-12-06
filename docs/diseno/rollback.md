@@ -70,3 +70,12 @@ Punto de retorno vigente:
 - Merge publicado: `f0c2d2c` (padres `fcc482b` y `0090365`), deployment `8291093910`, estado `success`.
 - Para volver: en Vercel, deployment `8270768355` > "Promote to Production".
   Después, `git revert -m 1 f0c2d2c` en `main` para que el código coincida con la web.
+
+## Producción antes de publicar `promo-triple-entretiempo` (06/12/2026)
+
+- Commit en `main` antes de publicar: `55f4e7b`.
+- Deployment de producción anterior: id `8301922080` (05/12/2026 01:38 UTC).
+- Merge publicado: `167a6e9` (padres `55f4e7b` y `0cdc430`), deployment `8334342005`, estado `success`.
+- Para volver: en Vercel, deployment `8301922080` > "Promote to Production".
+  Después, `git revert -m 1 167a6e9` en `main` para que el código coincida con la web.
+- La promo se apaga sola el 06/12 a las 23:00; no hace falta volver atrás por eso.
