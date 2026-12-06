@@ -7,8 +7,14 @@
 //   2. En burgerya.com.ar tampoco, aunque el build estuviera mal configurado.
 const PRODUCTION_HOSTS = ["burgerya.com.ar", "www.burgerya.com.ar"];
 
-export function shouldForceOpen({ search = "", vercelEnv = "", hostname = "", isDev = false }) {
-  if (new URLSearchParams(search).get("abierto") !== "1") return false;
+export function shouldForceOpen({
+  search = "",
+  vercelEnv = "",
+  hostname = "",
+  isDev = false,
+  param = "abierto",
+}) {
+  if (new URLSearchParams(search).get(param) !== "1") return false;
   if (PRODUCTION_HOSTS.includes(hostname.toLowerCase())) return false;
   if (vercelEnv) return vercelEnv === "preview" || vercelEnv === "development";
   // Sin VERCEL_ENV: solo el servidor de desarrollo local.
@@ -20,19 +26,29 @@ const STORAGE_KEY = "burgerya:modo-prueba";
 // El parámetro se recuerda en la pestaña (sessionStorage) para no perderlo al
 // recargar o volver a entrar sin él. ?abierto=0 lo apaga. Los mismos candados
 // de shouldForceOpen valen también para lo recordado.
-export function resolveTestMode({ search = "", storage, ...env }) {
-  const param = new URLSearchParams(search).get("abierto");
+export function resolveTestMode({
+  search = "",
+  storage,
+  param: paramName = "abierto",
+  storageKey = STORAGE_KEY,
+  ...env
+}) {
+  const param = new URLSearchParams(search).get(paramName);
   let remembered = false;
   try {
-    if (param !== null && param !== "1") storage?.removeItem(STORAGE_KEY);
-    remembered = param === null && storage?.getItem(STORAGE_KEY) === "1";
+    if (param !== null && param !== "1") storage?.removeItem(storageKey);
+    remembered = param === null && storage?.getItem(storageKey) === "1";
   } catch {
     // storage bloqueado: vale solo el parámetro de la URL
   }
-  const active = shouldForceOpen({ ...env, search: remembered ? "?abierto=1" : search });
+  const active = shouldForceOpen({
+    ...env,
+    param: paramName,
+    search: remembered ? `?${paramName}=1` : search,
+  });
   if (active) {
     try {
-      storage?.setItem(STORAGE_KEY, "1");
+      storage?.setItem(storageKey, "1");
     } catch {
       // sin storage sigue valiendo mientras no se recargue
     }
@@ -55,6 +71,20 @@ export const TEST_FORCE_OPEN =
   resolveTestMode({
     storage: getSessionStorage(),
     search: window.location.search,
+    vercelEnv: typeof __VERCEL_ENV__ === "undefined" ? "" : __VERCEL_ENV__,
+    hostname: window.location.hostname,
+    isDev: Boolean(import.meta.env?.DEV),
+  });
+
+// ?triple=1 fuerza la promo "Cheese triple entretiempo" activa (sin importar
+// fecha ni hora), con los mismos candados: nunca en producción.
+export const TEST_FORCE_TRIPLE_PROMO =
+  typeof window !== "undefined" &&
+  resolveTestMode({
+    storage: getSessionStorage(),
+    search: window.location.search,
+    param: "triple",
+    storageKey: "burgerya:modo-prueba-triple",
     vercelEnv: typeof __VERCEL_ENV__ === "undefined" ? "" : __VERCEL_ENV__,
     hostname: window.location.hostname,
     isDev: Boolean(import.meta.env?.DEV),

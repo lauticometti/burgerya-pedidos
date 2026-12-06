@@ -221,6 +221,8 @@ function handleVisibilityChange() {
   }
 }
 
+let safetyIntervalId = null;
+
 function startClock() {
   if (typeof window === "undefined" || tickTimeoutId != null) return;
 
@@ -235,9 +237,18 @@ function startClock() {
   };
 
   scheduleNextTick();
+  // Red de seguridad cada 30 s (timers throttleados en pestañas en segundo
+  // plano): la franja de la promo triple se re-evalúa sin recargar.
+  if (safetyIntervalId == null) {
+    safetyIntervalId = window.setInterval(() => syncSnapshotAndEmit(), 30_000);
+  }
 }
 
 function stopClock() {
+  if (typeof window !== "undefined" && safetyIntervalId != null) {
+    window.clearInterval(safetyIntervalId);
+  }
+  safetyIntervalId = null;
   if (typeof window !== "undefined" && tickTimeoutId != null) {
     window.clearTimeout(tickTimeoutId);
   }

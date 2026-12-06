@@ -2,6 +2,7 @@ import { toast } from "../../utils/toast";
 import { buildBurgerLineKey } from "../../utils/cartKeys";
 import { getArgentinaName } from "../../utils/argentinaNames";
 import { DOMINGO_CRAZY_OFFER_ID } from "../../utils/domingoCrazy";
+import { TRIPLE_PROMO_OFFER_ID } from "../../utils/triplePromo";
 import { getSizeDisplayName } from "../../utils/burgerSizes";
 
 export function notifyUnavailableBurger(burger, reason = "no disponible por hoy") {
@@ -68,6 +69,10 @@ export function buildBurgerCartItem(
       // Domingo Crazy: la línea no admite cupones ni regalos.
       ...(priceInfo.offerId === DOMINGO_CRAZY_OFFER_ID
         ? { comboLocked: true, comboLockedBy: DOMINGO_CRAZY_OFFER_ID }
+        : {}),
+      // Cheese triple entretiempo: tampoco admite cupones ni regalos.
+      ...(priceInfo.offerId === TRIPLE_PROMO_OFFER_ID
+        ? { comboLocked: true, comboLockedBy: TRIPLE_PROMO_OFFER_ID }
         : {}),
     },
   };
