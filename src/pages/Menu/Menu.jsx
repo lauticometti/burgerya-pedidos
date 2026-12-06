@@ -34,6 +34,9 @@ import ComboPremiumBanner from "./ComboPremiumBanner";
 import ComboCompletoBanner, { isComboCompletoActive } from "./ComboCompletoBanner";
 import DomingoCrazyBanner from "./DomingoCrazyBanner";
 import { addDomingoCrazyBurger } from "./domingoCrazyOrder";
+import TriplePromoBanner from "./TriplePromoBanner";
+import { addTriplePromoBurger } from "./triplePromoOrder";
+import { isTriplePromoActive, TRIPLE_PROMO_BURGER_ID } from "../../utils/triplePromo";
 import { isDomingoCrazyDay, DOMINGO_CRAZY_BURGER_ID } from "../../utils/domingoCrazy";
 import { useListingPageActions } from "../../hooks/useListingPageActions";
 import { useScrollProgress } from "../../hooks/useScrollProgress";
@@ -125,6 +128,7 @@ export default function Menu() {
     bannerState,
   } = useStoreStatus();
   const storeParts = { dateKey: storeDateKey, minutes: storeMinutes };
+  const triplePromoOn = isTriplePromoActive(storeParts);
   const { canAddItem, showUnavailableError } = useListingPageActions();
   const cokePromo = useCokePromoModal();
   // Re-render por minuto via useStoreStatus: a las 21 la promo se apaga sola.
@@ -434,8 +438,23 @@ export default function Menu() {
             }
           />
         ) : null}
+        {/* Cheese triple entretiempo (22 a 23 del 06/12): se monta y desmonta sola
+            con el reloj de useStoreStatus. */}
+        {triplePromoOn && burgersById[TRIPLE_PROMO_BURGER_ID] ? (
+          <TriplePromoBanner
+            burger={burgersById[TRIPLE_PROMO_BURGER_ID]}
+            unavailable={isItemUnavailable(burgersById[TRIPLE_PROMO_BURGER_ID])}
+            onOrder={() =>
+              addTriplePromoBurger({
+                burger: burgersById[TRIPLE_PROMO_BURGER_ID],
+                cart,
+                date: flash15PricingDate,
+              })
+            }
+          />
+        ) : null}
         {/* Promo Coca de regalo (dobles y triples): reemplaza a la recomendada mientras dura. */}
-        {regalo.campaignActive || isDomingoCrazyDay(storeDateKey) ? null : cokeGiftOn ? (
+        {regalo.campaignActive || isDomingoCrazyDay(storeDateKey) || triplePromoOn ? null : cokeGiftOn ? (
           <CokeGiftFeature
             onCta={() =>
               burgersListRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })

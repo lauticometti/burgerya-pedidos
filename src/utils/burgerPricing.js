@@ -18,6 +18,13 @@ import {
   DOMINGO_CRAZY_PRICE,
   DOMINGO_CRAZY_OFFER_ID,
 } from "./domingoCrazy";
+import {
+  isTriplePromoActive,
+  TRIPLE_PROMO_BURGER_ID,
+  TRIPLE_PROMO_SIZE,
+  TRIPLE_PROMO_PRICE,
+  TRIPLE_PROMO_OFFER_ID,
+} from "./triplePromo";
 
 // Configurable manual offers remain empty unless explicitly activated.
 export const BURGER_PRICE_OFFERS = [];
@@ -96,6 +103,19 @@ function getDomingoCrazyOffer(burger, size, date = getStoreNow()) {
   };
 }
 
+// Cheese triple entretiempo (ver utils/triplePromo.js): solo la Cheese triple,
+// solo domingo 06/12/2026 de 22 a 23 hs de Buenos Aires.
+function getTriplePromoOffer(burger, size, date = getStoreNow()) {
+  if (burger?.id !== TRIPLE_PROMO_BURGER_ID || size !== TRIPLE_PROMO_SIZE) return null;
+  if (!isTriplePromoActive(getArgentinaTimeParts(date))) return null;
+  return {
+    id: TRIPLE_PROMO_OFFER_ID,
+    finalPrice: TRIPLE_PROMO_PRICE,
+    label: "Cheese triple",
+    badgeText: "22 A 23 · SOLO HOY",
+  };
+}
+
 export function isTriplePromoEligibleBurger(burger) {
   return (
     typeof burger?.prices?.doble === "number" &&
@@ -122,6 +142,7 @@ function getActiveOffer(burger, size, date = getStoreNow()) {
     getDailyFeatureOffer(burger, size, date),
     getFlash15Offer(burger, size, date),
     getDomingoCrazyOffer(burger, size, date),
+    getTriplePromoOffer(burger, size, date),
     ...BURGER_PRICE_OFFERS,
   ].filter(Boolean);
 

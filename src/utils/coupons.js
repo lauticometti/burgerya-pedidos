@@ -6,6 +6,7 @@ import {
   hasDomingoCrazyInCart,
   DOMINGO_CRAZY_BLOCKED_MESSAGE,
 } from "./domingoCrazy";
+import { hasTriplePromoInCart, TRIPLE_PROMO_BLOCKED_MESSAGE } from "./triplePromo";
 import {
   giveawayCoupons,
   GIVEAWAY_COUPON_EXPIRY_TS,
@@ -348,6 +349,7 @@ export const DBARDO_COMBO_BLOCKED_MESSAGE =
 
 // Mensaje según qué promo bloqueó el pedido.
 export function getDbardoBlockedMessage(cartItems = []) {
+  if (hasTriplePromoInCart(cartItems)) return TRIPLE_PROMO_BLOCKED_MESSAGE;
   return hasDomingoCrazyInCart(cartItems)
     ? DOMINGO_CRAZY_BLOCKED_MESSAGE
     : DBARDO_COMBO_BLOCKED_MESSAGE;
@@ -570,6 +572,10 @@ export function evaluateCoupon({
   // Domingo Crazy no se combina con ningún cupón ni regalo.
   if (hasDomingoCrazyInCart(cartItems)) {
     return { error: DOMINGO_CRAZY_BLOCKED_MESSAGE, discount: 0 };
+  }
+  // Cheese triple entretiempo: tampoco se combina con cupones.
+  if (hasTriplePromoInCart(cartItems)) {
+    return { error: TRIPLE_PROMO_BLOCKED_MESSAGE, discount: 0 };
   }
 
   if (NORMALIZED_COMBO_CODES.has(normalized)) {

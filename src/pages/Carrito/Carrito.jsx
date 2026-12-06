@@ -42,7 +42,8 @@ import CartDipUpsellBanner from "./CartDipUpsellBanner";
 import CartDrinksBlock from "./CartDrinksBlock";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import { buildPapasMejoras } from "../../utils/papasUpgradeOptions";
-import { getStoreNow, useStoreStatus } from "../../utils/storeClosedMode";
+import { getStoreNow, getArgentinaTimeParts, useStoreStatus } from "../../utils/storeClosedMode";
+import { hasTriplePromoInCart, isTriplePromoActive } from "../../utils/triplePromo";
 import { isCokePromoAvailable } from "../../utils/cokePromo";
 import { toast } from "../../utils/toast";
 import {
@@ -713,6 +714,16 @@ export default function Carrito() {
                 // el pedido por WhatsApp, sin importar el estado visual del botón.
                 if (isClosed || !sendEnabled) {
                   event.preventDefault();
+                  return;
+                }
+                // Cheese triple entretiempo: si la franja ya terminó, no se envía
+                // a precio de promo; el carrito se reprecia solo (reloj de 30 s).
+                if (
+                  hasTriplePromoInCart(cart.items) &&
+                  !isTriplePromoActive(getArgentinaTimeParts(getStoreNow()))
+                ) {
+                  event.preventDefault();
+                  toast.show("La promo de la cheese triple terminó. Actualizamos el total.", { ms: 3500 });
                   return;
                 }
                 // Campaña regalo: revalidar hora y horario en este instante.
