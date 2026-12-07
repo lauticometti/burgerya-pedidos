@@ -87,3 +87,11 @@ Punto de retorno vigente:
 - Merge publicado: `8f3107c` (bloque de la cheese triple solo en texto, sin imagen).
 - Para volver: en Vercel, deployment `8334383704` > "Promote to Production".
   Después, `git revert -m 1 8f3107c` en `main` para que el código coincida con la web.
+
+## Producción antes de publicar `promo-triple-visual` + línea de apertura (06/12/2026)
+
+- Commit en `main` antes de publicar: `b67fefd`.
+- Deployment de producción anterior: id `8335302578`.
+- Publicado: merge `a259e48` (bloque invertido de la cheese triple, solo visual) y `99596b0` (la línea "pedí desde las 19:30" solo se ve hasta las 20:00).
+- Para volver: en Vercel, deployment `8335302578` > "Promote to Production".
+  Después, `git revert 99596b0` y `git revert -m 1 a259e48` en `main` para que el código coincida con la web.
