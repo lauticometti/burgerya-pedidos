@@ -442,7 +442,6 @@ export default function Menu() {
             con el reloj de useStoreStatus. */}
         {triplePromoOn && burgersById[TRIPLE_PROMO_BURGER_ID] ? (
           <TriplePromoBanner
-            burger={burgersById[TRIPLE_PROMO_BURGER_ID]}
             unavailable={isItemUnavailable(burgersById[TRIPLE_PROMO_BURGER_ID])}
             onOrder={() =>
               addTriplePromoBurger({

@@ -93,6 +93,13 @@ describe("Cheese triple entretiempo (06/12/2026 22 a 23)", () => {
     expect(message).toContain("15.500");
   });
 
+  it("el bloque es solo texto: ninguna imagen", () => {
+    const banner = readFileSync(new URL("../pages/Menu/TriplePromoBanner.jsx", import.meta.url), "utf8");
+    expect(banner).not.toMatch(/<img|img.*src|burger.img|resolvePublicPath/);
+    expect(banner).toContain("TRIPLE_PROMO_TAG");
+    expect(banner).toContain("TRIPLE_PROMO_PRICE");
+  });
+
   it("el botón agrega directo (sin modal)", () => {
     const menu = readFileSync(new URL("../pages/Menu/Menu.jsx", import.meta.url), "utf8");
     const i = menu.indexOf("<TriplePromoBanner");
