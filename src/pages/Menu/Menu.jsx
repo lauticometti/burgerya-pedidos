@@ -6,7 +6,7 @@ import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import ArgentinaNamesNotice from "../../components/alerts/ArgentinaNamesNotice";
 import BrandLogo from "../../components/brand/BrandLogo";
 import Page from "../../components/layout/Page";
-import { OPENING_COPY } from "../../constants/openingCopy";
+import { OPENING_COPY, shouldShowOpeningCopy } from "../../constants/openingCopy";
 import { useCart } from "../../store/useCart";
 import { resolvePublicPath } from "../../utils/assetPath";
 import {
@@ -394,7 +394,9 @@ export default function Menu() {
       </div>
       <ArgentinaNamesNotice />
       <ClosedInlineNotice />
-      {bannerState?.type === "closed" ? null : <p className={styles.openingLine}>{OPENING_COPY}</p>}
+      {shouldShowOpeningCopy({ isClosed: bannerState?.type === "closed", minutes: storeMinutes }) ? (
+        <p className={styles.openingLine}>{OPENING_COPY}</p>
+      ) : null}
 
       {/* ── BURGERS ── */}
       <section

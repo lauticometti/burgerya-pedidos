@@ -3,3 +3,11 @@
 // Con el local cerrado no se muestra: ahí manda el banner negro de cierre.
 export const OPENING_COPY =
   "pedí desde las 19:30 · los que piden antes de las 20, salen primero.";
+
+// La línea solo tiene sentido hasta las 20:00 (después ya cocina y nadie
+// "sale primero"). Es solo visibilidad del texto: no toca schedule.js.
+export const OPENING_COPY_UNTIL_MINUTES = 20 * 60;
+
+export function shouldShowOpeningCopy({ isClosed, minutes }) {
+  return !isClosed && minutes < OPENING_COPY_UNTIL_MINUTES;
+}
