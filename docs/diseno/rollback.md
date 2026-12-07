@@ -79,3 +79,11 @@ Punto de retorno vigente:
 - Para volver: en Vercel, deployment `8301922080` > "Promote to Production".
   Después, `git revert -m 1 167a6e9` en `main` para que el código coincida con la web.
 - La promo se apaga sola el 06/12 a las 23:00; no hace falta volver atrás por eso.
+
+## Producción antes de publicar `promo-triple-sin-foto` (06/12/2026)
+
+- Commit en `main` antes de publicar: `c8257a0`.
+- Deployment de producción anterior: id `8334383704`.
+- Merge publicado: `8f3107c` (bloque de la cheese triple solo en texto, sin imagen).
+- Para volver: en Vercel, deployment `8334383704` > "Promote to Production".
+  Después, `git revert -m 1 8f3107c` en `main` para que el código coincida con la web.
