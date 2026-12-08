@@ -246,6 +246,44 @@ describe("DICIEMBRE10", () => {
   });
 });
 
+describe("BOCA10", () => {
+  const TODAY = new Date("2026-12-08T20:00:00-03:00");
+
+  it("acepta el codigo sin importar mayusculas ni espacios", () => {
+    for (const input of ["BOCA10", "boca10", "  Boca10 "]) {
+      expect(evalCode(input, [DOBLE], TODAY).appliedCode).toBe("BOCA10");
+    }
+  });
+
+  it("10% off sobre todas las burgers del carrito (misma base que BURGER10)", () => {
+    const result = evalCode("BOCA10", [SIMPLE, DOBLE], TODAY);
+    expect(result.discount).toBe(1100 + 2900); // 10% de 11000 y de 2x14500
+    expect(result.message).toBe("BOCA10 aplicado: 10% off en todas las burgers");
+  });
+
+  it("sin burgers en el carrito pide agregar una", () => {
+    expect(evalCode("BOCA10", [], TODAY).error).toBe(
+      "BOCA10 es 10% off en burgers: agregá una burger al carrito",
+    );
+  });
+
+  it("vale solo hoy martes 08/12 hasta las 23:59 y vence a las 00:00 (BA)", () => {
+    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-08T23:59:59-03:00")).appliedCode).toBe("BOCA10");
+    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-09T00:00:00-03:00")).error).toBe(
+      "BOCA10 ya venció",
+    );
+  });
+
+  it("completa hasta el 10% si la recomendada del dia ya trae un descuento menor (misma logica que BURGER10)", () => {
+    const item = {
+      key: "burger:cheese:doble", qty: 2, unitPrice: 15000,
+      meta: { type: "burger", basePrice: 16500, offerId: "daily_feature" },
+    };
+    const result = evalCode("BOCA10", [item], TODAY);
+    expect(result.discount).toBe(300); // 10% de 2x16500=3300, ya hay 2x1500=3000, completa 300
+  });
+});
+
 describe("CORTASEMANA10", () => {
   const WEDNESDAY = new Date("2026-10-28T20:00:00-03:00");
   const THURSDAY = new Date("2026-10-29T20:00:00-03:00");
