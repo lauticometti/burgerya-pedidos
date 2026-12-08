@@ -48,6 +48,7 @@ export const COUPON_CODES = {
   felipe: "FELIPE",
   diciembre10: "DICIEMBRE10",
   boca10: "BOCA10",
+  lisandrodoble: "LISANDRODOBLE",
 };
 
 // Variantes toleradas para que los clientes puedan escribir "combo ya" con espacios o guiones.
@@ -72,6 +73,7 @@ const CORTASEMANA10_COUPON_START_TS = Date.parse("2026-10-28T00:00:00-03:00"); /
 const CORTASEMANA10_COUPON_EXPIRY_TS = Date.parse("2026-10-30T00:00:00-03:00"); // vence viernes 30/10/2026 00:00 (BA) -> vale miércoles 28/10 y jueves 29/10
 const DICIEMBRE10_COUPON_EXPIRY_TS = Date.parse("2026-12-11T00:00:00-03:00"); // vence viernes 11/12/2026 00:00 (BA) -> vale hasta el jueves 10/12 inclusive
 const BOCA10_COUPON_EXPIRY_TS = Date.parse("2026-12-09T00:00:00-03:00"); // vale solo martes 08/12/2026 hasta las 00:00 (BA)
+const LISANDRODOBLE_COUPON_EXPIRY_TS = Date.parse("2026-12-12T00:00:00-03:00"); // vence sábado 12/12/2026 00:00 (BA) -> vale hasta el viernes 11/12 23:59
 
 // ============================================================================
 // FELIPE — descuento de fin de semana (sábado 21 y domingo 22/11/2026).
@@ -838,6 +840,32 @@ if (normalized === COUPON_CODES.weekend20) {
       targetSize: target.targetSize,
       giveawayBaseSize: target.giveawayBaseSize,
       message: `${COUPON_CODES.felipe} aplicado`,
+    };
+  }
+
+  // Misma mecánica que FELIPE (regala/descuenta el valor de la doble de la
+  // burger doble+ más cara del carrito): reutiliza findBestFelipeTarget a
+  // propósito, solo cambian el código y la vigencia.
+  if (normalized === COUPON_CODES.lisandrodoble) {
+    if (nowTs >= LISANDRODOBLE_COUPON_EXPIRY_TS) {
+      return { error: "este código ya venció", discount: 0 };
+    }
+    const target = findBestFelipeTarget(cartItems);
+    if (!target) {
+      return {
+        error: "este código aplica a burgers dobles o superiores",
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.lisandrodoble,
+      discount: target.discount,
+      targetLineKey: target.targetLineKey,
+      targetBurgerId: target.targetBurgerId,
+      targetBurgerName: target.targetBurgerName,
+      targetSize: target.targetSize,
+      giveawayBaseSize: target.giveawayBaseSize,
+      message: `${COUPON_CODES.lisandrodoble} aplicado`,
     };
   }
 

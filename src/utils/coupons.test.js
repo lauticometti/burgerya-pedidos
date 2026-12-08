@@ -621,6 +621,49 @@ describe("FELIPE", () => {
   });
 });
 
+describe("LISANDRODOBLE", () => {
+  // Misma mecánica que FELIPE (reutiliza findBestFelipeTarget): doble gratis
+  // o el valor de la doble si eligen un tamaño mayor. Vale hasta el viernes
+  // 11/12/2026 23:59 (BA).
+  const TUE = new Date("2026-12-08T20:00:00-03:00");
+  const FRI_LATE = new Date("2026-12-11T23:59:59-03:00");
+  const CHEESE_DOBLE = { key: "burger:cheese:doble", name: "Cheese", qty: 1, unitPrice: 15500, meta: { type: "burger", burgerId: "cheese", size: "doble" } };
+  const CHEESE_SIMPLE = { key: "burger:cheese:simple", name: "Cheese", qty: 1, unitPrice: 11500, meta: { type: "burger", burgerId: "cheese", size: "simple" } };
+  const SMOK_TRIPLE = { key: "burger:smoklahoma:triple", name: "Smoklahoma", qty: 1, unitPrice: 21000, meta: { type: "burger", burgerId: "smoklahoma", size: "triple" } };
+
+  it("acepta el código sin importar mayúsculas ni espacios", () => {
+    for (const input of ["LISANDRODOBLE", "lisandrodoble", "  LisandroDoble "]) {
+      expect(evalCode(input, [CHEESE_DOBLE], TUE).appliedCode).toBe("LISANDRODOBLE");
+    }
+  });
+
+  it("una doble -> descuenta su precio entero (queda gratis)", () => {
+    const result = evalCode("LISANDRODOBLE", [CHEESE_DOBLE], TUE);
+    expect(result.targetLineKey).toBe(CHEESE_DOBLE.key);
+    expect(result.discount).toBe(15500);
+  });
+
+  it("una triple -> descuenta el precio de SU doble, no el de la triple", () => {
+    const result = evalCode("LISANDRODOBLE", [SMOK_TRIPLE], TUE);
+    expect(result.targetSize).toBe("triple");
+    expect(result.discount).toBe(17000); // doble de Smoklahoma, no los 21000 de la triple
+  });
+
+  it("solo simples -> rechazado", () => {
+    expect(evalCode("LISANDRODOBLE", [CHEESE_SIMPLE], TUE).error).toBe(
+      "este código aplica a burgers dobles o superiores",
+    );
+  });
+
+  it("vale hasta el viernes 11/12 23:59 y vence el sábado 12/12 00:00 (BA)", () => {
+    expect(evalCode("LISANDRODOBLE", [CHEESE_DOBLE], TUE).appliedCode).toBe("LISANDRODOBLE");
+    expect(evalCode("LISANDRODOBLE", [CHEESE_DOBLE], FRI_LATE).appliedCode).toBe("LISANDRODOBLE");
+    expect(evalCode("LISANDRODOBLE", [CHEESE_DOBLE], new Date("2026-12-12T00:00:00-03:00")).error).toBe(
+      "este código ya venció",
+    );
+  });
+});
+
 describe("CHEESE10LUCAS (dado de baja 03/12/2026)", () => {
   it("devuelve 'expiró' aunque haya una Cheese doble en el carrito", () => {
     for (const input of ["CHEESE10LUCAS", "cheese10lucas", " Cheese10Lucas "]) {
