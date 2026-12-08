@@ -225,7 +225,10 @@ export const bebidas = [
     name: "Coca Cola 1.75L",
     orderName: "Coca 1.75",
     price: 4500,
-    isAvailable: 1,
+    isAvailable: 0,
+    unavailableReason: "Sin stock",
+    unavailableSince: "2026-12-08",
+    unavailableShift: "noche",
     img: "/bebidas/coca-cola-175l.webp",
   },
   {
