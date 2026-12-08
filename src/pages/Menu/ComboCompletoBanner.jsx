@@ -2,7 +2,6 @@ import { burgers, bebidas, dips } from "../../data/menu";
 import { getArgentinaTimeParts } from "../../utils/storeClosedMode";
 import { resolvePublicPath } from "../../utils/assetPath";
 import { formatMoney } from "../../utils/formatMoney";
-import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 import { createBebidaItem, createDipItem } from "../../utils/cartItemBuilders";
 import { buildBurgerCartItem } from "../Burgers/burgersUtils";
 import { isItemUnavailable } from "../../utils/availability";
@@ -29,19 +28,34 @@ export function isComboCompletoActive(parts = getArgentinaTimeParts()) {
 
 // Arma las 3 líneas del combo (burger + bebida + dip). Pura, sin tocar el
 // carrito: la usan tanto el botón de abajo como los tests (total exacto
-// $18.000). Reparto del precio fijo: la burger sale a precio normal (no se
-// toca, lo arma getBurgerPriceInfo/el repricing automático — por eso
-// `meta.comboLocked`, para que ninguna otra oferta se la pise); el ajuste de
-// $1.000 para llegar a $18.000 va entero en el dip, que sale de regalo.
-// Bebida a precio normal. Las papas vienen incluidas con la burger, sin
-// línea aparte. Devuelve null si falta algún producto del catálogo.
-export function buildComboCompletoCartItems(date = new Date()) {
+// $18.000). Reparto del precio fijo: la burger sale a su precio de catálogo
+// fijo (no pasa por getBurgerPriceInfo — así no importa si ese día además
+// coincide con ser la "recomendada del día" con precio promo; y por eso
+// `meta.comboLocked`, para que ninguna otra oferta se la pise después); el
+// ajuste de $1.000 para llegar a $18.000 va entero en el dip, que sale de
+// regalo. Bebida a precio normal. Las papas vienen incluidas con la burger,
+// sin línea aparte. Devuelve null si falta algún producto del catálogo.
+export function buildComboCompletoCartItems() {
   const burger = burgers.find((b) => b.id === COMBO_COMPLETO_BURGER_ID);
   const bebida = bebidas.find((b) => b.id === COMBO_COMPLETO_BEBIDA_ID);
   const dip = dips.find((d) => d.id === COMBO_COMPLETO_DIP_ID);
   if (!burger || !bebida || !dip) return null;
 
-  const priceInfo = getBurgerPriceInfo(burger, COMBO_COMPLETO_SIZE, date);
+  // Precio de catálogo (SIN pasar por getBurgerPriceInfo): la burger del
+  // combo tiene que ser siempre su precio normal, nunca lo que sea que haya
+  // configurado ese día como "recomendada del día" (bug real encontrado: con
+  // la burger del combo en una fecha donde además coincide ser la destacada
+  // del día, tomaba el precio promo de esa oferta en vez del normal).
+  const basePrice = burger?.prices?.[COMBO_COMPLETO_SIZE] || 0;
+  const priceInfo = {
+    basePrice,
+    finalPrice: basePrice,
+    discountAmount: 0,
+    hasDiscount: false,
+    offerId: null,
+    offerLabel: null,
+    offerBadgeText: null,
+  };
   const burgerItem = buildBurgerCartItem(burger, COMBO_COMPLETO_SIZE, priceInfo, [], [], []);
   burgerItem.note = COMBO_COMPLETO_NOTE;
   burgerItem.meta = { ...burgerItem.meta, comboLocked: true };
