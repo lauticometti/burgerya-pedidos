@@ -7,6 +7,11 @@ import ProductName from "../../components/ui/ProductName";
 import { getEffectiveNotice } from "../../utils/availability";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { getArgentinaTimeParts } from "../../utils/storeClosedMode";
+import {
+  CUADRUPLE_SIZE,
+  isBurgerSizeUnavailable,
+  getBurgerSizeUnavailableReason,
+} from "../../utils/burgerSizes";
 import styles from "./BurgerDelDia.module.css";
 
 const SIZES = [
@@ -30,6 +35,15 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
 
   const heroSize = pickHeroSize(burger);
   const heroInfo = heroSize ? getBurgerPriceInfo(burger, heroSize) : null;
+  // Cuádruple: venta directa igual que en el listado de burgers.jsx (mismo
+  // criterio: nunca lleva descuento de "recomendada del día" ni otras
+  // promos, por eso no hace falta mostrar precio tachado acá); stock propio,
+  // independiente del de la burger.
+  const cuadrupleInfo = getBurgerPriceInfo(burger, CUADRUPLE_SIZE);
+  const cuadrupleOff = unavailable || isBurgerSizeUnavailable(burger, CUADRUPLE_SIZE);
+  const cuadrupleReason = cuadrupleOff
+    ? (unavailable ? unavailableReason : getBurgerSizeUnavailableReason(burger, CUADRUPLE_SIZE))
+    : "";
   const eyebrowText = eyebrow
     || (weekdayLabel ? `RECOMENDADA DEL ${weekdayLabel}` : "RECOMENDADA DE HOY");
 
@@ -185,6 +199,24 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
                   </button>
                 );
               })}
+              {cuadrupleInfo?.basePrice > 0 ? (
+                <button
+                  type="button"
+                  className={styles.sizeBtn}
+                  disabled={cuadrupleOff}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onAddToCart(burger, CUADRUPLE_SIZE);
+                  }}
+                  aria-label={`C ${
+                    cuadrupleOff ? cuadrupleReason : formatMoney(cuadrupleInfo.finalPrice)
+                  }, agregar ${burger.name} cuádruple`}>
+                  <span aria-hidden="true">C</span>
+                  <span>
+                    {cuadrupleOff ? cuadrupleReason : formatMoney(cuadrupleInfo.finalPrice)}
+                  </span>
+                </button>
+              ) : null}
             </div>
           </div>
         ) : null}
