@@ -6,7 +6,7 @@ import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import ArgentinaNamesNotice from "../../components/alerts/ArgentinaNamesNotice";
 import BrandLogo from "../../components/brand/BrandLogo";
 import Page from "../../components/layout/Page";
-import { OPENING_COPY, shouldShowOpeningCopy } from "../../constants/openingCopy";
+import { getOpeningCopy } from "../../constants/openingCopy";
 import { useCart } from "../../store/useCart";
 import { resolvePublicPath } from "../../utils/assetPath";
 import {
@@ -129,6 +129,10 @@ export default function Menu() {
   } = useStoreStatus();
   const storeParts = { dateKey: storeDateKey, minutes: storeMinutes };
   const triplePromoOn = isTriplePromoActive(storeParts);
+  const openingCopy = getOpeningCopy({
+    isClosed: bannerState?.type === "closed",
+    minutes: storeMinutes,
+  });
   const { canAddItem, showUnavailableError } = useListingPageActions();
   const cokePromo = useCokePromoModal();
   // Re-render por minuto via useStoreStatus: a las 21 la promo se apaga sola.
@@ -394,9 +398,7 @@ export default function Menu() {
       </div>
       <ArgentinaNamesNotice />
       <ClosedInlineNotice />
-      {shouldShowOpeningCopy({ isClosed: bannerState?.type === "closed", minutes: storeMinutes }) ? (
-        <p className={styles.openingLine}>{OPENING_COPY}</p>
-      ) : null}
+      {openingCopy ? <p className={styles.openingLine}>{openingCopy}</p> : null}
 
       {/* ── BURGERS ── */}
       <section
