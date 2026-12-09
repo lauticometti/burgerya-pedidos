@@ -268,7 +268,7 @@ export const bebidas = [
     name: "Aquarius Pera 2.25L",
     orderName: "Aquarius Pera 2.25",
     price: 4500,
-    isAvailable: 1,
+    comingSoon: true,
   },
   {
     id: "aquarius_manzana_600",
@@ -282,7 +282,7 @@ export const bebidas = [
     name: "Aquarius Manzana 2.25L",
     orderName: "Aquarius Manzana 2.25",
     price: 4500,
-    isAvailable: 1,
+    comingSoon: true,
   },
   {
     id: "smart_water_591",
