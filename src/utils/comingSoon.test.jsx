@@ -17,15 +17,10 @@ import BebidasModal from "../components/carrito/BebidasModal";
 const byId = (id) => bebidas.find((b) => b.id === id);
 
 describe("bebidas próximamente: datos", () => {
-  it("las 7 nuevas están con comingSoon, sin foto y con su precio", () => {
+  it("quedan 2 con comingSoon (Sprite), sin foto y con su precio", () => {
     const expected = {
       sprite_600: 2500,
-      sprite_175: byId("coca_175").price,
-      aquarius_pera_600: 2500,
-      aquarius_pera_225: 4500,
-      aquarius_manzana_600: 2500,
-      aquarius_manzana_225: 4500,
-      smart_water_591: 2500,
+      sprite_175: 4500,
     };
     for (const [id, price] of Object.entries(expected)) {
       const b = byId(id);
@@ -35,10 +30,24 @@ describe("bebidas próximamente: datos", () => {
       expect(b.img).toBeUndefined();
       expect("isAvailable" in b).toBe(false);
     }
-    expect(byId("sprite_175").price).toBe(4500);
     expect(bebidas.filter((b) => b.comingSoon).map((b) => b.id).sort()).toEqual(
       Object.keys(expected).sort(),
     );
+  });
+
+  it("Aquarius y Smart Water ya están a la venta (se les sacó comingSoon)", () => {
+    for (const id of [
+      "aquarius_pera_600",
+      "aquarius_pera_225",
+      "aquarius_manzana_600",
+      "aquarius_manzana_225",
+      "smart_water_591",
+    ]) {
+      const b = byId(id);
+      expect(b.comingSoon).toBeUndefined();
+      expect(b.isAvailable).toBe(1);
+      expect(isItemUnavailable(b)).toBe(false);
+    }
   });
 
   it("las Coca siguen a la venta", () => {
