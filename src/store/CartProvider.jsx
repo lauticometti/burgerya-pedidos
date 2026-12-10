@@ -6,6 +6,8 @@ import { getBurgerPriceInfo } from "../utils/burgerPricing";
 import { getCartItemsTotal } from "../utils/cartLineTotals";
 import { COMBO_COCA_PRICE } from "../pages/Menu/ComboPremiumBanner";
 import { toast } from "../utils/toast";
+import { combos } from "../data/menu";
+import { isComboDrinkAvailable } from "../utils/combos";
 import {
   isCokePromoAvailable,
   mergeCokeGifts,
@@ -209,7 +211,10 @@ function sanitizePersistedItems(items) {
     const isUnavailableBurger =
       item.meta?.type === "burger" &&
       (!MENU_BURGERS_BY_ID[item.meta.burgerId] || isItemUnavailable(MENU_BURGERS_BY_ID[item.meta.burgerId]));
-    if (isRemovedKey || isRemovedId || isUnavailableBurger) {
+    // Combo guardado con una bebida que se quedó sin stock: se saca entero.
+    const isUnavailableCombo =
+      item.meta?.combo && !isComboDrinkAvailable(item.meta.combo.drinkId);
+    if (isRemovedKey || isRemovedId || isUnavailableBurger || isUnavailableCombo) {
       hadRemoved = true;
       continue;
     }
@@ -316,7 +321,11 @@ export function CartProvider({ children }) {
       // ventana (ver getPricingDateForWhen).
       const pricingDate = getPricingDateForWhen({ whenMode, whenSlot });
       const priceInfo = getBurgerPriceInfo(burger, size, pricingDate);
+      // Combo: precio de la burger de ese momento + la bebida en combo.
+      const drinkPrice = item.meta?.combo ? combos.drinkPrice : 0;
+      const unitPrice = priceInfo.finalPrice + drinkPrice;
       const nextMeta = {
+        ...(item.meta?.combo ? { combo: { ...item.meta.combo, price: drinkPrice } } : {}),
         basePrice: priceInfo.basePrice,
         discountAmount: priceInfo.discountAmount,
         offerId: priceInfo.offerId,
@@ -333,7 +342,8 @@ export function CartProvider({ children }) {
         item.meta?.comboLockedBy !== nextMeta.comboLockedBy;
       const hasChanged =
         lockChanged ||
-        item.unitPrice !== priceInfo.finalPrice ||
+        item.unitPrice !== unitPrice ||
+        (item.meta?.combo && item.meta.combo.price !== drinkPrice) ||
         item.meta?.basePrice !== nextMeta.basePrice ||
         item.meta?.discountAmount !== nextMeta.discountAmount ||
         item.meta?.offerId !== nextMeta.offerId ||
@@ -342,7 +352,7 @@ export function CartProvider({ children }) {
       if (hasChanged) {
         acc.push({
           key: item.key,
-          unitPrice: priceInfo.finalPrice,
+          unitPrice,
           meta: nextMeta,
         });
       }

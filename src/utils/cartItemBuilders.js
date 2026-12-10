@@ -76,19 +76,3 @@ export function createExtrasItem(extras, qty = 1) {
     meta: { type: "extras" },
   };
 }
-
-/**
- * Create a combo cart item
- * @param {Object} combo - Combo data with id, name, price
- * @param {number} qty - Quantity
- * @returns {Object} - Cart item
- */
-export function createComboItem(combo, qty = 1) {
-  return {
-    key: `combo:${combo.id}`,
-    name: combo.name,
-    qty,
-    unitPrice: combo.price,
-    meta: { type: "combo" },
-  };
-}

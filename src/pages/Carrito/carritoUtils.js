@@ -13,6 +13,8 @@ export function getUndoLabel(item) {
     return { name: `Papas ${sizeLabel}`, suffix: "" };
   }
 
+  if (item.meta?.combo) return { name: item.name, suffix: "" };
+
   if (item.meta?.burgerId === "cheese_promo") {
     return { name: item.name, suffix: "" };
   }

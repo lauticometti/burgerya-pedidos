@@ -53,6 +53,7 @@ import {
   setRegaloWhen,
 } from "../../utils/regaloCampaign";
 import { getRegaloCartDiscount } from "../../utils/cartLineTotals";
+import { getComboDrinksTotal, stripComboDrinks } from "../../utils/combos";
 import RegaloBanner from "../../components/promos/RegaloBanner";
 
 // Oculta temporalmente el banner de upsell de bebida en el carrito (queda
@@ -156,6 +157,9 @@ export default function Carrito() {
   }, []);
 
   const { slotOptions } = useCarritoTimeSlots(whenMode, whenSlot, setWhenSlot);
+  // Cupones: calculan sin la bebida de los combos (ya sale rebajada).
+  const couponItems = React.useMemo(() => stripComboDrinks(cart.items), [cart.items]);
+  const couponTotal = cart.total - getComboDrinksTotal(cart.items);
   const {
     appliedCoupon,
     totalDiscount: legacyCouponDiscount,
@@ -165,8 +169,8 @@ export default function Carrito() {
     applyCoupon,
     revalidateCoupon,
     removeCoupon,
-  } = useCouponCode(cart.items, cart.total, cart);
-  const dbardo = useDbardoCodes(cart.items, cart.total);
+  } = useCouponCode(couponItems, couponTotal);
+  const dbardo = useDbardoCodes(couponItems, couponTotal);
   // Input de código compartido entre el cupón "de siempre" (uno solo por
   // pedido) y los códigos D BARDO (se acumulan varios). handleApplyCode, más
   // abajo, decide a cuál de los dos flujos mandar lo que se escribió.

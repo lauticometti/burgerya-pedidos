@@ -132,7 +132,7 @@ export function canOfferCokePromo(item) {
   if (!item) return false;
   if (item.meta?.type !== "burger") return false;
   if (!isCokePromoEligibleSize(item.meta?.size)) return false;
-  if (item.meta?.locked) return false;
+  if (item.meta?.locked || item.meta?.combo) return false;
   // No se combina con la promo del dia (ni ninguna otra oferta de precio).
   if (item.meta?.offerId) return false;
   return true;
@@ -194,7 +194,8 @@ function lineParticipates(item) {
     item?.meta?.type === "burger" &&
     isCokePromoEligibleSize(item.meta?.size) &&
     !item.meta?.offerId &&
-    !item.meta?.locked
+    !item.meta?.locked &&
+    !item.meta?.combo
   );
 }
 

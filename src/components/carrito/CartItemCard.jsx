@@ -77,8 +77,10 @@ export default function CartItemCard({
   const burgerId = item.meta?.burgerId;
   const burger = burgerId ? burgersById[burgerId] : null;
   const burgerSizes = burger ? Object.keys(burger.prices || {}).length : 0;
-  const sizeLabel =
-    item.meta?.size === "doble"
+  // Combo: el nombre ya dice el talle ("COMBO CH D + papas + Coca 600").
+  const sizeLabel = item.meta?.combo
+    ? null
+    : item.meta?.size === "doble"
       ? "doble"
       : item.meta?.size === "triple"
         ? "triple"

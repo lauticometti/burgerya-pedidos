@@ -310,3 +310,24 @@ export const bebidas = [
 ];
 
 export const cervezas = [];
+
+// COMBOS: burger doble (ya viene con papas chicas) + 1 bebida.
+// Precio = precio de la doble ese día (con la recomendada si corresponde)
+// + drinkPrice. No hay precios de combo escritos a mano. El stock de cada
+// bebida se toma de su entrada en "bebidas" (arriba).
+export const combos = {
+  size: "doble",
+  drinkPrice: 1500,
+  // Tarjetas fijas, además de la recomendada del día.
+  burgerIds: ["cheese", "bacon"],
+  // Nombre corto en carrito/WhatsApp/comanda; sin entrada, sale el nombre.
+  burgerCodes: { cheese: "CH" },
+  drinks: [
+    { id: "coca_600", label: "Coca 600", img: "/bebidas/coca-cola-600ml.webp" },
+    { id: "coca_zero_600", label: "Coca Zero 600", img: "/bebidas/coca-cola-zero-600.webp" },
+    { id: "sprite_600", label: "Sprite 600", img: "/bebidas/sprite-600ml.webp" },
+    { id: "aquarius_pera_600", label: "Aquarius Pera 600", img: "/bebidas/aquarius-pera-600ml.webp" },
+    { id: "aquarius_manzana_600", label: "Aquarius Manzana 600", img: "/bebidas/aquarius-manzana-600ml.webp" },
+    { id: "smart_water_591", label: "Smartwater 591", img: "/bebidas/smartwater-591ml.webp" },
+  ],
+};

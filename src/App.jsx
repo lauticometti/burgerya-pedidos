@@ -370,6 +370,8 @@ export default function App() {
                 Sin esta ruta, /promos cae en el 404 y no se puede pedir ninguna promo. */}
             {/* <Route path="/promos" element={<Promos />} /> */}
             <Route path="/carrito" element={<Carrito />} />
+            {/* La vieja página de combos ahora es una sección del inicio. */}
+            <Route path="/combos" element={<Navigate to="/" replace />} />
             <Route path="/papas" element={<Papas />} />
             <Route path="/envios" element={<Envios />} />
           </>

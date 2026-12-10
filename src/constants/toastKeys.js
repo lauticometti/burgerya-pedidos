@@ -20,7 +20,6 @@ export const TOAST_KEYS = {
   ITEM_UNAVAILABLE_PAPAS_DIP: (id) => `papas-dip-unavailable:${id}`,
   ITEM_UNAVAILABLE_BURGERS: (id) => `burger-unavailable:${id}`,
   ITEM_UNAVAILABLE_EXTRAS: (id) => `extras-unavailable:${id}`,
-  ITEM_UNAVAILABLE_COMBOS: (id) => `combo-unavailable:${id}`,
   ITEM_UNAVAILABLE_BEBIDAS: (id) => `bebida-unavailable:${id}`,
   ITEM_UNAVAILABLE_DIPS: (id) => `dip-unavailable:${id}`,
 
