@@ -11,7 +11,7 @@ import {
   getBurgerSizeUnavailableReason,
   isBurgerSizeUnavailable,
 } from "../../utils/burgerSizes";
-import { getComboDrinks, getComboSavings } from "../../utils/combos";
+import { getComboDrinks } from "../../utils/combos";
 import { formatMoney } from "../../utils/formatMoney";
 import { toast } from "../../utils/toast";
 import { buildComboCartItem, getComboBurgers } from "./comboOrder";
@@ -64,7 +64,6 @@ export default function CombosSection({
           const soldOut = isBurgerSizeUnavailable(burger, combos.size);
           const unavailable = soldOut || !inStock.length;
           const price = priceFor(burger).finalPrice + combos.drinkPrice;
-          const savings = getComboSavings(inStock[0]);
           return (
             <button
               key={burger.id}
@@ -93,15 +92,11 @@ export default function CombosSection({
                 <ProductName as="span" className={styles.name} name={burger.name} />
                 <span className={styles.includes}>doble + papas + bebida</span>
                 <span className={styles.price}>{formatMoney(price)}</span>
-                <span className={styles.savings}>
-                  {unavailable
-                    ? soldOut
-                      ? getBurgerSizeUnavailableReason(burger, combos.size)
-                      : "sin bebidas"
-                    : savings > 0
-                      ? `ahorrás ${formatMoney(savings)}`
-                      : null}
-                </span>
+                {unavailable ? (
+                  <span className={styles.soldOut}>
+                    {soldOut ? getBurgerSizeUnavailableReason(burger, combos.size) : "sin bebidas"}
+                  </span>
+                ) : null}
               </span>
             </button>
           );

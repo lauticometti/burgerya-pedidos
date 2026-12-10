@@ -3,7 +3,7 @@ import { burgers } from "../data/menu";
 import { buildComboCartItem, getComboBurgers } from "../pages/Combos/comboOrder";
 import { buildBurgerVariantDraft } from "./cartKeys";
 import { getBurgerPriceInfo } from "./burgerPricing";
-import { getComboDrinks, getComboDrinksTotal, getComboSavings, stripComboDrinks } from "./combos";
+import { getComboDrinks, getComboDrinksTotal, stripComboDrinks } from "./combos";
 import { getCategory } from "./itemGrouping";
 import { buildWhatsAppText } from "./whatsapp";
 
@@ -17,15 +17,14 @@ const combo = (id, drink = coca) =>
   buildComboCartItem(byId(id), drink, getBurgerPriceInfo(byId(id), "doble", THURSDAY));
 
 describe("combos", () => {
-  it("ofrece las seis bebidas con 500 de ahorro", () => {
+  it("ofrece las seis bebidas", () => {
     expect(drinks).toHaveLength(6);
-    expect(drinks.map(getComboSavings)).toEqual([500, 500, 500, 500, 500, 500]);
   });
 
-  it("precio = doble del dia + 2000", () => {
-    expect(combo("cheese").unitPrice).toBe(17500);
-    expect(combo("smoklahoma").unitPrice).toBe(17500);
-    expect(combo("bacon").unitPrice).toBe(18500);
+  it("precio = doble del dia + 1500", () => {
+    expect(combo("cheese").unitPrice).toBe(17000);
+    expect(combo("smoklahoma").unitPrice).toBe(17000);
+    expect(combo("bacon").unitPrice).toBe(18000);
   });
 
   it("no repite tarjeta cuando la recomendada es una fija", () => {
@@ -48,7 +47,7 @@ describe("combos", () => {
   it("cupones no ven la bebida", () => {
     const items = [{ ...combo("cheese"), qty: 2 }];
     expect(stripComboDrinks(items)[0].unitPrice).toBe(15500);
-    expect(getComboDrinksTotal(items)).toBe(4000);
+    expect(getComboDrinksTotal(items)).toBe(3000);
   });
 
   it("sale legible en el WhatsApp, bajo BURGERS", () => {
@@ -64,7 +63,7 @@ describe("combos", () => {
         pay: "Efectivo",
         deliveryMode: "Retiro",
         items: [item],
-        totals: { productsSubtotal: 19000, discountAmount: 0, deliveryFee: 0, grandTotal: 19000 },
+        totals: { productsSubtotal: 18500, discountAmount: 0, deliveryFee: 0, grandTotal: 18500 },
       }),
     );
     expect(text).toContain("BURGERS\n1 COMBO CH D + papas + Coca 600\n- Sin Cheddar\n  Agregados: Bacon");

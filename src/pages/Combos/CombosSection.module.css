@@ -93,7 +93,7 @@
   letter-spacing: var(--tracking-tight);
 }
 
-.savings {
+.soldOut {
   font-size: 0.85rem;
   font-weight: 900;
 }

@@ -18,11 +18,6 @@ export function isComboDrinkAvailable(drinkId) {
   return getComboDrinks().some((drink) => drink.id === drinkId && !drink.unavailable);
 }
 
-/** Ahorro real contra comprar la bebida suelta. */
-export function getComboSavings(drink) {
-  return Math.max((drink?.bebida?.price || 0) - combos.drinkPrice, 0);
-}
-
 /** "COMBO CH D + papas + Coca 600" */
 export function getComboName({ burgerId, burgerName, size, drinkLabel }) {
   const code = combos.burgerCodes[burgerId] || String(burgerName || burgerId).toUpperCase();

@@ -317,7 +317,7 @@ export const cervezas = [];
 // bebida se toma de su entrada en "bebidas" (arriba).
 export const combos = {
   size: "doble",
-  drinkPrice: 2000,
+  drinkPrice: 1500,
   // Tarjetas fijas, además de la recomendada del día.
   burgerIds: ["cheese", "bacon"],
   // Nombre corto en carrito/WhatsApp/comanda; sin entrada, sale el nombre.
