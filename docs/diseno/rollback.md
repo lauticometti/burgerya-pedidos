@@ -95,3 +95,11 @@ Punto de retorno vigente:
 - Publicado: merge `a259e48` (bloque invertido de la cheese triple, solo visual) y `99596b0` (la línea "pedí desde las 19:30" solo se ve hasta las 20:00).
 - Para volver: en Vercel, deployment `8335302578` > "Promote to Production".
   Después, `git revert 99596b0` y `git revert -m 1 a259e48` en `main` para que el código coincida con la web.
+
+## Producción antes de publicar `combos-bebida` (10/12/2026)
+
+- Commit en `main` antes de publicar: `c750bd0`.
+- Deployment de producción anterior: id `8428634904`.
+- Publicado: merge de `combos-bebida` hasta `60dfc4a` (sección "combos." en el inicio, doble + papas + bebida).
+- Para volver: en Vercel, deployment `8428634904` > "Promote to Production".
+  Después, `git revert -m 1 <merge de combos-bebida>` en `main` para que el código coincida con la web.
