@@ -252,7 +252,7 @@ export const bebidas = [
     name: "Sprite 600ml",
     orderName: "Sprite 600",
     price: 2500,
-    comingSoon: true,
+    isAvailable: 1,
   },
   {
     id: "sprite_175",
@@ -287,7 +287,7 @@ export const bebidas = [
     name: "Aquarius Manzana 2.25L",
     orderName: "Aquarius Manzana 2.25",
     price: 4500,
-    comingSoon: true,
+    isAvailable: 1,
   },
   {
     id: "smart_water_591",

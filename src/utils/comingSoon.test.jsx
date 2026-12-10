@@ -17,12 +17,10 @@ import BebidasModal from "../components/carrito/BebidasModal";
 const byId = (id) => bebidas.find((b) => b.id === id);
 
 describe("bebidas próximamente: datos", () => {
-  it("quedan 4 con comingSoon (Sprite + Aquarius 2.25L), sin foto y con su precio", () => {
+  it("quedan 2 con comingSoon (Sprite 1.75L y Aquarius Pera 2.25L), sin foto y con su precio", () => {
     const expected = {
-      sprite_600: 2500,
       sprite_175: 4500,
       aquarius_pera_225: 4500,
-      aquarius_manzana_225: 4500,
     };
     for (const [id, price] of Object.entries(expected)) {
       const b = byId(id);
@@ -37,13 +35,25 @@ describe("bebidas próximamente: datos", () => {
     );
   });
 
-  it("Aquarius 600ml y Smart Water ya están a la venta (solo las chicas, se les sacó comingSoon)", () => {
-    for (const id of ["aquarius_pera_600", "aquarius_manzana_600", "smart_water_591"]) {
+  it("Sprite 600, Aquarius (pera 600 y manzana 600/2.25) y Smart Water ya están a la venta", () => {
+    for (const id of [
+      "sprite_600",
+      "aquarius_pera_600",
+      "aquarius_manzana_600",
+      "aquarius_manzana_225",
+      "smart_water_591",
+    ]) {
       const b = byId(id);
       expect(b.comingSoon).toBeUndefined();
       expect(b.isAvailable).toBe(1);
       expect(isItemUnavailable(b)).toBe(false);
     }
+  });
+
+  it("Aquarius Pera 2.25L sigue próximamente (no se pidió habilitar)", () => {
+    const b = byId("aquarius_pera_225");
+    expect(b.comingSoon).toBe(true);
+    expect(isItemUnavailable(b)).toBe(true);
   });
 
   it("las Coca siguen a la venta", () => {
@@ -67,7 +77,7 @@ describe("bandera comingSoon (no es stock por turno)", () => {
   });
 
   it("sacar la bandera lo activa (cambio de una línea)", () => {
-    const { comingSoon, ...activa } = byId("sprite_600");
+    const { comingSoon, ...activa } = byId("sprite_175");
     expect(comingSoon).toBe(true);
     expect(isComingSoon(activa)).toBe(false);
     expect(isItemUnavailable(activa)).toBe(false);
@@ -96,11 +106,11 @@ function baseParams(items) {
 
 describe("checkout: una próximamente en un carrito guardado no se puede enviar", () => {
   it("bloquea el envío y dice qué sacar", () => {
-    const items = [{ key: "burger:cheese:doble", name: "Cheese", qty: 1 }, createBebidaItem(byId("sprite_600"))];
-    expect(getComingSoonCartItems(items).map((i) => i.key)).toEqual(["bebida:sprite_600"]);
+    const items = [{ key: "burger:cheese:doble", name: "Cheese", qty: 1 }, createBebidaItem(byId("sprite_175"))];
+    expect(getComingSoonCartItems(items).map((i) => i.key)).toEqual(["bebida:sprite_175"]);
     const result = computeCheckoutValidation(baseParams(items));
     expect(result.canSend).toBe(false);
-    expect(result.missingFields[0]).toContain("Sprite 600");
+    expect(result.missingFields[0]).toContain("Sprite 1.75");
   });
 
   it("con bebidas a la venta se envía normal", () => {
