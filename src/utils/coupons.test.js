@@ -247,7 +247,7 @@ describe("DICIEMBRE10", () => {
 });
 
 describe("BOCA10", () => {
-  const TODAY = new Date("2026-12-08T20:00:00-03:00");
+  const TODAY = new Date("2026-12-09T20:00:00-03:00");
 
   it("acepta el codigo sin importar mayusculas ni espacios", () => {
     for (const input of ["BOCA10", "boca10", "  Boca10 "]) {
@@ -267,9 +267,9 @@ describe("BOCA10", () => {
     );
   });
 
-  it("vale solo hoy martes 08/12 hasta las 23:59 y vence a las 00:00 (BA)", () => {
-    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-08T23:59:59-03:00")).appliedCode).toBe("BOCA10");
-    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-09T00:00:00-03:00")).error).toBe(
+  it("vale hasta miercoles 09/12 23:59 y vence el jueves 10/12 00:00 (BA)", () => {
+    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-09T23:59:59-03:00")).appliedCode).toBe("BOCA10");
+    expect(evalCode("BOCA10", [DOBLE], new Date("2026-12-10T00:00:00-03:00")).error).toBe(
       "BOCA10 ya venció",
     );
   });

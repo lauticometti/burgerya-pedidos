@@ -72,7 +72,7 @@ const UNAMAS_COUPON_EXPIRY_TS = Date.parse("2026-10-21T23:50:00-03:00"); // vale
 const CORTASEMANA10_COUPON_START_TS = Date.parse("2026-10-28T00:00:00-03:00"); // miércoles 28/10/2026 00:00 (BA)
 const CORTASEMANA10_COUPON_EXPIRY_TS = Date.parse("2026-10-30T00:00:00-03:00"); // vence viernes 30/10/2026 00:00 (BA) -> vale miércoles 28/10 y jueves 29/10
 const DICIEMBRE10_COUPON_EXPIRY_TS = Date.parse("2026-12-11T00:00:00-03:00"); // vence viernes 11/12/2026 00:00 (BA) -> vale hasta el jueves 10/12 inclusive
-const BOCA10_COUPON_EXPIRY_TS = Date.parse("2026-12-09T00:00:00-03:00"); // vale solo martes 08/12/2026 hasta las 00:00 (BA)
+const BOCA10_COUPON_EXPIRY_TS = Date.parse("2026-12-10T00:00:00-03:00"); // vale hasta miércoles 09/12/2026 23:59, vence las 00:00 del jueves (BA)
 const LISANDRODOBLE_COUPON_EXPIRY_TS = Date.parse("2026-12-12T00:00:00-03:00"); // vence sábado 12/12/2026 00:00 (BA) -> vale hasta el viernes 11/12 23:59
 
 // ============================================================================
