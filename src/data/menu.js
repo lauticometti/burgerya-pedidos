@@ -30,8 +30,8 @@ export const burgers = [
     tier: "PREMIUM",
     prices: { simple: 12500, doble: 16500, triple: 20500 },
     desc: "Cebolla caramelizada · Salsa especial",
-    notice: "Sin ceb. caramelizada",
-    noticeSince: "2026-12-06",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
     noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
@@ -47,8 +47,8 @@ export const burgers = [
     tier: "PREMIUM",
     prices: { simple: 12500, doble: 16500, triple: 20500 },
     desc: "Lechuga · Tomate · Cebolla · Pepinos · Salsa especial",
-    notice: "Sin pepinos",
-    noticeSince: "2026-11-12",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
     noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
@@ -101,6 +101,9 @@ export const burgers = [
     tier: "DELUXE",
     prices: { simple: 13000, doble: 17000, triple: 21000 },
     desc: "Carne con cebolla ultrafina · Bacon · Salsa especial",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
+    noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
       { id: "onion", label: "Cebolla" },
@@ -170,7 +173,15 @@ export const extras = [
   { id: "lechuga", name: "Lechuga", price: 500, isAvailable: 1 },
   { id: "tomate", name: "Tomate", price: 500, isAvailable: 1 },
   { id: "cebolla", name: "Cebolla", price: 500, isAvailable: 1 },
-  { id: "salsa_mil_islas", name: "Mil Islas", price: 500, isAvailable: 1 },
+  {
+    id: "salsa_mil_islas",
+    name: "Mil Islas",
+    price: 500,
+    isAvailable: 0,
+    unavailableReason: "Sin stock",
+    unavailableSince: "2026-12-09",
+    unavailableShift: "noche",
+  },
   { id: "salsa_bbq", name: "Barbacoa", price: 500, isAvailable: 1 },
 ];
 
