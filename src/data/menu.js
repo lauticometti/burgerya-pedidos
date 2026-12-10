@@ -30,7 +30,7 @@ export const burgers = [
     tier: "PREMIUM",
     prices: { simple: 12500, doble: 16500, triple: 20500 },
     desc: "Cebolla caramelizada · Salsa especial",
-    notice: "Sin ceb. caramelizada ni salsa Mil Islas",
+    notice: "Sin salsa Mil Islas",
     noticeSince: "2026-12-09",
     noticeShift: "noche",
     removableIngredients: [
@@ -82,9 +82,6 @@ export const burgers = [
     tier: "DELUXE",
     prices: { simple: 13000, doble: 17000, triple: 21000 },
     desc: "Bacon · Cebolla caramelizada · Tomate · Salsa barbacoa",
-    notice: "Sin ceb. caramelizada",
-    noticeSince: "2026-12-09",
-    noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
       { id: "bacon", label: "Bacon" },
@@ -156,10 +153,7 @@ export const extras = [
     id: "cebolla_caram",
     name: "Cebolla caramelizada",
     price: 500,
-    isAvailable: 0,
-    unavailableReason: "Sin stock",
-    unavailableSince: "2026-12-09",
-    unavailableShift: "noche",
+    isAvailable: 1,
   },
   {
     id: "pepinos",
