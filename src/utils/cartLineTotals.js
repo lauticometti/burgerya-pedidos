@@ -43,7 +43,7 @@ export function getRegaloCartDiscount(items) {
       it.meta?.size !== "triple" &&
       it.meta?.size !== "cuadruple" &&
       !it.meta?.comboLocked
-        ? sum + it.qty * getRegaloDiscount(it.unitPrice)
+        ? sum + it.qty * getRegaloDiscount(it.unitPrice - (it.meta?.combo?.price || 0))
         : sum,
     0,
   );

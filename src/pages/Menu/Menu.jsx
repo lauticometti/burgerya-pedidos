@@ -46,6 +46,7 @@ import ScrollBar from "../../components/ui/ScrollBar";
 import ProductName from "../../components/ui/ProductName";
 import BurgerDelDia from "../Burgers/BurgerDelDia";
 import BurgerModal from "../Burgers/BurgerModal";
+import CombosSection from "../Combos/CombosSection";
 import BurgerNotice from "../../components/burgers/BurgerNotice";
 import PapasOptionModal from "../../components/papas/PapasOptionModal";
 import CokePromoModal from "../../components/carrito/CokePromoModal";
@@ -503,6 +504,14 @@ export default function Menu() {
           </div>
         ) : null}
 
+
+        <CombosSection
+          featuredBurger={featuredBurger}
+          pricingDate={flash15PricingDate}
+          titleClassName={styles.sectionTitle}
+          subClassName={styles.sectionSub}
+          headClassName={styles.sectionHead}
+        />
 
         <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>burgers.</h2>
