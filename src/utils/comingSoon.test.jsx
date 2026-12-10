@@ -122,11 +122,17 @@ describe("checkout: una próximamente en un carrito guardado no se puede enviar"
 });
 
 describe("carrito: bloque 'agregá una bebida.'", () => {
-  it("muestra solo 3 bebidas a la venta, ninguna próximamente, y 'ver todas las bebidas'", () => {
+  it("muestra las 3 de mayor margen primero (Smart Water, Coca 600, Sprite 600) y 'ver todas las bebidas'", () => {
     const html = renderToStaticMarkup(<CartDrinksBlock onAdd={() => {}} onShowAll={() => {}} />);
     expect((html.match(/>sumar</g) || []).length).toBe(3);
     expect(html).toContain("ver todas las bebidas");
-    for (const name of ["Sprite", "Aquarius", "Smart Water"]) expect(html).not.toContain(name);
+    const smartIdx = html.indexOf("Smart Water");
+    const cocaIdx = html.indexOf("Coca Cola 600ml");
+    const spriteIdx = html.indexOf("Sprite 600ml");
+    expect(smartIdx).toBeGreaterThan(-1);
+    expect(cocaIdx).toBeGreaterThan(smartIdx);
+    expect(spriteIdx).toBeGreaterThan(cocaIdx);
+    expect(html).not.toContain("Aquarius");
   });
 });
 

@@ -209,13 +209,38 @@ export const dips = [
   },
 ];
 
+// Orden de este array = orden en que se sugieren (listado del menú Y el
+// bloque "agregá una bebida." del carrito, que muestra las primeras
+// CART_DRINKS_PREVIEW a la venta, ver CartDrinksBlock.jsx). Reordenado
+// 10/12/2026 según margen real por unidad, con el costo de la factura PPP
+// Mayorista (0007-00899 y 0007-00906, 03 y 04/12/2026, neto del 10% efectivo
+// mayorista, sin IVA porque somos Responsable Inscripto y se recupera):
+// Smart Water 591 $1.622 margen (65%) > Coca 600 $1.488 (59,5%, único costo
+// confirmado entre las Coca; la Zero no tiene línea propia en la factura,
+// se asume igual pero no está confirmado) > Sprite/Aquarius 600 $1.459
+// (58,3%, empatadas entre sí — Sprite elegida primera de las tres sin motivo
+// de margen, podés rotar el orden entre ellas sin perder plata).
 export const bebidas = [
+  {
+    id: "smart_water_591",
+    name: "Smart Water 591ml",
+    orderName: "Smart Water 591",
+    price: 2500,
+    isAvailable: 1,
+  },
   {
     id: "coca_600",
     name: "Coca Cola 600ml",
     price: 2500,
     isAvailable: 1,
     img: "/bebidas/coca-cola-600ml.webp",
+  },
+  {
+    id: "sprite_600",
+    name: "Sprite 600ml",
+    orderName: "Sprite 600",
+    price: 2500,
+    isAvailable: 1,
   },
   {
     id: "coca_zero_600",
@@ -244,29 +269,22 @@ export const bebidas = [
     isAvailable: 1,
     img: "/bebidas/coca-cola-zero-175l.webp",
   },
-  // Próximamente (pedidas al proveedor). Se ven en el menú en gris, sin botón
-  // de agregar, y no se pueden enviar. Para activar una: borrar su línea
-  // "comingSoon: true".
-  {
-    id: "sprite_600",
-    name: "Sprite 600ml",
-    orderName: "Sprite 600",
-    price: 2500,
-    isAvailable: 1,
-  },
-  {
-    id: "sprite_175",
-    name: "Sprite 1.75L",
-    orderName: "Sprite 1.75",
-    price: 4500, // mismo precio que la Coca 1.75L
-    comingSoon: true,
-  },
   {
     id: "aquarius_pera_600",
     name: "Aquarius Pera 600ml",
     orderName: "Aquarius Pera 600",
     price: 2500,
     isAvailable: 1,
+  },
+  // Próximamente (pedidas al proveedor). Se ven en el menú en gris, sin botón
+  // de agregar, y no se pueden enviar. Para activar una: borrar su línea
+  // "comingSoon: true".
+  {
+    id: "sprite_175",
+    name: "Sprite 1.75L",
+    orderName: "Sprite 1.75",
+    price: 4500, // mismo precio que la Coca 1.75L
+    comingSoon: true,
   },
   {
     id: "aquarius_pera_225",
@@ -287,13 +305,6 @@ export const bebidas = [
     name: "Aquarius Manzana 2.25L",
     orderName: "Aquarius Manzana 2.25",
     price: 4500,
-    isAvailable: 1,
-  },
-  {
-    id: "smart_water_591",
-    name: "Smart Water 591ml",
-    orderName: "Smart Water 591",
-    price: 2500,
     isAvailable: 1,
   },
 ];
