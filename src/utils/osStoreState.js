@@ -1,14 +1,15 @@
 // Estado de la tienda que manda el OS (checkout web, bloque 1): por ahora el STOCK.
 //
-// Una sola fuente: cuando el checkout contra el OS está prendido (VITE_OS_FUNCTIONS_URL),
-// lo que diga menu.js de stock (isAvailable, notice, forcedRemovals...) se ignora y vale
-// lo que marcan los dueños en el OS. Si el OS no responde, la web sigue con menu.js
-// tal cual (nunca se rompe por esto).
+// Valen las DOS marcas (11/12): lo que dice menu.js (isAvailable, unavailableSince/Shift, notice...,
+// que se repone solo al cambiar de turno, utils/availability.js) y, encima, lo que marcan los dueños en
+// el OS. El servidor del OS aplica exactamente lo mismo, así nada que la web muestre disponible se
+// rechaza al confirmar. Si el OS no responde, la web sigue con menu.js tal cual.
 
 import { useSyncExternalStore } from "react";
 import * as menu from "../data/menu";
 import { isOsCheckoutEnabled, OS_FUNCTIONS_URL } from "./osCheckout";
 import { setOsStoreStatus } from "./storeClosedMode";
+import { getEffectiveForcedRemovals } from "./availability";
 
 const EVENT = "burgerya:store-state";
 let version = 0;
@@ -59,13 +60,53 @@ export function stockFieldsFor(item, stock) {
   return out;
 }
 
-/** Pisa el stock de menu.js con el del OS (mutando los productos, que la web lee directo). */
+// Lo que decía menu.js antes de la primera marca del OS (para poder volver a eso cuando el OS saca su marca).
+const ORIGINAL = new WeakMap();
+function originalStock(item) {
+  if (!ORIGINAL.has(item)) {
+    const o = {};
+    for (const f of ["isAvailable", ...STOCK_FIELDS]) if (item[f] !== undefined) o[f] = item[f];
+    ORIGINAL.set(item, o);
+  }
+  return ORIGINAL.get(item);
+}
+
+/**
+ * Campos de stock finales de UN producto: los de menu.js y, encima, los del OS (puro, para tests).
+ * Producto marcado en el OS: no disponible con la hora del OS (sin la reposición por turno de menu.js).
+ * Ingredientes marcados en el OS: se sacan y su aviso pisa al de menu.js; lo que ya sacaba menu.js se suma.
+ */
+export function mergedStockFields(original, item, stock) {
+  const out = { ...original };
+  const os = stockFieldsFor(item, stock);
+  if (stock?.products?.[item.id]) {
+    for (const f of ["unavailableSince", "unavailableShift", "unavailableUntil", "unavailableReason"]) delete out[f];
+    out.isAvailable = 0;
+    if (os.unavailableUntil) out.unavailableUntil = os.unavailableUntil;
+    if (os.unavailableReason) out.unavailableReason = os.unavailableReason;
+  }
+  if (os.forcedRemovals) {
+    const fromMenu = getEffectiveForcedRemovals(original).filter((r) => !os.forcedRemovals.some((x) => x.id === r.id));
+    out.forcedRemovals = [...fromMenu, ...os.forcedRemovals];
+    delete out.forcedRemovalsUntil;
+    if (os.forcedRemovalsUntil && !fromMenu.length) out.forcedRemovalsUntil = os.forcedRemovalsUntil;
+  }
+  if (os.notice) {
+    for (const f of ["noticeSince", "noticeShift", "noticeUntil"]) delete out[f];
+    out.notice = os.notice;
+    if (os.noticeUntil) out.noticeUntil = os.noticeUntil;
+  }
+  return out;
+}
+
+/** Suma el stock del OS al de menu.js (mutando los productos, que la web lee directo). */
 export function applyStoreState(state, lists = menu) {
   if (!state?.stock) return;
   for (const name of PRODUCT_LISTS) {
     for (const item of lists[name] || []) {
-      for (const f of STOCK_FIELDS) delete item[f];
-      Object.assign(item, stockFieldsFor(item, state.stock));
+      const original = originalStock(item);
+      for (const f of ["isAvailable", ...STOCK_FIELDS]) delete item[f];
+      Object.assign(item, mergedStockFields(original, item, state.stock));
     }
   }
   version += 1;

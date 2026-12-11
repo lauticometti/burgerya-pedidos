@@ -57,6 +57,8 @@ export function cartToOsLines(items) {
         removedIds: ids(it.removedIngredients),
         papasIds: ids(it.papas),
         ...(it.note ? { note: String(it.note) } : {}),
+        // Combo: la bebida la agrega el servidor como ítem aparte a precio de combo.
+        ...(meta.combo?.drinkId ? { comboDrinkId: String(meta.combo.drinkId) } : {}),
       });
       continue;
     }

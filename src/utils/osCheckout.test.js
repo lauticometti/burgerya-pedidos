@@ -47,6 +47,21 @@ describe("carrito de la web → pedido del OS", () => {
     expect(cartToOsLines([{ key: "promo:x", name: "Promo", qty: 1, meta: { type: "promo" } }]).unsupported).toBeTruthy();
   });
 
+  it("combos y cuádruple: la burger con la bebida del combo y el talle cuádruple", () => {
+    const combo = burger({
+      qty: 1,
+      extras: [],
+      removedIngredients: [],
+      meta: { type: "burger", burgerId: "cheese", size: "doble", offerId: "daily_feature", discountAmount: 1500, combo: { drinkId: "sprite_600", drinkLabel: "Sprite 600", price: 1500 } },
+    });
+    const cuadruple = burger({ qty: 1, extras: [], removedIngredients: [], meta: { type: "burger", burgerId: "cheese", size: "cuadruple", offerId: null, discountAmount: 0 } });
+    const { lines, unsupported } = cartToOsLines([combo, cuadruple]);
+    expect(unsupported).toBeNull();
+    expect(lines[0]).toMatchObject({ productId: "cheese", size: "doble", comboDrinkId: "sprite_600" });
+    expect(lines[1]).toMatchObject({ productId: "cheese", size: "cuadruple" });
+    expect(lines[1].comboDrinkId).toBeUndefined();
+  });
+
   it("horario programado en hora argentina", () => {
     expect(slotToIso("21:30", new Date("2026-10-29T22:00:00Z"))).toBe("2026-10-30T00:30:00.000Z");
   });
