@@ -15,7 +15,7 @@ import {
 import { formatMoney } from "../../utils/formatMoney";
 import styles from "./OsCheckoutSection.module.css";
 
-// Solo se muestra con VITE_OS_FUNCTIONS_URL (pruebas locales de Burger Ya OS).
+// Solo se muestra con VITE_OS_FUNCTIONS_URL y VITE_OS_TRACKING_ORIGIN (checkout contra Burger Ya OS).
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
 // El botón de WhatsApp sigue debajo como contingencia.
@@ -94,7 +94,7 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
 
   return (
     <Card className={styles.card}>
-      <div className={styles.title}>Confirmar pedido (prueba Burger Ya OS)</div>
+      <div className={styles.title}>Confirmá tu pedido</div>
       <div className={styles.total} aria-live="polite">
         {view.kind === "ok" ? (
           <>
@@ -142,6 +142,7 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
       <div className={styles.note}>
         Te mostramos el seguimiento y, si pagás por transferencia, los datos para transferir.
       </div>
+      <div className={styles.note}>Si preferís, también podés mandarlo por WhatsApp con el botón de abajo.</div>
     </Card>
   );
 }

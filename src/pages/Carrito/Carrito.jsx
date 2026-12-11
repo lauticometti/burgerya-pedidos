@@ -683,7 +683,7 @@ export default function Carrito() {
         </>
       )}
       {step === 2 && isOsCheckoutEnabled() ? (
-        // Prueba local de Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL).
+        // Checkout contra Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL); el WhatsApp sigue abajo como respaldo.
         <OsCheckoutSection
           form={{ deliveryMode, name, address, selectedLocation, cross, pay, payCashAmount, notes, whenMode, whenSlot }}
           items={cart.items}
