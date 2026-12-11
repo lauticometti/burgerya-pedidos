@@ -64,3 +64,14 @@ describe("carrito de la web → pedido del OS", () => {
     expect(p.expectedTotalPesos).toBe(33500);
   });
 });
+
+describe("total confirmado por el OS", () => {
+  it("muestra el total del servidor y avisa si cambió respecto del carrito", async () => {
+    const { confirmedTotalView } = await import("./osCheckout");
+    expect(confirmedTotalView({ totalPesos: 17000 }, 17000)).toEqual({ kind: "ok", total: 17000, changed: false });
+    expect(confirmedTotalView({ totalPesos: 15500 }, 17000)).toEqual({ kind: "ok", total: 15500, changed: true });
+    expect(confirmedTotalView(null, 17000, { loading: true }).kind).toBe("loading");
+    expect(confirmedTotalView(null, 17000, { failed: true }).kind).toBe("unavailable");
+    expect(confirmedTotalView({ totalPesos: null }, 17000, { isDelivery: true }).kind).toBe("no-zone");
+  });
+});

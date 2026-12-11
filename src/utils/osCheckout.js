@@ -169,3 +169,16 @@ export async function quoteOsOrder({ lines, form }) {
 }
 
 export const trackingUrl = (token) => `${OS_TRACKING_ORIGIN}/su-envio/${token}`;
+
+/**
+ * Qué mostrar del total que confirmó el OS (puro, para tests).
+ * @param {{totalPesos: number|null, deliveryFeePesos: number|null}|null} quote  lo que devuelve quoteOrder
+ * @param {number} localTotal  total que calculó la web
+ * @param {{loading?: boolean, failed?: boolean, isDelivery?: boolean}} state
+ */
+export function confirmedTotalView(quote, localTotal, { loading = false, failed = false, isDelivery = false } = {}) {
+  if (loading && !quote) return { kind: "loading", total: null, changed: false };
+  if (failed || !quote) return { kind: "unavailable", total: null, changed: false };
+  if (quote.totalPesos == null) return { kind: isDelivery ? "no-zone" : "unavailable", total: null, changed: false };
+  return { kind: "ok", total: quote.totalPesos, changed: quote.totalPesos !== localTotal };
+}

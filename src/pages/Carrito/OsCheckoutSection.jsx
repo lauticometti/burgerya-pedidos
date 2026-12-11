@@ -5,10 +5,13 @@ import { TextInput } from "../../components/ui/FormFields";
 import {
   buildOsPayload,
   cartToOsLines,
+  confirmedTotalView,
   createOsOrder,
   idempotencyKeyFor,
+  quoteOsOrder,
   trackingUrl,
 } from "../../utils/osCheckout";
+import { formatMoney } from "../../utils/formatMoney";
 import styles from "./OsCheckoutSection.module.css";
 
 // Solo se muestra con VITE_OS_FUNCTIONS_URL (pruebas locales de Burger Ya OS).
@@ -24,14 +27,24 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
 
   const { lines, unsupported } = React.useMemo(() => cartToOsLines(items), [items]);
   const [quote, setQuote] = React.useState(null);
+  const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false });
   const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng]);
   React.useEffect(() => {
     if (unsupported || hasPromo) return undefined;
     let alive = true;
+    setQuoteState({ loading: true, failed: false });
     const t = setTimeout(() => {
       quoteOsOrder({ lines, form })
-        .then((q) => alive && setQuote(q))
-        .catch(() => alive && setQuote(null));
+        .then((q) => {
+          if (!alive) return;
+          setQuote(q);
+          setQuoteState({ loading: false, failed: false });
+        })
+        .catch(() => {
+          if (!alive) return;
+          setQuote(null);
+          setQuoteState({ loading: false, failed: true });
+        });
     }, 300);
     return () => {
       alive = false;
@@ -39,6 +52,7 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quoteKey, unsupported, hasPromo]);
+  const view = confirmedTotalView(quote, totals.grandTotal, { ...quoteState, isDelivery: form.deliveryMode === "Delivery" });
   const reason = hasPromo ? "tu pedido tiene un descuento o promo" : unsupported;
   const phoneOk = String(phone).replace(/\D/g, "").length >= 8;
 
@@ -69,6 +83,23 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
   return (
     <Card className={styles.card}>
       <div className={styles.title}>Confirmar pedido (prueba Burger Ya OS)</div>
+      <div className={styles.total} aria-live="polite">
+        {view.kind === "ok" ? (
+          <>
+            <span>Total confirmado</span>
+            <b>{formatMoney(view.total)}</b>
+          </>
+        ) : view.kind === "loading" ? (
+          <span className={styles.note}>Confirmando el total…</span>
+        ) : view.kind === "no-zone" ? (
+          <span className={styles.note}>Marcá tu ubicación en el mapa para confirmar el envío.</span>
+        ) : (
+          <span className={styles.note}>No pudimos confirmar el total ahora. Si no se registra, mandalo por WhatsApp.</span>
+        )}
+      </div>
+      {view.changed ? (
+        <div className={styles.note}>El total se actualizó con los precios de hoy: es el que vas a pagar.</div>
+      ) : null}
       <TextInput
         placeholder="Teléfono (obligatorio)"
         inputMode="tel"
@@ -80,7 +111,7 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         Quiero recibir avisos de mi pedido por WhatsApp
       </label>
-      <Button variant="primary" disabled={isClosed || !canSend || !phoneOk || busy} onClick={submit}>
+      <Button variant="primary" disabled={isClosed || !canSend || !phoneOk || busy || view.kind === "loading" || view.kind === "no-zone"} onClick={submit}>
         {busy ? "Registrando…" : "Confirmar pedido"}
       </Button>
       {error ? <div className={styles.error}>{error}</div> : null}
