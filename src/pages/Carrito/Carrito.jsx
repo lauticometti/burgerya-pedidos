@@ -95,8 +95,8 @@ function TotalsBreakdown({ totals, discountLabel, subtotalLabel = "Subtotal" }) 
   );
 }
 
-// Go-live del checkout web (20/11): ningún cupón vigente, el campo se oculta. Para reactivarlo, poner true.
-const COUPONS_UI_ENABLED = false;
+// Campo de cupón visible (Lautaro, 11/12). Un pedido con cupón no va por el OS: el checkout ofrece WhatsApp.
+const COUPONS_UI_ENABLED = true;
 
 export default function Carrito() {
   const cart = useCart();
