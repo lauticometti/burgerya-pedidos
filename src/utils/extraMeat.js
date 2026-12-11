@@ -6,7 +6,7 @@ export const EXTRA_MEAT_ID = "carne_cheddar";
 
 export const MAX_TOTAL_PATTIES = 6;
 
-const BASE_PATTIES_BY_SIZE = { simple: 1, doble: 2, triple: 3 };
+const BASE_PATTIES_BY_SIZE = { simple: 1, doble: 2, triple: 3, cuadruple: 4 };
 
 // Tamaño desconocido (ej. promos viejas sin size): asume el minimo (1 carne
 // de base), el escenario mas permisivo, para no bloquear sin querer.

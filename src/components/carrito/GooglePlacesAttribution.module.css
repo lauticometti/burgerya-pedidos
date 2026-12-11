@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 0.875rem;
   padding: 2px 2px;
-  opacity: 0.85;
+  color: var(--muted);
 }
 
 .prefix {
@@ -17,17 +17,17 @@
 }
 
 .blue {
-  color: #4285f4;
+  color: var(--ink);
 }
 
 .red {
-  color: #ea4335;
+  color: var(--ink);
 }
 
 .yellow {
-  color: #fbbc05;
+  color: var(--ink);
 }
 
 .green {
-  color: #34a853;
+  color: var(--ink);
 }

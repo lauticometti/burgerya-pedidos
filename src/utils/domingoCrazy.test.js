@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { burgers } from "../data/menu";
+import { dbardoCoupons } from "../data/dbardoCoupons";
+import { getBurgerPriceInfo } from "./burgerPricing";
+import { buildBurgerCartItem } from "../pages/Burgers/burgersUtils";
+import { evaluateCoupon, evaluateDbardoStack } from "./coupons";
+import { buildWhatsAppText } from "./whatsapp";
+import { getDailyFeature } from "./dailyFeaturePromo";
+import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
+
+const TODAY = new Date("2026-11-29T21:00:00-03:00");
+const byId = (id) => burgers.find((b) => b.id === id);
+const cheese = byId("cheese");
+
+function line(size, date) {
+  return buildBurgerCartItem(cheese, size, getBurgerPriceInfo(cheese, size, date));
+}
+
+describe("Domingo Crazy (29/11/2026)", () => {
+  it("solo la cheese doble sale $11.500", () => {
+    expect(getBurgerPriceInfo(cheese, "doble", TODAY).finalPrice).toBe(11500);
+    expect(getBurgerPriceInfo(cheese, "simple", TODAY).finalPrice).toBe(cheese.prices.simple);
+    expect(getBurgerPriceInfo(cheese, "triple", TODAY).finalPrice).toBe(cheese.prices.triple);
+    expect(getBurgerPriceInfo(byId("bacon"), "doble", TODAY).finalPrice).toBe(
+      byId("bacon").prices.doble,
+    );
+  });
+
+  it("dura todo el 29 (hora argentina) y se apaga desde el 30", () => {
+    const offer = (iso) => getBurgerPriceInfo(cheese, "doble", new Date(iso)).offerId;
+    expect(offer("2026-11-29T00:00:00-03:00")).toBe("domingo-crazy");
+    expect(offer("2026-11-29T23:59:00-03:00")).toBe("domingo-crazy");
+    expect(offer("2026-11-28T23:59:00-03:00")).not.toBe("domingo-crazy");
+    expect(offer("2026-11-30T00:00:00-03:00")).not.toBe("domingo-crazy");
+    // otro domingo
+    expect(offer("2026-12-06T21:00:00-03:00")).not.toBe("domingo-crazy");
+  });
+
+  it("solo la línea en promo queda bloqueada", () => {
+    expect(line("doble", TODAY).meta.comboLocked).toBe(true);
+    expect(line("simple", TODAY).meta.comboLocked).toBeUndefined();
+  });
+
+  it("WhatsApp: la cheese en promo sale como cualquier otra, sin leyenda", () => {
+    const message = decodeURIComponent(
+      buildWhatsAppText({
+        name: "Test",
+        pay: "Transferencia",
+        deliveryMode: "Retiro",
+        items: [line("doble", TODAY), line("simple", TODAY)],
+        totals: { productsSubtotal: 23000, discountAmount: 0, deliveryFee: 0, grandTotal: 23000 },
+      }),
+    );
+    expect(message).toMatch(/^1 Cheese doble$/m);
+    expect(message).toMatch(/^1 Cheese simple$/m);
+    expect(message).not.toContain("DOMINGO CRAZY");
+  });
+
+  it("la recomendada del domingo no cambia", () => {
+    expect(getDailyFeature(TODAY).burgerId).toBe("lautiboom");
+    expect(getBurgerPriceInfo(byId("lautiboom"), "doble", TODAY).finalPrice).toBe(15000);
+  });
+
+  it("no se combina con cupones ni con D BARDO", () => {
+    const cartItems = [line("doble", TODAY)];
+    for (const code of ["FELIPE", "CHEESE10LUCAS", "BURGER10", "UNAMAS"]) {
+      const result = evaluateCoupon({ code, cartItems, cartTotal: 11500, now: TODAY });
+      expect(result.error).toBe(DOMINGO_CRAZY_BLOCKED_MESSAGE);
+      expect(result.discount).toBe(0);
+    }
+    const stack = evaluateDbardoStack({
+      codes: [dbardoCoupons[0].code],
+      cartItems,
+      cartTotal: 11500,
+      now: TODAY,
+    });
+    expect(stack.totalDiscount).toBe(0);
+    expect(stack.entries[0].error).toBe(DOMINGO_CRAZY_BLOCKED_MESSAGE);
+  });
+});

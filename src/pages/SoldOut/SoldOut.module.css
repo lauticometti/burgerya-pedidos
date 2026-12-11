@@ -4,8 +4,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #0b0b0b;
-  color: #f5f5f5;
+  background: var(--bg);
+  color: var(--ink);
   padding: 2rem 1rem;
   box-sizing: border-box;
   max-width: 520px;
@@ -17,7 +17,7 @@
   font-family: "Archivo Black", system-ui, sans-serif;
   font-size: clamp(18px, 4.5vw, 26px);
   letter-spacing: -0.5px;
-  color: #ffc62a;
+  color: var(--ink);
   line-height: 1;
   margin: 0 0 1.4rem;
 }
@@ -29,7 +29,7 @@
   margin: 0;
   letter-spacing: -0.01em;
   line-height: 0.95;
-  color: #ffc62a;
+  color: var(--ink);
   text-transform: uppercase;
 }
 
@@ -39,7 +39,7 @@
   justify-content: center;
   gap: 0.6rem;
   font-size: clamp(0.8rem, 3vw, 0.95rem);
-  color: #fff;
+  color: var(--ink);
   margin: 1.1rem 0 0;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -50,13 +50,14 @@
   display: block;
   width: 22px;
   height: 2px;
-  background: #ffc62a;
+  background: var(--ink);
   flex-shrink: 0;
+  color: var(--on-ink);
 }
 
 .note {
   margin: 1.5rem 0 0;
-  font-size: 0.85rem;
-  color: rgba(245, 245, 245, 0.55);
+  font-size: 0.875rem;
+  color: var(--muted);
   font-weight: 600;
 }

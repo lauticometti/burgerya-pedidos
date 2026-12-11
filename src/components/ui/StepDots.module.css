@@ -8,10 +8,11 @@
   width: 22px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--soft);
 }
 
 .active {
-  background: var(--y);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 

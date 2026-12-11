@@ -1,7 +1,6 @@
 ﻿@font-face {
   font-family: "Archivo Black";
-  src:
-    url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff2")
+  src: url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff2")
       format("woff2"),
     url("../../assets/fonts/archivo-black/archivo-black-v23-latin_latin-ext-regular.woff")
       format("woff");
@@ -12,25 +11,31 @@
 
 .wrap {
   display: flex;
-  justify-content: center;
-  margin: 4px 0 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0;
+  background: var(--bg);
 }
 
 .link {
   text-decoration: none;
   color: inherit;
   display: inline-block;
+  min-width: 0;
 }
 
 .text {
   font-family: "Archivo Black", system-ui, sans-serif;
-  font-size: clamp(38px, 7vw, 68px);
-  letter-spacing: -1px;
+  font-size: clamp(1.4rem, 7vw, 1.75rem);
+  letter-spacing: -0.02em;
   text-transform: none;
-  color: #ffc62a;
+  color: var(--ink);
   line-height: 1;
-}
-
-.accent {
-  color: var(--y);
+  white-space: nowrap;
 }

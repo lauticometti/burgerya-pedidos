@@ -1,29 +1,29 @@
 .fab {
   position: fixed;
-  right: 16px;
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  width: 45px;
-  height: 45px;
+  /* Chico y pegado abajo para no tapar títulos ni el botón "pedir". */
+  right: 12px;
+  /* Con la barra "ver pedido" visible, sube por encima de ella. */
+  bottom: calc(12px + var(--bottom-bar-h, env(safe-area-inset-bottom, 0px)));
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #25d366;
-  padding: 8px;
+  background: var(--ink); /* negro en claro, claro en oscuro */
+  border: 2px solid var(--on-ink);
+  padding: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
   z-index: 39;
   text-decoration: none;
   transition: transform 120ms ease, box-shadow 120ms ease;
+  color: var(--on-ink);
 }
 
 .fab:hover,
 .fab:focus-visible {
   transform: translateY(-1px);
-  box-shadow:
-    0 14px 26px rgba(0, 0, 0, 0.32),
-    0 3px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .fab:active {
@@ -38,9 +38,7 @@
 
 @media (min-width: 640px) {
   .fab {
-    right: 24px;
-    bottom: calc(110px + env(safe-area-inset-bottom, 0px));
-    width: 48px;
-    height: 48px;
+    right: 20px;
+    bottom: calc(20px + var(--bottom-bar-h, env(safe-area-inset-bottom, 0px)));
   }
 }

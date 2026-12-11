@@ -1,6 +1,12 @@
+import { safeStorage } from "./safeStorage";
 import { getPapasUpgradePrice } from "./papasPricing";
 import { burgers } from "../data/menu";
 import { getBurgerPrice } from "./burgerPricing";
+import {
+  hasDomingoCrazyInCart,
+  DOMINGO_CRAZY_BLOCKED_MESSAGE,
+} from "./domingoCrazy";
+import { hasTriplePromoInCart, TRIPLE_PROMO_BLOCKED_MESSAGE } from "./triplePromo";
 import {
   giveawayCoupons,
   GIVEAWAY_COUPON_EXPIRY_TS,
@@ -15,7 +21,7 @@ import {
 // cupón aplicado y por la etiqueta en la línea del carrito.
 export function getGiveawayBenefitLabel({ targetBurgerName, targetSize }) {
   if (!targetBurgerName) return "";
-  if (targetSize === "triple") {
+  if (targetSize === "triple" || targetSize === "cuadruple") {
     return `Premio aplicado: valor de ${targetBurgerName} doble`;
   }
   return `${targetBurgerName}${targetSize ? ` ${targetSize}` : ""} gratis`;
@@ -39,6 +45,10 @@ export const COUPON_CODES = {
   burger10: "BURGER10",
   unamas: "UNAMAS",
   cortasemana10: "CORTASEMANA10",
+  felipe: "FELIPE",
+  diciembre10: "DICIEMBRE10",
+  boca10: "BOCA10",
+  lisandrodoble: "LISANDRODOBLE",
 };
 
 // Variantes toleradas para que los clientes puedan escribir "combo ya" con espacios o guiones.
@@ -56,13 +66,26 @@ const VOLVEYA_COUPON_EXPIRY_TS = Date.parse("2026-10-02T00:00:00-03:00"); // vie
 const REGALITO_COUPON_EXPIRY_TS = Date.parse("2026-10-02T00:00:00-03:00"); // viernes 02/10/2026 00:00 (BA) -> vale miércoles 30/9 y jueves 1/10
 const TRIPLE_COUPON_EXPIRY_TS = Date.parse("2026-10-09T00:00:00-03:00"); // viernes 09/10/2026 00:00 (BA) -> vale miércoles 7/10 y jueves 8/10
 const CHARLY5_COUPON_EXPIRY_TS = Date.parse("2026-10-05T00:00:00-03:00"); // lunes 05/10/2026 00:00 (BA) -> vale solo domingo 4/10
-const BURGER10_COUPON_START_TS = Date.parse("2026-11-04T00:00:00-03:00"); // miércoles 04/11/2026 00:00 (BA)
-const BURGER10_COUPON_EXPIRY_TS = Date.parse("2026-11-06T00:00:00-03:00"); // vence viernes 06/11/2026 00:00 (BA) -> vale miércoles 4/11 y jueves 5/11
+const BURGER10_COUPON_START_TS = Date.parse("2026-12-02T00:00:00-03:00"); // miércoles 02/12/2026 00:00 (BA)
+const BURGER10_COUPON_EXPIRY_TS = Date.parse("2026-12-04T00:00:00-03:00"); // vence viernes 04/12/2026 00:00 (BA) -> vale miércoles 2/12 y jueves 3/12
 const UNAMAS_COUPON_EXPIRY_TS = Date.parse("2026-10-21T23:50:00-03:00"); // vale solo miércoles 21/10/2026 hasta las 23:50 (BA)
 const CORTASEMANA10_COUPON_START_TS = Date.parse("2026-10-28T00:00:00-03:00"); // miércoles 28/10/2026 00:00 (BA)
 const CORTASEMANA10_COUPON_EXPIRY_TS = Date.parse("2026-10-30T00:00:00-03:00"); // vence viernes 30/10/2026 00:00 (BA) -> vale miércoles 28/10 y jueves 29/10
+const DICIEMBRE10_COUPON_EXPIRY_TS = Date.parse("2026-12-11T00:00:00-03:00"); // vence viernes 11/12/2026 00:00 (BA) -> vale hasta el jueves 10/12 inclusive
+const BOCA10_COUPON_EXPIRY_TS = Date.parse("2026-12-10T00:00:00-03:00"); // vale hasta miércoles 09/12/2026 23:59, vence las 00:00 del jueves (BA)
+const LISANDRODOBLE_COUPON_EXPIRY_TS = Date.parse("2026-12-12T00:00:00-03:00"); // vence sábado 12/12/2026 00:00 (BA) -> vale hasta el viernes 11/12 23:59
+
+// ============================================================================
+// FELIPE — descuento de fin de semana (sábado 21 y domingo 22/11/2026).
+// ÚNICO lugar para dar de baja el código a mano antes de que venza solo:
+// poner FELIPE_COUPON_ENABLED en false. No hace falta tocar nada más.
+const FELIPE_COUPON_ENABLED = true;
+// Vence lunes 23/11/2026 00:00 (hora de Argentina, -03:00) -> vale todo el
+// sábado 21 y el domingo 22 hasta las 23:59.
+const FELIPE_COUPON_EXPIRY_TS = Date.parse("2026-11-23T00:00:00-03:00");
+// ============================================================================
+
 const COMBO_TARGETS = { simple: 12990, doble: 15990 };
-const CHEESE_10_LUCAS_TARGET = 10000;
 
 export function normalizeCouponInput(value = "") {
   return value
@@ -103,16 +126,6 @@ function computeComboDiscount(cartItems = []) {
     const target = COMBO_TARGETS[size];
     if (!target) return sum;
     const diff = Math.max(0, (it.unitPrice || 0) - target);
-    return sum + diff * (it.qty || 0);
-  }, 0);
-}
-
-function computeCheese10LucasDiscount(cartItems = []) {
-  return cartItems.reduce((sum, it) => {
-    if (it.meta?.type !== "burger") return sum;
-    if ((it.meta?.burgerId || "").toLowerCase() !== "cheese") return sum;
-    if (it.meta?.size !== "doble") return sum;
-    const diff = Math.max(0, (it.unitPrice || 0) - CHEESE_10_LUCAS_TARGET);
     return sum + diff * (it.qty || 0);
   }, 0);
 }
@@ -193,6 +206,14 @@ function isCortasemana10CouponActive(nowTs = Date.now()) {
   );
 }
 
+function isDiciembre10CouponActive(nowTs = Date.now()) {
+  return nowTs < DICIEMBRE10_COUPON_EXPIRY_TS;
+}
+
+function isBoca10CouponActive(nowTs = Date.now()) {
+  return nowTs < BOCA10_COUPON_EXPIRY_TS;
+}
+
 // Códigos "doble -> triple gratis" (código -> vencimiento). Para sumar otro
 // código con el mismo beneficio, agregarlo acá con su fecha.
 const FREE_MEAT_COUPON_EXPIRY = {
@@ -253,6 +274,9 @@ function computeBurgerPercentDiscount(
 ) {
   return cartItems.reduce((sum, it) => {
     if (it.meta?.type !== "burger") return sum;
+    // Líneas de combo con precio fijo (ej. Combo completo): no participan de
+    // ningún % genérico de burgers, ya vienen con su propio descuento armado.
+    if (it.meta?.comboLocked) return sum;
     const itemBurgerId = (it.meta?.burgerId || "").toLowerCase();
     if (burgerId && itemBurgerId !== burgerId) return sum;
     if (excludeBurgerIds.includes(itemBurgerId)) return sum;
@@ -280,6 +304,7 @@ function computeBurgerPercentDiscount(
 function computeBurger10Discount(cartItems = []) {
   return cartItems.reduce((sum, item) => {
     if (item.meta?.type !== "burger" || !(item.qty > 0)) return sum;
+    if (item.meta?.comboLocked) return sum;
     const unitPrice = item.unitPrice || 0;
     const existingDiscount = getOfferSurcharge(item);
     const regularPrice = unitPrice + existingDiscount;
@@ -304,38 +329,149 @@ function isDbardoCouponActive(nowTs = Date.now()) {
   return nowTs < DBARDO_COUPON_EXPIRY_TS;
 }
 
-// Burger ya x D BARDO (premio "burger"): cualquier burger, pero solo tamaño
-// doble. Se aplica sobre la doble más cara del carrito; a diferencia del
-// premio de sorteo no hay versión triple (ese tamaño no entra).
-function findBestDbardoFreeDoubleTarget(cartItems = [], date = new Date()) {
-  let best = null;
-  for (const item of cartItems) {
-    if (item.meta?.type !== "burger" || item.meta?.size !== "doble" || !item.qty) {
-      continue;
-    }
-    const burger = burgersById[item.meta?.burgerId];
-    const unitPrice = burger
-      ? getBurgerPrice(burger, "doble", date)
-      : item.unitPrice || 0;
-    if (!(unitPrice > 0)) continue;
-    if (!best || unitPrice > best.discount) {
-      best = {
-        discount: unitPrice,
-        targetLineKey: item.key,
-        targetBurgerId: item.meta?.burgerId || null,
-        targetBurgerName: burger?.name || item.name || "",
-        targetSize: "doble",
-        giveawayBaseSize: "doble",
-      };
-    }
-  }
-  return best;
-}
-
 const burgersById = burgers.reduce((acc, b) => {
   acc[b.id] = b;
   return acc;
 }, {});
+
+// Código D BARDO válido -> su forma "oficial" (ej. "db bt3n" -> "DB-BT3N"),
+// o null si no es un código D BARDO. Único punto de entrada para reconocer
+// estos códigos desde la UI (Carrito/useDbardoCodes).
+export function normalizeDbardoCode(code) {
+  const dbardo = NORMALIZED_DBARDO_COUPONS.get(normalizeCouponInput(code));
+  return dbardo ? dbardo.code : null;
+}
+
+// Evalúa una PILA de códigos D BARDO aplicados juntos sobre el mismo pedido
+// (un cliente puede tener varios stickers y canjearlos todos). Cada código
+// aporta su descuento de forma independiente:
+//   - porcentaje: % sobre cartTotal (no se recalcula en cascada sobre lo que
+//     ya descontaron los códigos anteriores, se suman los porcentajes).
+//   - "burger": regala UNA unidad doble disponible del carrito (la más cara
+//     primero); si hay varios códigos "burger", cada uno se lleva una unidad
+//     distinta del pool, nunca la misma.
+// El conjunto se tapea en DBARDO_DISCOUNT_CAP ($30.000) TOTAL por pedido, no
+// por código individual.
+export const DBARDO_COMBO_BLOCKED_MESSAGE =
+  "Los códigos D BARDO no se pueden usar con el combo completo.";
+
+// Mensaje según qué promo bloqueó el pedido.
+export function getDbardoBlockedMessage(cartItems = []) {
+  if (hasTriplePromoInCart(cartItems)) return TRIPLE_PROMO_BLOCKED_MESSAGE;
+  return hasDomingoCrazyInCart(cartItems)
+    ? DOMINGO_CRAZY_BLOCKED_MESSAGE
+    : DBARDO_COMBO_BLOCKED_MESSAGE;
+}
+
+export function evaluateDbardoStack({
+  codes = [],
+  cartItems = [],
+  cartTotal = 0,
+  now = new Date(),
+}) {
+  const nowTs = now.getTime();
+  const active = isDbardoCouponActive(nowTs);
+  // Combo completo (precio fijo $18.000): ningún código D BARDO corre con él
+  // en el carrito, aunque haya otras burgers "libres" — ni el regalo de
+  // doble ni el % (que de otra forma correría sobre el total completo,
+  // incluyendo el combo). Se rechazan todos los códigos enteros.
+  const comboInCart = cartItems.some((item) => item.meta?.comboLocked);
+
+  // Pool de unidades "doble" disponibles para regalar, de la más cara a la
+  // más barata. Cada código "burger" reclama una unidad; si hay 2 unidades
+  // en la misma línea (qty 2), cada una se puede regalar por separado.
+  const doblePool = [];
+  for (const item of cartItems) {
+    if (item.meta?.type !== "burger" || item.meta?.size !== "doble" || !item.qty) {
+      continue;
+    }
+    if (item.meta?.comboLocked) continue;
+    const burger = burgersById[item.meta?.burgerId];
+    const unitPrice = burger
+      ? getBurgerPrice(burger, "doble", now)
+      : item.unitPrice || 0;
+    if (!(unitPrice > 0)) continue;
+    for (let i = 0; i < item.qty; i++) {
+      doblePool.push({
+        lineKey: item.key,
+        burgerId: item.meta?.burgerId || null,
+        burgerName: burger?.name || item.name || "",
+        unitPrice,
+      });
+    }
+  }
+  doblePool.sort((a, b) => b.unitPrice - a.unitPrice);
+  let poolIndex = 0;
+
+  const seen = new Set();
+  const entries = [];
+  let rawTotal = 0;
+
+  for (const rawCode of codes) {
+    const normalized = normalizeCouponInput(rawCode);
+    const dbardo = NORMALIZED_DBARDO_COUPONS.get(normalized);
+    if (!dbardo) {
+      entries.push({ code: rawCode, error: "Código inválido" });
+      continue;
+    }
+    if (seen.has(normalized)) {
+      entries.push({ code: dbardo.code, error: "Ese código ya está aplicado" });
+      continue;
+    }
+    seen.add(normalized);
+    if (comboInCart) {
+      entries.push({ code: dbardo.code, error: getDbardoBlockedMessage(cartItems) });
+      continue;
+    }
+    if (!active) {
+      entries.push({ code: dbardo.code, error: "Ese código de D BARDO venció" });
+      continue;
+    }
+
+    if (dbardo.tier === "burger") {
+      if (poolIndex >= doblePool.length) {
+        entries.push({
+          code: dbardo.code,
+          error: "No hay más burgers dobles en el carrito para regalar: agregá otra doble",
+        });
+        continue;
+      }
+      const target = doblePool[poolIndex++];
+      rawTotal += target.unitPrice;
+      entries.push({
+        code: dbardo.code,
+        tier: "burger",
+        discount: target.unitPrice,
+        targetLineKey: target.lineKey,
+        targetBurgerId: target.burgerId,
+        targetBurgerName: target.burgerName,
+        targetSize: "doble",
+      });
+    } else {
+      const discount = computePercentDiscount(cartTotal, dbardo.tier / 100);
+      rawTotal += discount;
+      entries.push({ code: dbardo.code, tier: dbardo.tier, discount });
+    }
+  }
+
+  const totalDiscount = Math.min(rawTotal, DBARDO_DISCOUNT_CAP);
+  const giveawayTargets = entries
+    .filter((e) => e.targetLineKey)
+    .map((e) => ({
+      lineKey: e.targetLineKey,
+      burgerId: e.targetBurgerId,
+      burgerName: e.targetBurgerName,
+      size: e.targetSize,
+    }));
+
+  return {
+    entries,
+    totalDiscount,
+    rawTotal,
+    capped: rawTotal > DBARDO_DISCOUNT_CAP,
+    giveawayTargets,
+  };
+}
 
 // El premio regala una burger: simple/doble se descuentan enteras, la triple
 // solo hasta el precio de la doble de esa misma burger (el cliente paga la
@@ -363,6 +499,7 @@ function findBestGiveawayTarget(cartItems = [], date = new Date()) {
   let best = null;
   for (const item of cartItems) {
     if (item.meta?.type !== "burger") continue;
+    if (item.meta?.comboLocked) continue;
     if (!item.qty) continue;
     const lineDiscount = computeGiveawayBurgerDiscount(item, date);
     if (lineDiscount > 0 && lineDiscount > (best?.discount || 0)) {
@@ -374,6 +511,39 @@ function findBestGiveawayTarget(cartItems = [], date = new Date()) {
         targetBurgerName: burger?.name || item.name || "",
         targetSize: item.meta?.size || null,
         giveawayBaseSize: item.meta?.size === "triple" ? "doble" : item.meta?.size || null,
+      };
+    }
+  }
+  return best;
+}
+
+// FELIPE: descuenta el precio BASE de catálogo (sin ofertas del día activas)
+// de la doble de UNA sola burger por pedido. Solo entran líneas doble o
+// superior (las simples no participan); si hay varias, gana la de doble más
+// cara. Si la línea elegida es triple (o más), el descuento queda en el
+// valor de SU doble, así que el cliente paga la diferencia con lo que esa
+// unidad cuesta hoy (ver findBestFelipeTarget / evaluateCoupon).
+function findBestFelipeTarget(cartItems = []) {
+  let best = null;
+  for (const item of cartItems) {
+    if (item.meta?.type !== "burger" || !item.qty) continue;
+    const size = item.meta?.size;
+    if (!size || size === "simple") continue;
+    const burger = burgersById[item.meta?.burgerId];
+    const doubleBasePrice = burger?.prices?.doble;
+    if (typeof doubleBasePrice !== "number") continue;
+    // Tope defensivo: nunca descuenta mas de lo que esa linea cuesta hoy en
+    // la practica (cubre el caso raro de una oferta activa que la deje mas
+    // barata que su propia doble).
+    const value = Math.min(doubleBasePrice, item.unitPrice || 0);
+    if (value > (best?.discount || 0)) {
+      best = {
+        discount: value,
+        targetLineKey: item.key,
+        targetBurgerId: item.meta?.burgerId || null,
+        targetBurgerName: burger?.name || item.name || "",
+        targetSize: size,
+        giveawayBaseSize: "doble",
       };
     }
   }
@@ -406,6 +576,15 @@ export function evaluateCoupon({
   }
 
   const nowTs = now.getTime();
+
+  // Domingo Crazy no se combina con ningún cupón ni regalo.
+  if (hasDomingoCrazyInCart(cartItems)) {
+    return { error: DOMINGO_CRAZY_BLOCKED_MESSAGE, discount: 0 };
+  }
+  // Cheese triple entretiempo: tampoco se combina con cupones.
+  if (hasTriplePromoInCart(cartItems)) {
+    return { error: TRIPLE_PROMO_BLOCKED_MESSAGE, discount: 0 };
+  }
 
   if (NORMALIZED_COMBO_CODES.has(normalized)) {
     return { error: "Ese código expiró", discount: 0 };
@@ -490,19 +669,9 @@ if (normalized === COUPON_CODES.weekend20) {
     };
   }
 
+  // CHEESE10LUCAS dado de baja el 03/12/2026.
   if (normalized === COUPON_CODES.cheese10Lucas) {
-    const discount = computeCheese10LucasDiscount(cartItems);
-    if (discount <= 0) {
-      return {
-        error: `${COUPON_CODES.cheese10Lucas} es Cheese doble a $10.000: agregá una Cheese doble al carrito`,
-        discount: 0,
-      };
-    }
-    return {
-      appliedCode: COUPON_CODES.cheese10Lucas,
-      discount,
-      message: `${COUPON_CODES.cheese10Lucas} aplicado: Cheese doble con papas a $10.000`,
-    };
+    return { error: "Ese código expiró", discount: 0 };
   }
 
   if (normalized === COUPON_CODES.miercoles16) {
@@ -552,7 +721,7 @@ if (normalized === COUPON_CODES.weekend20) {
   if (normalized === COUPON_CODES.burger10) {
     if (!isBurger10CouponActive(nowTs)) {
       return {
-        error: `${COUPON_CODES.burger10} es válido miércoles 4/11 y jueves 5/11 (BA)`,
+        error: `${COUPON_CODES.burger10} es válido miércoles 2/12 y jueves 3/12 (BA)`,
         discount: 0,
       };
     }
@@ -569,6 +738,58 @@ if (normalized === COUPON_CODES.weekend20) {
       message: discount > 0
         ? `${COUPON_CODES.burger10} aplicado: 10% off en todas las burgers`
         : `${COUPON_CODES.burger10}: se mantienen las promociones de mayor o igual descuento`,
+    };
+  }
+
+  // Mismas condiciones que BURGER10 (solo burgers, completa hasta el 10% si
+  // la recomendada del día ya trae un descuento automático menor), pero con
+  // vigencia más larga. Reutiliza computeBurger10Discount a propósito.
+  if (normalized === COUPON_CODES.diciembre10) {
+    if (!isDiciembre10CouponActive(nowTs)) {
+      return {
+        error: `${COUPON_CODES.diciembre10} ya venció`,
+        discount: 0,
+      };
+    }
+    const discount = computeBurger10Discount(cartItems);
+    if (!cartItems.some((item) => item.meta?.type === "burger" && item.qty > 0 && item.unitPrice > 0)) {
+      return {
+        error: `${COUPON_CODES.diciembre10} es 10% off en burgers: agregá una burger al carrito`,
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.diciembre10,
+      discount,
+      message: discount > 0
+        ? `${COUPON_CODES.diciembre10} aplicado: 10% off en todas las burgers`
+        : `${COUPON_CODES.diciembre10}: se mantienen las promociones de mayor o igual descuento`,
+    };
+  }
+
+  // Mismas condiciones que BURGER10/DICIEMBRE10 (solo burgers, completa hasta
+  // el 10% si la recomendada del día ya trae un descuento automático menor).
+  // Vigencia corta: solo hoy.
+  if (normalized === COUPON_CODES.boca10) {
+    if (!isBoca10CouponActive(nowTs)) {
+      return {
+        error: `${COUPON_CODES.boca10} ya venció`,
+        discount: 0,
+      };
+    }
+    const discount = computeBurger10Discount(cartItems);
+    if (!cartItems.some((item) => item.meta?.type === "burger" && item.qty > 0 && item.unitPrice > 0)) {
+      return {
+        error: `${COUPON_CODES.boca10} es 10% off en burgers: agregá una burger al carrito`,
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.boca10,
+      discount,
+      message: discount > 0
+        ? `${COUPON_CODES.boca10} aplicado: 10% off en todas las burgers`
+        : `${COUPON_CODES.boca10}: se mantienen las promociones de mayor o igual descuento`,
     };
   }
 
@@ -596,6 +817,55 @@ if (normalized === COUPON_CODES.weekend20) {
       appliedCode: COUPON_CODES.cortasemana10,
       discount,
       message: `${COUPON_CODES.cortasemana10} aplicado: 10% off en todas las burgers`,
+    };
+  }
+
+  if (normalized === COUPON_CODES.felipe) {
+    if (!FELIPE_COUPON_ENABLED || nowTs >= FELIPE_COUPON_EXPIRY_TS) {
+      return { error: "este código ya venció", discount: 0 };
+    }
+    const target = findBestFelipeTarget(cartItems);
+    if (!target) {
+      return {
+        error: "este código aplica a burgers dobles o superiores",
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.felipe,
+      discount: target.discount,
+      targetLineKey: target.targetLineKey,
+      targetBurgerId: target.targetBurgerId,
+      targetBurgerName: target.targetBurgerName,
+      targetSize: target.targetSize,
+      giveawayBaseSize: target.giveawayBaseSize,
+      message: `${COUPON_CODES.felipe} aplicado`,
+    };
+  }
+
+  // Misma mecánica que FELIPE (regala/descuenta el valor de la doble de la
+  // burger doble+ más cara del carrito): reutiliza findBestFelipeTarget a
+  // propósito, solo cambian el código y la vigencia.
+  if (normalized === COUPON_CODES.lisandrodoble) {
+    if (nowTs >= LISANDRODOBLE_COUPON_EXPIRY_TS) {
+      return { error: "este código ya venció", discount: 0 };
+    }
+    const target = findBestFelipeTarget(cartItems);
+    if (!target) {
+      return {
+        error: "este código aplica a burgers dobles o superiores",
+        discount: 0,
+      };
+    }
+    return {
+      appliedCode: COUPON_CODES.lisandrodoble,
+      discount: target.discount,
+      targetLineKey: target.targetLineKey,
+      targetBurgerId: target.targetBurgerId,
+      targetBurgerName: target.targetBurgerName,
+      targetSize: target.targetSize,
+      giveawayBaseSize: target.giveawayBaseSize,
+      message: `${COUPON_CODES.lisandrodoble} aplicado`,
     };
   }
 
@@ -665,50 +935,15 @@ if (normalized === COUPON_CODES.weekend20) {
     };
   }
 
-  const dbardo = NORMALIZED_DBARDO_COUPONS.get(normalized);
-  if (dbardo) {
-    if (!isDbardoCouponActive(nowTs)) {
-      return { error: "Ese código de D BARDO venció", discount: 0 };
-    }
-
-    if (dbardo.tier === "burger") {
-      const target = findBestDbardoFreeDoubleTarget(cartItems, now);
-      if (!target) {
-        return {
-          error: `${dbardo.code} es burger doble gratis: agregá una burger doble al carrito`,
-          discount: 0,
-        };
-      }
-      return {
-        appliedCode: dbardo.code,
-        discount: Math.min(target.discount, DBARDO_DISCOUNT_CAP),
-        targetLineKey: target.targetLineKey,
-        targetBurgerId: target.targetBurgerId,
-        targetBurgerName: target.targetBurgerName,
-        targetSize: target.targetSize,
-        giveawayBaseSize: target.giveawayBaseSize,
-        message: "✓ Premio D BARDO aplicado: burger doble gratis",
-      };
-    }
-
-    const discount = Math.min(
-      computePercentDiscount(cartTotal, dbardo.tier / 100),
-      DBARDO_DISCOUNT_CAP,
-    );
-    return {
-      appliedCode: dbardo.code,
-      discount,
-      message: `${dbardo.code} aplicado: ${dbardo.tier}% off (tope $30.000 por pedido)`,
-    };
-  }
+  // Los códigos D BARDO (DB-XXXX) ya no pasan por acá: se acumulan de a
+  // varios por pedido y se evalúan juntos con evaluateDbardoStack, más abajo
+  // en este archivo. normalizeDbardoCode()/evaluateDbardoStack() son el punto
+  // de entrada real, usado por useDbardoCodes (Carrito).
 
   return { error: "Código inválido", discount: 0 };
 }
 
-export const couponStorage = (() => {
-  if (typeof window === "undefined") return null;
-  return window.localStorage;
-})();
+export const couponStorage = typeof window === "undefined" ? null : safeStorage();
 
 const ADMIN_COUPONS_KEY = "burgerya:coupons";
 

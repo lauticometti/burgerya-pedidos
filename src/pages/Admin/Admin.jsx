@@ -1,3 +1,4 @@
+import { safeStorage } from "../../utils/safeStorage";
 import React from "react";
 import Page from "../../components/layout/Page";
 import PageTitle from "../../components/ui/PageTitle";
@@ -13,21 +14,24 @@ import {
 import styles from "./Admin.module.css";
 
 const SESSION_KEY = "burgerya_dbadmin_login";
-const ADMIN_PASS = import.meta.env.VITE_DBADMIN_PASSWORD || "changeme";
+// Sin clave por defecto: si VITE_DBADMIN_PASSWORD no está cargada, no entra nadie.
+const ADMIN_PASS = import.meta.env.VITE_DBADMIN_PASSWORD || "";
+
+const session = safeStorage("sessionStorage");
 
 function useSessionAuth() {
   const [isAuthed, setIsAuthed] = React.useState(false);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    const ok = window.sessionStorage.getItem(SESSION_KEY) === "1";
+    const ok = session.getItem(SESSION_KEY) === "1";
     if (ok) setIsAuthed(true);
   }, []);
 
   function login(pass) {
-    const success = pass === ADMIN_PASS;
+    const success = ADMIN_PASS !== "" && pass === ADMIN_PASS;
     if (success && typeof window !== "undefined") {
-      window.sessionStorage.setItem(SESSION_KEY, "1");
+      session.setItem(SESSION_KEY, "1");
     }
     setIsAuthed(success);
     return success;
@@ -35,7 +39,7 @@ function useSessionAuth() {
 
   function logout() {
     if (typeof window !== "undefined") {
-      window.sessionStorage.removeItem(SESSION_KEY);
+      session.removeItem(SESSION_KEY);
     }
     setIsAuthed(false);
   }

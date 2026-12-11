@@ -17,10 +17,10 @@
   justify-content: center;
   gap: 4px;
   appearance: none;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   background: var(--panel);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 10px 6px;
   font-size: 12px;
   line-height: 1.2;
@@ -37,9 +37,12 @@
 }
 
 .methodButtonActive {
-  border-color: var(--y);
-  background: rgba(255, 198, 42, 0.12);
-  color: var(--y);
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
 }
 
 .methodPanel {
@@ -63,36 +66,38 @@
 }
 
 .labelHint {
-  font-size: 12px;
-  opacity: 0.65;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .labelHintWarn {
   font-size: 12px;
   font-weight: 700;
-  color: var(--y);
+  color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .geoNotice {
   display: grid;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid rgba(255, 198, 42, 0.45);
+  border: 1px solid var(--ink);
   border-radius: 12px;
-  background: rgba(255, 198, 42, 0.08);
+  background: var(--soft);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--y);
+  color: var(--ink);
 }
 
 .geoConfirm {
   appearance: none;
   justify-self: start;
-  border: 1px solid var(--y);
+  border: 1px solid var(--ink);
   border-radius: 10px;
-  background: var(--y);
-  color: #111;
+  background: var(--ink);
+  color: var(--on-ink);
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 800;
@@ -101,4 +106,8 @@
 
 .geoConfirm:active {
   transform: scale(0.98);
+}
+
+.labelHintWarn::before {
+  content: "! ";
 }

@@ -1,7 +1,7 @@
 ﻿.section {
   border-radius: 18px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hair-weak);
   margin-bottom: 14px;
 }
 
@@ -34,9 +34,9 @@
   letter-spacing: 0.3px;
   border-radius: 999px;
   padding: 3px 8px;
-  border: 1px solid rgba(255, 230, 140, 0.45);
-  background: rgba(255, 217, 102, 0.18);
-  color: #ffe39b;
+  border: 1px solid var(--ink);
+  background: var(--soft);
+  color: var(--ink);
   line-height: 1.2;
 }
 
@@ -46,48 +46,40 @@
 }
 
 .basic {
-  border-color: rgba(255, 147, 42, 0.45);
-  background:
-    radial-gradient(
+  border-color: var(--ink);
+  background: radial-gradient(
       900px 360px at 0% 0%,
-      rgba(255, 142, 35, 0.45),
+      var(--soft),
       transparent 60%
     ),
-    linear-gradient(135deg, rgba(255, 132, 0, 0.22), rgba(255, 132, 0, 0.04));
+    linear-gradient(135deg, var(--soft), var(--soft));
 }
 
 .premium {
-  border-color: rgba(255, 210, 80, 0.45);
-  background:
-    radial-gradient(
-      900px 360px at 0% 0%,
-      rgba(255, 206, 66, 0.5),
-      transparent 60%
-    ),
-    linear-gradient(135deg, rgba(255, 199, 42, 0.22), rgba(255, 199, 42, 0.05));
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .deluxe {
-  border-color: rgba(255, 205, 92, 0.3);
-  background:
-    radial-gradient(
+  border-color: var(--ink);
+  background: radial-gradient(
       900px 360px at 0% 0%,
-      rgba(0, 0, 0, 0.9),
+      var(--bg),
       transparent 70%
     ),
-    linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(8, 8, 8, 0.8));
-  box-shadow: 0 0 0 1px rgba(255, 205, 92, 0.08) inset;
+    linear-gradient(135deg, var(--bg), var(--scrim-strong));
+  box-shadow: none;
 }
 
 .especial {
-  border-color: rgba(210, 210, 220, 0.35);
-  background:
-    radial-gradient(
+  border-color: var(--hair-strong);
+  background: radial-gradient(
       900px 360px at 0% 0%,
-      rgba(230, 230, 240, 0.28),
+      var(--soft),
       transparent 60%
     ),
-    linear-gradient(135deg, rgba(180, 180, 190, 0.18), rgba(255, 255, 255, 0.04));
-  box-shadow: 0 0 0 1px rgba(220, 220, 230, 0.08) inset;
+    linear-gradient(135deg, var(--soft), var(--soft));
+  box-shadow: none;
 }
 

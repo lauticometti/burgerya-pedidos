@@ -1,7 +1,8 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
 import WhatsAppFab from "./components/ui/WhatsAppFab";
+import BottomCartBar from "./components/cart/BottomCartBar";
 import Menu from "./pages/Menu/Menu";
 // PROMOS DADAS DE BAJA (2026-08-14). La pagina seguia viva: no habia link en la
 // home, pero se llegaba por /envios -> TopNav -> "Promos", o entrando a /promos
@@ -11,7 +12,6 @@ import Menu from "./pages/Menu/Menu";
 // import Promos from "./pages/Promos/Promos";
 import Carrito from "./pages/Carrito/Carrito";
 import Papas from "./pages/Papas/Papas";
-import Admin from "./pages/Admin/Admin";
 import Envios from "./pages/Envios/Envios";
 import CheeseburgerDay from "./pages/CheeseburgerDay/CheeseburgerDay";
 import SoldOut from "./pages/SoldOut/SoldOut";
@@ -323,15 +323,22 @@ function MaintenancePage() {
   );
 }
 
+// /dbadmin BLOQUEADO (03/12/2026): solo guardaba cupones en el navegador de
+// quien lo usaba y ningún cliente los veía (los cupones reales están en
+// utils/coupons.js). La ruta redirige al inicio. El código sigue en
+// pages/Admin/Admin.jsx: para volver atrás, importar Admin y usar <Admin />
+// acá (y cargar VITE_DBADMIN_PASSWORD en Vercel: sin ella no deja entrar).
+const DBADMIN_ROUTE_ELEMENT = <Navigate to="/" replace />;
+
 export default function App() {
   // Stock del OS: cuando llega, se vuelve a dibujar (ver utils/osStoreState.js).
   useStoreStateVersion();
-  // Sold out: tapa toda la web con el aviso, pero /dbadmin sigue andando.
+  // Sold out: tapa toda la web con el aviso.
   // Para desactivar: SOLD_OUT_ENABLED = false en pages/SoldOut/soldOutConfig.js.
   if (SOLD_OUT_ENABLED) {
     return (
       <Routes>
-        <Route path="/dbadmin" element={<Admin />} />
+        <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
         <Route path="*" element={<SoldOut />} />
       </Routes>
     );
@@ -354,8 +361,7 @@ export default function App() {
     <>
       <ToastHost />
       <Routes>
-        {/* /dbadmin siempre disponible, incluso durante el evento */}
-        <Route path="/dbadmin" element={<Admin />} />
+        <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
 
         {isCheeseburgerDayActive ? (
           <Route path="*" element={<CheeseburgerDay />} />
@@ -367,11 +373,14 @@ export default function App() {
                 Sin esta ruta, /promos cae en el 404 y no se puede pedir ninguna promo. */}
             {/* <Route path="/promos" element={<Promos />} /> */}
             <Route path="/carrito" element={<Carrito />} />
+            {/* La vieja página de combos ahora es una sección del inicio. */}
+            <Route path="/combos" element={<Navigate to="/" replace />} />
             <Route path="/papas" element={<Papas />} />
             <Route path="/envios" element={<Envios />} />
           </>
         )}
       </Routes>
+      {!isCheeseburgerDayActive && <BottomCartBar />}
       {!isCheeseburgerDayActive && <WhatsAppFab />}
     </>
   );

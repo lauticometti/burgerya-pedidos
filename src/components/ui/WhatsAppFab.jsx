@@ -1,6 +1,7 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { WHATSAPP_NUMBER } from "../../data/menu";
+import WhatsAppIcon from "./WhatsAppIcon";
 import styles from "./WhatsAppFab.module.css";
 
 const DEFAULT_MESSAGE = "Hola! Queria consultar por un pedido";
@@ -21,12 +22,7 @@ export default function WhatsAppFab() {
       className={styles.fab}
       aria-label="Consultar por WhatsApp"
       data-event="wa-fab-click">
-      <img
-        src="/whatsapp.svg"
-        alt=""
-        className={styles.icon}
-        aria-hidden="true"
-      />
+      <WhatsAppIcon className={styles.icon} />
     </a>
   );
 }

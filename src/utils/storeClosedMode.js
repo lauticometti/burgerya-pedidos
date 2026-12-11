@@ -1,3 +1,4 @@
+import { TEST_FORCE_OPEN } from "./testMode";
 import { useSyncExternalStore } from "react";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { isRegaloWindowActive } from "./regaloCampaign";
@@ -231,6 +232,8 @@ function handleVisibilityChange() {
   }
 }
 
+let safetyIntervalId = null;
+
 function startClock() {
   if (typeof window === "undefined" || tickTimeoutId != null) return;
 
@@ -245,9 +248,18 @@ function startClock() {
   };
 
   scheduleNextTick();
+  // Red de seguridad cada 30 s (timers throttleados en pestañas en segundo
+  // plano): la franja de la promo triple se re-evalúa sin recargar.
+  if (safetyIntervalId == null) {
+    safetyIntervalId = window.setInterval(() => syncSnapshotAndEmit(), 30_000);
+  }
 }
 
 function stopClock() {
+  if (typeof window !== "undefined" && safetyIntervalId != null) {
+    window.clearInterval(safetyIntervalId);
+  }
+  safetyIntervalId = null;
   if (typeof window !== "undefined" && tickTimeoutId != null) {
     window.clearTimeout(tickTimeoutId);
   }
@@ -564,6 +576,19 @@ function getNextOpenText(parts) {
   return `Podés pedir el ${DAY_NAMES[(day + dayOffset) % 7]} desde las ${shift.label}`;
 }
 
+// Texto del banner de local cerrado ("cerrados. abrimos hoy a las 19:30.").
+// Solo cambia cómo se presenta: usa el mismo próximo turno que getNextOpenText.
+function getClosedBannerMessage(parts) {
+  if (FORCE_CLOSED) return "cerrados. volvemos pronto.";
+  const { day, minutes, dateKey } = parts;
+  const next = getNextShift(day, minutes, dateKey);
+  if (!next) return "cerrados. volvemos pronto.";
+  const { shift, dayOffset } = next;
+  if (dayOffset === 0) return `cerrados. abrimos hoy a las ${shift.label}.`;
+  if (dayOffset === 1) return `cerrados. abrimos mañana a las ${shift.label}.`;
+  return `cerrados. abrimos el ${DAY_NAMES[(day + dayOffset) % 7]} a las ${shift.label}.`;
+}
+
 // Al abrir, hay una ventana de "pre-pedido" antes de que arranque la cocina
 // ("ya podés hacer tu pedido, empezamos a cocinar a las X").
 const PREORDER_WINDOW_MINUTES = 30;
@@ -615,7 +640,7 @@ function getBannerState(parts) {
     return applyFriendsDayPrefix(
       {
         type: "closed",
-        message: `Estamos cerrados. ${getNextOpenText(parts)}.`,
+        message: getClosedBannerMessage(parts),
       },
       dateKey,
     );
@@ -670,24 +695,28 @@ function getBannerState(parts) {
   return applyFriendsDayPrefix(
     {
       type: "closed",
-      message: `Estamos cerrados. ${getNextOpenText(parts)}.`,
+      message: getClosedBannerMessage(parts),
     },
     dateKey,
   );
 }
 
-export function getStoreStatus(date = null) {
+// `forceOpen`: solo el modo de prueba fuera de producción (utils/testMode.js).
+export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}) {
   const resolvedDate = date instanceof Date ? date : getNowDate();
   const parts = getArgentinaTimeParts(resolvedDate);
   const promoStatus = getFridayPromoStatus(parts);
   const dailyFeature = getDailyFeature(resolvedDate);
   const nextOpenText = getNextOpenText(parts);
+  // Con el checkout del OS prendido, el OS decide (el servidor igual rechaza fuera de horario); si no, el
+  // horario local y el modo de prueba.
   const isOpenNow = osStore
     ? osStore.open
-    : !FORCE_CLOSED &&
-      !isTempClosureActive(parts) &&
-      (FORCE_OPEN ||
-        getActiveShift(parts.day, parts.minutes, parts.dateKey) !== null);
+    : forceOpen ||
+      (!FORCE_CLOSED &&
+        !isTempClosureActive(parts) &&
+        (FORCE_OPEN ||
+          getActiveShift(parts.day, parts.minutes, parts.dateKey) !== null));
 
   // Campaña regalo: mientras la ventana esta activa, ninguna otra promo
   // (recomendada del dia, triple=doble) compite ni se acumula con el descuento.
@@ -710,14 +739,16 @@ export function getStoreStatus(date = null) {
       };
 
   // Con el OS mandando: cerrado = su mensaje; abierto = nunca un cartel de cerrado del horario local.
+  const realBannerState = getBannerState(parts);
   const bannerState = osStore
     ? osStore.open
-      ? (() => {
-          const local = getBannerState(parts);
-          return local?.type === "closed" ? null : local;
-        })()
+      ? realBannerState?.type === "closed"
+        ? null
+        : realBannerState
       : { type: "closed", message: osStore.message || "Estamos cerrados." }
-    : getBannerState(parts);
+    : forceOpen && realBannerState.type === "closed"
+      ? { type: "cooking", message: "modo de prueba: abierto." }
+      : realBannerState;
 
   const isFlash15Active =
     parts.dateKey === FLASH_15_DATE_KEY && parts.minutes < FLASH_15_END_MINUTES;

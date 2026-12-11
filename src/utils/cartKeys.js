@@ -28,10 +28,9 @@ function toIds(list = []) {
  * las papas incluidas (papasIds) y aclaracion.
  */
 export function buildBurgerLineKey({
-  kind = "burger",
   burgerId,
   size,
-  comboId,
+  comboDrinkId,
   removedIds = [],
   extrasIds = [],
   papasIds = [],
@@ -42,16 +41,9 @@ export function buildBurgerLineKey({
   const sortedPapas = sortedIds(papasIds);
   const normalizedNote = normalizeNote(note);
 
-  if (kind === "combo") {
-    return [
-      `combo:${comboId || "combo"}`,
-      `burger:${burgerId || "burger"}`,
-      `removed:${sortedRemoved.join(",")}`,
-      `note:${encodeURIComponent(normalizedNote)}`,
-    ].join("|");
-  }
-
   return [
+    // Combo: la bebida es parte de la variante (dos bebidas = dos líneas).
+    ...(comboDrinkId ? [`combo:${comboDrinkId}`] : []),
     `burger:${burgerId || "burger"}`,
     `size:${size || "simple"}`,
     `extras:${sortedExtras.join(",")}`,
@@ -82,6 +74,7 @@ export function buildBurgerVariantDraft(
     key: buildBurgerLineKey({
       burgerId: item?.meta?.burgerId,
       size: item?.meta?.size,
+      comboDrinkId: item?.meta?.combo?.drinkId,
       removedIds,
       extrasIds,
       papasIds,

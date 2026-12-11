@@ -1,18 +1,26 @@
 import React from "react";
+import ComingSoonDrinks from "./ComingSoonDrinks";
+import { createBebidaItem, createCervezaItem } from "../../utils/cartItemBuilders";
 import { burgers, papas as papasData, bebidas, dips, cervezas } from "../../data/menu";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import ArgentinaNamesNotice from "../../components/alerts/ArgentinaNamesNotice";
 import BrandLogo from "../../components/brand/BrandLogo";
 import Page from "../../components/layout/Page";
-import FloatingCartPill from "../../components/cart/FloatingCartPill";
+import { getOpeningCopy } from "../../constants/openingCopy";
 import { useCart } from "../../store/useCart";
 import { resolvePublicPath } from "../../utils/assetPath";
 import {
   getEffectiveNotice,
   getUnavailableReason,
   isItemUnavailable,
+  isComingSoon,
 } from "../../utils/availability";
 import { getBurgerPriceInfo } from "../../utils/burgerPricing";
+import {
+  CUADRUPLE_SIZE,
+  getBurgerSizeUnavailableReason,
+  isBurgerSizeUnavailable,
+} from "../../utils/burgerSizes";
 import { formatMoney } from "../../utils/formatMoney";
 import { indexById } from "../../utils/indexing";
 import {
@@ -23,6 +31,13 @@ import {
 import { toast } from "../../utils/toast";
 import { createDipItem } from "../../utils/cartItemBuilders";
 import ComboPremiumBanner from "./ComboPremiumBanner";
+import ComboCompletoBanner, { isComboCompletoActive } from "./ComboCompletoBanner";
+import DomingoCrazyBanner from "./DomingoCrazyBanner";
+import { addDomingoCrazyBurger } from "./domingoCrazyOrder";
+import TriplePromoBanner from "./TriplePromoBanner";
+import { addTriplePromoBurger } from "./triplePromoOrder";
+import { isTriplePromoActive, TRIPLE_PROMO_BURGER_ID } from "../../utils/triplePromo";
+import { isDomingoCrazyDay, DOMINGO_CRAZY_BURGER_ID } from "../../utils/domingoCrazy";
 import { useListingPageActions } from "../../hooks/useListingPageActions";
 import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { useCarouselControls } from "../../hooks/useCarouselControls";
@@ -31,6 +46,7 @@ import ScrollBar from "../../components/ui/ScrollBar";
 import ProductName from "../../components/ui/ProductName";
 import BurgerDelDia from "../Burgers/BurgerDelDia";
 import BurgerModal from "../Burgers/BurgerModal";
+import CombosSection from "../Combos/CombosSection";
 import BurgerNotice from "../../components/burgers/BurgerNotice";
 import PapasOptionModal from "../../components/papas/PapasOptionModal";
 import CokePromoModal from "../../components/carrito/CokePromoModal";
@@ -51,7 +67,6 @@ import {
   useRegaloState,
   useWhenSelection,
 } from "../../utils/regaloCampaign";
-import { getRegaloCartDiscount } from "../../utils/cartLineTotals";
 import styles from "./Menu.module.css";
 
 
@@ -111,8 +126,14 @@ export default function Menu() {
     isCokeGiftActive,
     isFlash15Active,
     isFlash15SoldOut,
+    bannerState,
   } = useStoreStatus();
   const storeParts = { dateKey: storeDateKey, minutes: storeMinutes };
+  const triplePromoOn = isTriplePromoActive(storeParts);
+  const openingCopy = getOpeningCopy({
+    isClosed: bannerState?.type === "closed",
+    minutes: storeMinutes,
+  });
   const { canAddItem, showUnavailableError } = useListingPageActions();
   const cokePromo = useCokePromoModal();
   // Re-render por minuto via useStoreStatus: a las 21 la promo se apaga sola.
@@ -137,6 +158,7 @@ export default function Menu() {
 
   // Section nav active tracking
   const [activeSection, setActiveSection] = React.useState("burgers");
+  const stickyTopRef = React.useRef(null);
   const burgersRef = React.useRef(null);
   const papasRef = React.useRef(null);
   const dipsRef = React.useRef(null);
@@ -153,6 +175,13 @@ export default function Menu() {
   const featuredBurger = dailyFeatureBurgerId
     ? burgersById[dailyFeatureBurgerId]
     : null;
+  // La recomendada se marca todos los días en su fila y su modal.
+  const featuredTagFor = (burgerId) =>
+    burgerId && burgerId === dailyFeatureBurgerId
+      ? dailyFeatureWeekdayLabel
+        ? `recomendada del ${dailyFeatureWeekdayLabel.toLowerCase()}`
+        : "recomendada de hoy"
+      : null;
 
   const burgerItems = React.useMemo(
     () =>
@@ -190,8 +219,26 @@ export default function Menu() {
   const dipsControls = useCarouselControls(dipsScrollRef, 220);
   const bebidasControls = useCarouselControls(bebidasScrollRef, 220);
 
-  // Marcar sección activa: elegir la sección cuyo tope cruzó la línea
-  // de activación (40% del viewport). Robusto para secciones cortas como Dips.
+  // Altura real de la barra fija (cambia con el tamaño de letra y el ancho):
+  // la usan scroll-margin-top de las secciones y el aire final en el CSS.
+  React.useLayoutEffect(() => {
+    const el = stickyTopRef.current;
+    if (!el) return undefined;
+    const root = document.documentElement;
+    const write = () => root.style.setProperty("--menu-sticky-h", `${el.offsetHeight}px`);
+    write();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(write);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--menu-sticky-h");
+    };
+  }, []);
+
+  // Marcar sección activa: la última cuyo tope ya pasó por debajo de la barra
+  // fija (+ 8px de aire). Como el final de la página tiene espacio de sobra,
+  // incluso Dips y Bebidas pueden llegar hasta ahí.
   React.useEffect(() => {
     const refs = [
       { id: "burgers", ref: burgersRef },
@@ -201,7 +248,8 @@ export default function Menu() {
     ];
 
     function updateActive() {
-      const line = window.innerHeight * 0.4;
+      const stickyH = stickyTopRef.current?.offsetHeight ?? 0;
+      const line = stickyH + 8 + 4;
       let current = refs[0].id;
       for (const { id, ref } of refs) {
         const el = ref.current;
@@ -254,6 +302,7 @@ export default function Menu() {
 
   function scrollToSection(id) {
     const map = { burgers: burgersRef, papas: papasRef, dips: dipsRef, bebidas: bebidasRef };
+    // scroll-margin-top (CSS) deja el título justo debajo de la barra fija.
     map[id]?.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -282,8 +331,8 @@ export default function Menu() {
     { removedIngredients = [], extras = [], papas = [] } = {},
     { skipScroll = false } = {},
   ) {
-    if (isItemUnavailable(burger)) {
-      notifyUnavailableBurger(burger, getUnavailableReason(burger));
+    if (isBurgerSizeUnavailable(burger, size)) {
+      notifyUnavailableBurger(burger, getBurgerSizeUnavailableReason(burger, size));
       return;
     }
 
@@ -343,10 +392,14 @@ export default function Menu() {
 
   return (
     <Page>
-      <BrandLogo />
+      {/* Barra fija: logo + botón de tema + pestañas, visible durante todo el scroll. */}
+      <div className={styles.stickyTop} ref={stickyTopRef}>
+        <BrandLogo />
+        <SectionNav active={activeSection} onSelect={scrollToSection} />
+      </div>
       <ArgentinaNamesNotice />
-      <SectionNav active={activeSection} onSelect={scrollToSection} />
       <ClosedInlineNotice />
+      {openingCopy ? <p className={styles.openingLine}>{openingCopy}</p> : null}
 
       {/* ── BURGERS ── */}
       <section
@@ -375,13 +428,45 @@ export default function Menu() {
             <strong>{REGALO_RECAP_TITLE}</strong> {REGALO_RECAP_SUBTITLE}
           </div>
         ) : null}
+        {/* Domingo Crazy (solo 29/11): único protagonista de arriba. La
+            recomendada del día conserva precio y se marca en su fila y modal. */}
+        {isDomingoCrazyDay(storeDateKey) && burgersById[DOMINGO_CRAZY_BURGER_ID] ? (
+          <DomingoCrazyBanner
+            burger={burgersById[DOMINGO_CRAZY_BURGER_ID]}
+            unavailable={isItemUnavailable(burgersById[DOMINGO_CRAZY_BURGER_ID])}
+            onOrder={() =>
+              addDomingoCrazyBurger({
+                burger: burgersById[DOMINGO_CRAZY_BURGER_ID],
+                cart,
+                date: flash15PricingDate,
+              })
+            }
+          />
+        ) : null}
+        {/* Cheese triple entretiempo (22 a 23 del 06/12): se monta y desmonta sola
+            con el reloj de useStoreStatus. */}
+        {triplePromoOn && burgersById[TRIPLE_PROMO_BURGER_ID] ? (
+          <TriplePromoBanner
+            normalPrice={burgersById[TRIPLE_PROMO_BURGER_ID].prices.triple}
+            unavailable={isItemUnavailable(burgersById[TRIPLE_PROMO_BURGER_ID])}
+            onOrder={() =>
+              addTriplePromoBurger({
+                burger: burgersById[TRIPLE_PROMO_BURGER_ID],
+                cart,
+                date: flash15PricingDate,
+              })
+            }
+          />
+        ) : null}
         {/* Promo Coca de regalo (dobles y triples): reemplaza a la recomendada mientras dura. */}
-        {regalo.campaignActive ? null : cokeGiftOn ? (
+        {regalo.campaignActive || isDomingoCrazyDay(storeDateKey) || triplePromoOn ? null : cokeGiftOn ? (
           <CokeGiftFeature
             onCta={() =>
               burgersListRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
             }
           />
+        ) : isComboCompletoActive(storeParts) ? (
+          <ComboCompletoBanner onAdd={(text) => toast.added(text)} />
         ) : featuredBurger ? (
           <div className={styles.featuredWrap}>
             <BurgerDelDia
@@ -420,12 +505,17 @@ export default function Menu() {
         ) : null}
 
 
+        <CombosSection
+          featuredBurger={featuredBurger}
+          pricingDate={flash15PricingDate}
+          titleClassName={styles.sectionTitle}
+          subClassName={styles.sectionSub}
+          headClassName={styles.sectionHead}
+        />
+
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>
-            Burgers
-            <span className={styles.sectionTitleSide}>con papas</span>
-          </h2>
-          <p className={styles.sectionSub}>Smash. Cheddar. Punto.</p>
+          <h2 className={styles.sectionTitle}>burgers.</h2>
+          <p className={styles.sectionSub}>todas con papas.</p>
           <MatchDayBadge>Las titulares</MatchDayBadge>
         </div>
 
@@ -448,6 +538,13 @@ export default function Menu() {
             const simplePrice = getBurgerPriceInfo(burger, "simple", flash15PricingDate);
             const doublePrice = getBurgerPriceInfo(burger, "doble", flash15PricingDate);
             const triplePrice = getBurgerPriceInfo(burger, "triple", flash15PricingDate);
+            const cuadruplePrice = getBurgerPriceInfo(burger, CUADRUPLE_SIZE, flash15PricingDate);
+            const cuadrupleOff = isBurgerSizeUnavailable(burger, CUADRUPLE_SIZE);
+            const cuadrupleText = `cuádruple · ${
+              cuadrupleOff
+                ? getBurgerSizeUnavailableReason(burger, CUADRUPLE_SIZE).toLowerCase()
+                : formatMoney(cuadruplePrice.finalPrice)
+            }`;
 
             return (
               <article
@@ -456,7 +553,6 @@ export default function Menu() {
                 className={`${styles.burgerCard} ${isUnavailable ? styles.cardUnavailable : ""}`}
                 role="button"
                 tabIndex={0}
-                aria-label={`Ver opciones de ${burger.name}`}
                 onClick={(evt) => openBurger(burger, evt)}
                 onKeyDown={(evt) => {
                   if (evt.key === "Enter" || evt.key === " ") {
@@ -466,6 +562,8 @@ export default function Menu() {
                 }}>
                 {showRegaloPrices ? (
                   <span className={`${styles.badge} ${styles.regaloBadge}`}>{REGALO_BADGE}</span>
+                ) : featuredTagFor(burger.id) ? (
+                  <span className={styles.recoBadge}>{featuredTagFor(burger.id)}</span>
                 ) : entry.badge ? (
                   <span className={styles.badge}>{entry.badge}</span>
                 ) : null}
@@ -474,6 +572,8 @@ export default function Menu() {
                     className={`${styles.burgerImg}${burger.id === "smoklahoma" ? ` ${styles.burgerImgSmoklahoma}` : ""}`}
                     src={resolvePublicPath(burger.img || "/burgers/placeholder.svg")}
                     alt={burger.name}
+                    width={900}
+                    height={560}
                     loading={i < 2 ? "eager" : "lazy"}
                     fetchPriority={i < 2 ? "high" : "auto"}
                     decoding="async"
@@ -504,7 +604,7 @@ export default function Menu() {
                             type="button"
                             className={styles.priceBtn}
                             disabled={isUnavailable}
-                            aria-label={`Agregar ${burger.name} ${label} por ${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}`}
+                            aria-label={`${label.charAt(0)} ${(showRegaloPrices && size !== "triple") || info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}, agregar ${burger.name} ${label}`}
                             onClick={(evt) => {
                               evt.stopPropagation();
                               if (isUnavailable) {
@@ -513,7 +613,7 @@ export default function Menu() {
                               }
                               addBurgerToCart(burger, size, {}, { skipScroll: true });
                             }}>
-                            <span className={styles.priceBtnLabel}>{label}</span>
+                            <span className={styles.priceBtnLabel} aria-hidden="true">{label.charAt(0)}</span>
                             {showRegaloPrices && size !== "triple" ? (
                               <>
                                 <span className={styles.priceBtnOriginal}>
@@ -543,6 +643,23 @@ export default function Menu() {
                           ) : null}
                         </div>
                       ))}
+                    {/* Cuádruple: venta directa, sin popup. */}
+                    {cuadruplePrice.basePrice > 0 ? (
+                      <div className={styles.priceBtnWrap}>
+                        <button
+                          type="button"
+                          className={styles.priceBtn}
+                          disabled={cuadrupleOff}
+                          aria-label={`${cuadrupleText}, agregar ${burger.name} cuádruple`}
+                          onClick={(evt) => {
+                            evt.stopPropagation();
+                            addBurgerToCart(burger, CUADRUPLE_SIZE, {}, { skipScroll: true });
+                          }}
+                          onKeyDown={(evt) => evt.stopPropagation()}>
+                          <span className={styles.priceBtnValue}>{cuadrupleText}</span>
+                        </button>
+                      </div>
+                    ) : null}
                   </div>
                   {isUnavailable ? (
                     <p className={styles.unavailableMsg}>{unavailableReason}</p>
@@ -562,7 +679,7 @@ export default function Menu() {
         id="section-papas"
         className={styles.section}>
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>Papas extra</h2>
+          <h2 className={styles.sectionTitle}>papas extra.</h2>
           <p className={styles.sectionSub}>Las burgers del menú ya incluyen papas. Estas son porciones extra.</p>
           <MatchDayBadge>Para compartir</MatchDayBadge>
         </div>
@@ -581,28 +698,10 @@ export default function Menu() {
             <button
               key={item.id}
               type="button"
-              className={item.img ? styles.bebidaCard : styles.papasCard}
+              className={styles.papasCard}
               onClick={() => openPapasModal(item.size)}>
-              {item.img ? (
-                <>
-                  <div className={styles.bebidaInfo}>
-                    <span className={styles.bebidaName}>{item.label}</span>
-                    <span className={styles.bebidaPrice}>{formatMoney(item.basePrice)}</span>
-                  </div>
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.label}
-                      className={styles.bebidaImg}
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <span className={styles.papasName}>{item.label}</span>
-                  <span className={styles.papasPrice}>{formatMoney(item.basePrice)}</span>
-                </>
-              )}
+              <span className={styles.papasName}>{item.label}</span>
+              <span className={styles.papasPrice}>{formatMoney(item.basePrice)}</span>
             </button>
           ))}
         </div>
@@ -617,7 +716,7 @@ export default function Menu() {
         className={styles.section}>
         <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
-            Dips
+            dips.
             <MatchDayBadge>Para mojar todo</MatchDayBadge>
           </h2>
         </div>
@@ -654,23 +753,10 @@ export default function Menu() {
                   {item.ingredients ? (
                     <span className={styles.dipIngredients}>{item.ingredients}</span>
                   ) : null}
-                  {unavailable ? (
-                    <span className={styles.bebidaPrice}>
-                      {item.unavailableReason || "no disponible"}
-                    </span>
-                  ) : (
-                    <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
-                  )}
                 </div>
-                {item.img && (
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.name}
-                      className={styles.bebidaImg}
-                    />
-                  </div>
-                )}
+                <span className={styles.bebidaPrice}>
+                  {unavailable ? item.unavailableReason || "agotado" : formatMoney(item.price)}
+                </span>
               </button>
             );
           })}
@@ -686,7 +772,7 @@ export default function Menu() {
         className={styles.section}>
         <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>
-            Bebidas
+            bebidas.
             <MatchDayBadge>Sumá bebida</MatchDayBadge>
           </h2>
         </div>
@@ -701,7 +787,7 @@ export default function Menu() {
           onMouseMove={bebidasControls.onMouseMove}
           onMouseUp={bebidasControls.onMouseUp}
           onMouseLeave={bebidasControls.onMouseLeave}>
-          {[...cervezas, ...bebidas].map((item) => {
+          {[...cervezas, ...bebidas].filter((item) => !isComingSoon(item)).map((item) => {
             const isCerveza = item.subtitle !== undefined;
             const unavailable = isItemUnavailable(item);
             return (
@@ -717,49 +803,32 @@ export default function Menu() {
                     });
                     return;
                   }
-                  cart.add({
-                    key: `${isCerveza ? "cerveza" : "bebida"}:${item.id}`,
-                    name: item.orderName || item.name,
-                    qty: 1,
-                    unitPrice: item.price,
-                    meta: { type: isCerveza ? "cerveza" : "bebida" },
-                  });
+                  cart.add(isCerveza ? createCervezaItem(item) : createBebidaItem(item));
                   toast.added(item.name);
                 }}>
                 <div className={styles.bebidaInfo}>
                   <span className={styles.bebidaName}>{item.name}</span>
                   {item.subtitle ? (
-                    <span className={styles.bebidaPrice} style={{ opacity: 0.4, fontSize: "11px" }}>{item.subtitle}</span>
+                    <span className={styles.dipDesc}>{item.subtitle}</span>
                   ) : null}
-                  {unavailable ? (
-                    <span className={styles.bebidaPrice}>
-                      {getUnavailableReason(item)}
-                    </span>
-                  ) : (
-                    <span className={styles.bebidaPrice}>{formatMoney(item.price)}</span>
-                  )}
                 </div>
-                {item.img && (
-                  <div className={styles.bebidaImgWrap}>
-                    <img
-                      src={resolvePublicPath(item.img)}
-                      alt={item.name}
-                      className={`${styles.bebidaImg}${["coca_175", "coca_zero_175"].includes(item.id) ? ` ${styles.bebidaLarge}` : ""}`}
-                    />
-                  </div>
-                )}
+                <span className={styles.bebidaPrice}>
+                  {unavailable ? getUnavailableReason(item) : formatMoney(item.price)}
+                </span>
               </button>
             );
           })}
         </div>
         </div>
         <ScrollBar progress={bebidasProgress} />
+        <ComingSoonDrinks items={[...cervezas, ...bebidas]} />
       </section>
 
       <BurgerModal
         open={modalOpen}
         burger={activeBurger}
         origin={modalOrigin}
+        tag={featuredTagFor(activeBurger?.id)}
         onClose={() => {
           setModalOpen(false);
           setActiveBurger(null);
@@ -833,11 +902,6 @@ export default function Menu() {
         onClose={cokePromo.cancel}
       />
 
-      <FloatingCartPill
-        total={regalo.applies ? cart.total - getRegaloCartDiscount(cart.items) : cart.total}
-        itemCount={cart.items.reduce((sum, i) => sum + (i.qty ?? 1), 0)}
-        visible={cart.items.length > 0 && !modalOpen}
-      />
     </Page>
   );
 }

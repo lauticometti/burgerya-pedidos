@@ -5,8 +5,8 @@
 }
 
 .hint {
-  font-size: 12px;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .suggestions {
@@ -39,17 +39,23 @@
 
 .suggestionBtn:hover,
 .suggestionBtn:active {
-  background: rgba(255, 198, 42, 0.12);
+  background: var(--soft);
 }
 
 .errorText {
   font-size: 11px;
-  color: var(--r);
+  color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .limited {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--y);
+  color: var(--ink);
+}
+
+.errorText::before {
+  content: "! ";
 }

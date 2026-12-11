@@ -21,7 +21,7 @@ const GOOGLE_MAPS_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 const MAX_INITIAL_ZOOM = 15;
 const PIN_ZOOM = 16;
 const SAME_POINT_EPSILON = 1e-7;
-const CIRCLE_COLOR = "#ffc62a";
+const CIRCLE_COLOR = "#000000";
 
 // `approx` = mejor lectura de "Usar mi ubicacion" { lat, lng, accuracy, level }.
 // Solo se DIBUJA (circulo con el radio de la precision; y, si es "confirm", un

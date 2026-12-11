@@ -1,11 +1,14 @@
-﻿.card {
-  margin-bottom: 12px;
+.card {
+  margin-bottom: 0;
+  padding: 1.25rem 0;
 }
 
 .title {
-  margin-bottom: 8px;
-  opacity: 0.85;
-  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .fields {
@@ -15,8 +18,10 @@
 }
 
 .question {
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .choiceRow {
@@ -27,20 +32,20 @@
 
 .choiceButton {
   appearance: none;
-  border: 1px solid rgba(255, 198, 42, 0.5);
-  background: rgba(10, 8, 5, 0.9);
-  color: var(--y);
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
   border-radius: 999px;
   min-height: 44px;
   max-width: 100%;
   padding: 8px 16px;
   font-size: 14px;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
   white-space: normal;
   cursor: pointer;
-  transition:
-    transform 0.06s ease,
+  transition: transform 0.06s ease,
     filter 0.12s ease,
     background 0.12s ease,
     border-color 0.12s ease;
@@ -52,10 +57,9 @@
 }
 
 .choiceButtonActive {
-  background: var(--y);
-  color: #111;
-  border-color: transparent;
-  box-shadow: 0 0 0 1px rgba(255, 198, 42, 0.22);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
 }
 
 .splitPayRow {
@@ -73,18 +77,18 @@
 }
 
 .splitPayLabel {
-  font-size: 12px;
-  font-weight: 700;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  font-weight: 900;
+  color: var(--muted);
 }
 
 .slotButton {
   width: 100%;
   text-align: left;
-  background: #0f0f0f;
+  background: var(--bg);
   color: var(--text);
-  border: 1px solid rgba(255, 198, 42, 0.45);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
   padding: 12px 36px 12px 12px;
   font-size: 15px;
   font-weight: 700;
@@ -99,30 +103,30 @@
   top: 50%;
   width: 6px;
   height: 6px;
-  border-right: 2px solid var(--y);
-  border-bottom: 2px solid var(--y);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   transform: translateY(-50%) rotate(45deg);
 }
 
 .slotButton:focus-visible {
-  outline: 2px solid rgba(255, 220, 60, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 .emptySlots {
-  font-size: 13px;
-  opacity: 0.8;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .slotSelector select {
   appearance: none;
   width: 100%;
-  background: #0f0f0f url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc62a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 12px center;
+  background: var(--bg) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 12px center;
   background-size: 20px;
   padding: 12px 36px 12px 12px;
-  border: 1px solid rgba(255, 198, 42, 0.45);
-  border-radius: 12px;
-  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  color: var(--ink);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -130,11 +134,11 @@
 }
 
 .slotSelector select:focus-visible {
-  outline: 2px solid rgba(255, 220, 60, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 .slotSelector select option {
-  background: #1a1a1a;
-  color: #fff;
+  background: var(--bg);
+  color: var(--ink);
 }

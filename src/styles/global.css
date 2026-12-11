@@ -1,22 +1,99 @@
-﻿:root {
-  --bg: #0b0b0b;
-  --panel: #111;
-  --text: #f5f5f5;
-  --muted: rgba(245, 245, 245, 0.75);
-  --line: rgba(255, 255, 255, 0.12);
+:root {
+  /* Sistema blanco y negro. Sin acento: el color lo ponen las fotos.
+     Claro = sitio actual (texto #111). Oscuro = sistema o botón claro/oscuro.
+     Los CSS de los componentes usan SOLO estos tokens, nunca colores sueltos. */
+  color-scheme: light dark;
 
-  --y: #ffc62a;
-  --r: #ff3131;
+  --bg: #fff;
+  --ink: #000; /* fondo de botones y píldoras negras */
+  --on-ink: #fff; /* texto sobre --ink */
+  --text: #111;
+  --muted: #595959; /* 7:1 sobre blanco */
+  --line: #000; /* líneas separadoras / bordes (usar con 2px) */
+  --hair-weak: rgba(0, 0, 0, 0.09); /* bordes finos, los más suaves */
+  --hair: rgba(0, 0, 0, 0.14); /* bordes finos secundarios */
+  --hair-strong: rgba(0, 0, 0, 0.2); /* bordes finos con más presencia */
+  --soft: rgba(0, 0, 0, 0.05); /* fondos sutiles */
+  --panel: #fff;
+  --bar-bg: var(--ink); /* barra "ver pedido" */
+  --bar-text: var(--on-ink);
+  --bar-border: transparent;
+  --bar-border-w: 0px;
+  --scrim: rgba(0, 0, 0, 0.7); /* fondo de los modales */
+  --scrim-weak: rgba(0, 0, 0, 0.45);
+  --scrim-strong: rgba(0, 0, 0, 0.8);
+  --modal-scrim: rgba(0, 0, 0, 0.6); /* overlay de los popups */
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --tracking-tight: -0.045em;
 
   --radius: 14px;
   --gap: 12px;
 
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow: none;
+  --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
 
   --page-width: 520px;
   --page-width-lg: 640px;
   --page-padding: 16px;
   --page-padding-lg: 20px;
+}
+
+/* Oscuro. Sin elección guardada sigue al sistema; data-theme en <html> (botón
+   claro/oscuro, ver utils/theme.js) le gana. Los dos bloques tienen que ser
+   idénticos: lo controla utils/theme.test.js. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0b0b;
+    --ink: #f2f2f2;
+    --on-ink: #0b0b0b;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --line: #f2f2f2;
+    --hair-weak: rgba(242, 242, 242, 0.12);
+    --hair: rgba(242, 242, 242, 0.2);
+    --hair-strong: rgba(242, 242, 242, 0.3);
+    --soft: rgba(242, 242, 242, 0.07);
+    --panel: #0b0b0b;
+    --scrim: rgba(0, 0, 0, 0.8);
+    --scrim-weak: rgba(0, 0, 0, 0.55);
+    --scrim-strong: rgba(0, 0, 0, 0.88);
+    --modal-scrim: rgba(0, 0, 0, 0.75);
+    --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+    --bar-bg: #0b0b0b; /* barra "ver pedido": en oscuro es negra con borde claro */
+    --bar-text: #f2f2f2;
+    --bar-border: #f2f2f2;
+    --bar-border-w: 2px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --ink: #f2f2f2;
+  --on-ink: #0b0b0b;
+  --text: #f2f2f2;
+  --muted: #9a9a9a;
+  --line: #f2f2f2;
+  --hair-weak: rgba(242, 242, 242, 0.12);
+  --hair: rgba(242, 242, 242, 0.2);
+  --hair-strong: rgba(242, 242, 242, 0.3);
+  --soft: rgba(242, 242, 242, 0.07);
+  --panel: #0b0b0b;
+  --scrim: rgba(0, 0, 0, 0.8);
+  --scrim-weak: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(0, 0, 0, 0.88);
+  --modal-scrim: rgba(0, 0, 0, 0.75);
+  --photo-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  --bar-bg: #0b0b0b; /* barra "ver pedido": en oscuro es negra con borde claro */
+  --bar-text: #f2f2f2;
+  --bar-border: #f2f2f2;
+  --bar-border-w: 2px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -43,13 +120,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    Arial,
-    sans-serif;
+  font-family: var(--font-ui);
+  font-weight: 500;
 }
 
 a {
@@ -81,7 +153,7 @@ select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px #0f0f0f inset;
-  box-shadow: 0 0 0 1000px #0f0f0f inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
   transition: background-color 9999s ease-in-out 0s;
 }

@@ -1,6 +1,6 @@
 .hint {
-  font-size: 12px;
-  opacity: 0.65;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* Cubierto y fuera de cobertura comparten la misma forma: UNA linea baja. */
@@ -11,21 +11,21 @@
   gap: 8px;
   min-height: 36px;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: 14px;
   font-size: 13px;
   line-height: 1.25;
 }
 
 .covered {
-  border: 1px solid rgba(79, 214, 122, 0.35);
-  background: rgba(79, 214, 122, 0.07);
+  border: 2px solid var(--ink);
+  background: var(--bg);
 }
 
 .uncovered {
-  border: 1px solid rgba(255, 49, 49, 0.4);
-  background: rgba(255, 49, 49, 0.08);
-  color: var(--text);
-  font-weight: 700;
+  border: 2px dashed var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .iconOk,
@@ -35,18 +35,18 @@
 }
 
 .iconOk {
-  color: #4fd67a;
+  color: var(--ink);
 }
 
 .iconWarn {
-  color: var(--r);
+  color: var(--ink);
 }
 
 .label {
   flex: 1;
   min-width: 0;
-  font-weight: 700;
-  opacity: 0.9;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
 
 .price {
@@ -54,6 +54,6 @@
   font-size: 17px;
   font-weight: 900;
   line-height: 1;
-  color: var(--y);
+  color: var(--ink);
   white-space: nowrap;
 }

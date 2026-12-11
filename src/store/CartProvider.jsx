@@ -6,6 +6,8 @@ import { getBurgerPriceInfo } from "../utils/burgerPricing";
 import { getCartItemsTotal } from "../utils/cartLineTotals";
 import { COMBO_COCA_PRICE } from "../pages/Menu/ComboPremiumBanner";
 import { toast } from "../utils/toast";
+import { combos } from "../data/menu";
+import { isComboDrinkAvailable } from "../utils/combos";
 import {
   isCokePromoAvailable,
   mergeCokeGifts,
@@ -14,6 +16,8 @@ import {
 import { useStoreStatus, getPricingDateForWhen } from "../utils/storeClosedMode";
 import { useWhenSelection } from "../utils/regaloCampaign";
 import { buildBurgerVariantDraft } from "../utils/cartKeys";
+import { DOMINGO_CRAZY_OFFER_ID } from "../utils/domingoCrazy";
+import { TRIPLE_PROMO_OFFER_ID } from "../utils/triplePromo";
 import {
   createFriesUpgradeEntry,
   stripDisabledFriesUpgrades,
@@ -207,7 +211,10 @@ function sanitizePersistedItems(items) {
     const isUnavailableBurger =
       item.meta?.type === "burger" &&
       (!MENU_BURGERS_BY_ID[item.meta.burgerId] || isItemUnavailable(MENU_BURGERS_BY_ID[item.meta.burgerId]));
-    if (isRemovedKey || isRemovedId || isUnavailableBurger) {
+    // Combo guardado con una bebida que se quedó sin stock: se saca entero.
+    const isUnavailableCombo =
+      item.meta?.combo && !isComboDrinkAvailable(item.meta.combo.drinkId);
+    if (isRemovedKey || isRemovedId || isUnavailableBurger || isUnavailableCombo) {
       hadRemoved = true;
       continue;
     }
@@ -295,6 +302,15 @@ export function CartProvider({ children }) {
         return acc;
       }
       if (item.meta?.type !== "burger") return acc;
+      // Líneas de combo con precio fijo (ej. Combo completo): el precio lo
+      // decide el banner del combo, no el repricing automático de ofertas
+      // (recomendada del día, flash, etc.) — así nunca se les pisa el total.
+      // Excepción: Domingo Crazy sí se reprecia, para que un carrito guardado
+      // vuelva solo al precio normal (y se desbloquee) cuando termina la fecha.
+      const wasCrazy =
+        item.meta?.comboLockedBy === DOMINGO_CRAZY_OFFER_ID ||
+        item.meta?.comboLockedBy === TRIPLE_PROMO_OFFER_ID;
+      if (item.meta?.comboLocked && !wasCrazy) return acc;
 
       const burger = burgersById[item.meta?.burgerId];
       const size = item.meta?.size;
@@ -305,14 +321,29 @@ export function CartProvider({ children }) {
       // ventana (ver getPricingDateForWhen).
       const pricingDate = getPricingDateForWhen({ whenMode, whenSlot });
       const priceInfo = getBurgerPriceInfo(burger, size, pricingDate);
+      // Combo: precio de la burger de ese momento + la bebida en combo.
+      const drinkPrice = item.meta?.combo ? combos.drinkPrice : 0;
+      const unitPrice = priceInfo.finalPrice + drinkPrice;
       const nextMeta = {
+        ...(item.meta?.combo ? { combo: { ...item.meta.combo, price: drinkPrice } } : {}),
         basePrice: priceInfo.basePrice,
         discountAmount: priceInfo.discountAmount,
         offerId: priceInfo.offerId,
         offerLabel: priceInfo.offerLabel,
       };
+      const isCrazy =
+        priceInfo.offerId === DOMINGO_CRAZY_OFFER_ID ||
+        priceInfo.offerId === TRIPLE_PROMO_OFFER_ID;
+      if (isCrazy || wasCrazy) {
+        nextMeta.comboLocked = isCrazy;
+        nextMeta.comboLockedBy = isCrazy ? priceInfo.offerId : null;
+      }
+      const lockChanged = (isCrazy || wasCrazy) &&
+        item.meta?.comboLockedBy !== nextMeta.comboLockedBy;
       const hasChanged =
-        item.unitPrice !== priceInfo.finalPrice ||
+        lockChanged ||
+        item.unitPrice !== unitPrice ||
+        (item.meta?.combo && item.meta.combo.price !== drinkPrice) ||
         item.meta?.basePrice !== nextMeta.basePrice ||
         item.meta?.discountAmount !== nextMeta.discountAmount ||
         item.meta?.offerId !== nextMeta.offerId ||
@@ -321,7 +352,7 @@ export function CartProvider({ children }) {
       if (hasChanged) {
         acc.push({
           key: item.key,
-          unitPrice: priceInfo.finalPrice,
+          unitPrice,
           meta: nextMeta,
         });
       }

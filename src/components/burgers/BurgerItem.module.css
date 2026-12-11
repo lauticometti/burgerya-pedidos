@@ -4,10 +4,10 @@
   position: relative;
   border-radius: 16px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.9);
-  color: white;
+  border: 1px solid var(--hair-weak);
+  background: var(--soft);
+  box-shadow: none;
+  color: var(--ink);
 
   display: flex;
   align-items: center;
@@ -15,8 +15,7 @@
   gap: 12px;
 
   cursor: pointer;
-  transition:
-    transform 0.06s ease,
+  transition: transform 0.06s ease,
     filter 0.12s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -27,8 +26,10 @@
 }
 
 .itemUnavailable {
-  border-color: rgba(255, 197, 70, 0.55);
-  background: rgba(255, 197, 70, 0.08);
+  border-color: var(--ink);
+  background: var(--soft);
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .itemUnavailable,
@@ -53,17 +54,17 @@
 }
 
 .itemDesc {
-  font-size: 12px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--muted);
 }
 
 .itemPrices {
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .unavailableLabel {
@@ -71,7 +72,7 @@
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #ffd77a;
+  color: var(--ink);
 }
 
 .itemRight {
@@ -82,24 +83,27 @@
 
 .addBtnInline {
   font-weight: 800;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: var(--soft);
+  border: 1px solid var(--hair-strong);
+  color: var(--ink);
   border-radius: 999px;
 }
 
 .addBtnInlineUnavailable {
-  border-color: rgba(255, 215, 122, 0.48);
-  background: rgba(255, 215, 122, 0.16);
-  color: #ffe8b8;
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: not-allowed;
 }
 
 .addBtnHint {
   display: block;
-  font-size: 10px;
+  font-size: 0.875rem;
   font-weight: 700;
-  opacity: 0.9;
   margin-top: 2px;
+  color: var(--muted);
 }
 
 .thumbWrap {
@@ -107,8 +111,8 @@
   height: 68px;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hair-weak);
+  background: var(--soft);
   flex: 0 0 auto;
 }
 

@@ -4,14 +4,14 @@
 
 .pageNote {
   margin: 0 0 14px;
-  font-size: 13px;
-  opacity: 0.8;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .sectionTitle {
   margin-bottom: 8px;
-  opacity: 0.85;
   font-weight: 700;
+  color: var(--muted);
 }
 
 .row {
@@ -37,30 +37,30 @@
 
 .price {
   margin-top: 10px;
-  opacity: 0.9;
+  color: var(--muted);
 }
 
 .unitPrice {
-  font-size: 12px;
-  opacity: 0.85;
+  font-size: 0.875rem;
   margin-left: 6px;
+  color: var(--muted);
 }
 
 .savings {
   margin-top: 6px;
   display: grid;
   gap: 2px;
-  font-size: 12px;
-  opacity: 0.85;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .savingsPositive {
-  color: var(--y);
+  color: var(--ink);
   font-weight: 800;
 }
 
 .savingsNegative {
-  color: #ff8f8f;
+  color: var(--ink);
   font-weight: 800;
 }
 
@@ -70,9 +70,9 @@
 }
 
 .subtle {
-  font-size: 13px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   margin-top: 2px;
+  color: var(--muted);
 }
 
 .pickGroups {
@@ -126,9 +126,11 @@
 }
 
 .pickUnavailable {
-  border-color: rgba(255, 213, 120, 0.45);
-  background: rgba(255, 213, 120, 0.1);
-  color: #ffe5ad;
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .picksWrap {
@@ -165,8 +167,8 @@
 .pickRemove {
   appearance: none;
   border: none;
-  background: rgba(0, 0, 0, 0.45);
-  color: #0a0a0a;
+  background: var(--scrim-weak);
+  color: var(--ink);
   width: 16px;
   height: 16px;
   border-radius: 999px;
@@ -181,22 +183,22 @@
 }
 
 .pickRemove:hover {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--scrim);
 }
 
 .pickRemove:focus-visible {
-  outline: 2px solid rgba(0, 0, 0, 0.5);
+  outline: 2px solid var(--scrim-weak);
   outline-offset: 2px;
 }
 
 .empty {
-  opacity: 0.7;
+  color: var(--muted);
 }
 
 .remaining {
   margin-top: 10px;
-  font-size: 13px;
-  opacity: 0.75;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 

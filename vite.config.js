@@ -24,5 +24,9 @@ export default defineConfig(({ mode }) => {
       ...(mode === "lan-https" ? [basicSsl()] : []),
     ],
     base,
+    // Para el modo de prueba (src/utils/testMode.js): entorno del build en Vercel.
+    define: {
+      __VERCEL_ENV__: JSON.stringify(process.env.VERCEL_ENV || ""),
+    },
   };
 });

@@ -21,7 +21,7 @@ const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 const MAP_STYLE = "mapbox://styles/mapbox/streets-v12";
 const MAX_INITIAL_ZOOM = 15;
 const PIN_ZOOM = 16;
-const PIN_COLOR = "#ff3131";
+const PIN_COLOR = "#000000";
 const SAME_POINT_EPSILON = 1e-7;
 
 export default function DeliveryMapboxMapPicker({ visible = true, selectedLocation, onLocationChange }) {

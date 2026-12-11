@@ -68,11 +68,11 @@ describe("DeliveryQuoteCard: forma compacta (sin card gigante)", () => {
     expect(Number(padding[1])).toBeLessThanOrEqual(8);
   });
 
-  it("el precio va destacado (mas grande, en negrita y color de acento) y no se parte", () => {
+  it("el precio va destacado (mas grande, en negrita y tinta negra) y no se parte", () => {
     const body = rule(quoteCardCss, ".price");
     expect(Number(/font-size:\s*(\d+)px/.exec(body)[1])).toBeGreaterThanOrEqual(16);
     expect(body).toMatch(/font-weight:\s*[89]00/);
-    expect(body).toMatch(/color:\s*var\(--y\)/);
+    expect(body).toMatch(/color:\s*var\(--ink\)/);
     expect(body).toMatch(/white-space:\s*nowrap/);
   });
 

@@ -15,26 +15,11 @@ export default function CokeGiftFeature({ onCta }) {
         <div className={styles.visual} aria-hidden="true">
           <img
             className={styles.burger}
-            src={resolvePublicPath("/burgers/bacon.svg")}
+            src={resolvePublicPath("/burgers/bacon.webp")}
             alt=""
             loading="eager"
             decoding="async"
           />
-          <span className={styles.plus}>+</span>
-          <div className={styles.bottles}>
-            <img
-              className={styles.bottle}
-              src={resolvePublicPath("/bebidas/coca-cola-600ml.webp")}
-              alt=""
-              decoding="async"
-            />
-            <img
-              className={`${styles.bottle} ${styles.bottleBack}`}
-              src={resolvePublicPath("/bebidas/coca-cola-zero-600.webp")}
-              alt=""
-              decoding="async"
-            />
-          </div>
         </div>
 
         <div className={styles.info}>

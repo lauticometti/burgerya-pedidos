@@ -1,0 +1,30 @@
+.block {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--muted);
+  text-transform: lowercase;
+}
+
+.block p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+}
+
+.names,
+.from {
+  margin-top: 0.35rem !important;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.from {
+  font-weight: 900;
+}

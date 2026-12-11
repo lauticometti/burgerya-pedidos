@@ -1,7 +1,7 @@
-﻿.backdrop {
+.backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--modal-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,9 +13,9 @@
   width: 100%;
   max-width: 420px;
   max-height: calc(100vh - 120px);
-  background: #0f0f10;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  background: var(--bg);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -30,14 +30,17 @@
 }
 
 .title {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .desc {
-  font-size: 12px;
-  opacity: 0.75;
+  font-size: 0.875rem;
   margin-top: 4px;
+  color: var(--muted);
 }
 
 .list {
@@ -46,7 +49,7 @@
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 198, 42, 0.7) rgba(255, 255, 255, 0.08);
+  scrollbar-color: var(--ink) transparent;
 }
 
 .list::-webkit-scrollbar {
@@ -54,18 +57,20 @@
 }
 
 .list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--soft);
   border-radius: 999px;
 }
 
 .list::-webkit-scrollbar-thumb {
-  background: rgba(255, 198, 42, 0.65);
+  background: var(--ink);
   border-radius: 999px;
-  border: 2px solid #0f0f10;
+  border: 2px solid var(--line);
+  color: var(--on-ink);
 }
 
 .list::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 198, 42, 0.85);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .row {
@@ -74,17 +79,19 @@
   gap: 10px;
   align-items: center;
   position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--soft);
+  border: 1px solid var(--hair-weak);
   border-radius: 12px;
   padding: 10px;
   font-size: 13px;
 }
 
 .rowUnavailable {
-  border-color: rgba(255, 213, 120, 0.45);
-  background: rgba(255, 213, 120, 0.1);
+  border-color: var(--ink);
+  background: var(--soft);
   cursor: help;
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .rowUnavailable::after {
@@ -97,14 +104,13 @@
   pointer-events: none;
   padding: 5px 7px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(12, 12, 12, 0.96);
-  color: #ffe3a0;
+  border: 1px solid var(--hair-strong);
+  background: var(--bg);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  transition:
-    opacity 0.14s ease,
+  transition: opacity 0.14s ease,
     transform 0.14s ease;
   z-index: 1;
 }
@@ -130,12 +136,13 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #ffd77a;
+  color: var(--ink);
 }
 
 .rowPrice {
-  opacity: 0.8;
   font-weight: 700;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .rowQty {
@@ -143,9 +150,9 @@
 }
 
 .rowPriceEach {
-  font-size: 11px;
-  opacity: 0.65;
+  font-size: 0.875rem;
   font-weight: 600;
+  color: var(--muted);
 }
 
 .stepper {
@@ -159,7 +166,7 @@
   height: 28px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: #0b0b0b;
+  background: var(--bg);
   color: inherit;
   font-size: 16px;
   font-weight: 800;
@@ -172,7 +179,7 @@
 }
 
 .stepperBtn:not(:disabled):hover {
-  border-color: var(--y);
+  border-color: var(--ink);
 }
 
 .stepperBtn:disabled {
@@ -192,13 +199,12 @@
   height: 18px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  background: #0b0b0b;
+  background: var(--bg);
   display: inline-grid;
   place-content: center;
   appearance: none;
   cursor: pointer;
-  transition:
-    transform 0.08s ease,
+  transition: transform 0.08s ease,
     border-color 0.12s ease,
     background 0.12s ease;
 }
@@ -210,23 +216,23 @@
   border-radius: 2px;
   background: transparent;
   transform: scale(0.2);
-  transition:
-    transform 0.08s ease,
+  transition: transform 0.08s ease,
     background 0.12s ease;
 }
 
 .checkbox:checked {
-  background: var(--y);
+  background: var(--ink);
   border-color: transparent;
+  color: var(--on-ink);
 }
 
 .checkbox:checked::after {
-  background: #111;
+  background: var(--bg);
   transform: scale(1);
 }
 
 .checkbox:focus-visible {
-  outline: 2px solid rgba(255, 220, 60, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -254,4 +260,8 @@
   justify-self: end;
 }
 
-
+/* Minúscula como el resto de la marca (también en los botones). */
+.card,
+.card button {
+  text-transform: lowercase;
+}

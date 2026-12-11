@@ -4,8 +4,10 @@
 }
 
 .rowUnavailable {
-  border-color: rgba(255, 213, 120, 0.45);
-  background: rgba(255, 213, 120, 0.1);
+  border-color: var(--ink);
+  background: var(--soft);
+  opacity: 0.55;
+  border-style: dashed;
 }
 
 .rowUnavailable::after {
@@ -18,14 +20,13 @@
   pointer-events: none;
   padding: 5px 7px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(12, 12, 12, 0.96);
-  color: #ffe3a0;
+  border: 1px solid var(--hair-strong);
+  background: var(--bg);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  transition:
-    opacity 0.14s ease,
+  transition: opacity 0.14s ease,
     transform 0.14s ease;
   z-index: 1;
 }
@@ -52,7 +53,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #ffd77a;
+  color: var(--ink);
 }
 
 .qty {

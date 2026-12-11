@@ -39,7 +39,12 @@ export function getCartItemsTotal(items) {
 export function getRegaloCartDiscount(items) {
   return items.reduce(
     (sum, it) =>
-      it.meta?.type === "burger" && it.meta?.size !== "triple" ? sum + it.qty * getRegaloDiscount(it.unitPrice) : sum,
+      it.meta?.type === "burger" &&
+      it.meta?.size !== "triple" &&
+      it.meta?.size !== "cuadruple" &&
+      !it.meta?.comboLocked
+        ? sum + it.qty * getRegaloDiscount(it.unitPrice - (it.meta?.combo?.price || 0))
+        : sum,
     0,
   );
 }

@@ -1,599 +1,449 @@
-/* ── Sections ── */
-.section {
-  margin-bottom: 56px;
-  scroll-margin-top: 80px;
+/* Menú — blanco y negro.
+   Títulos gigantes en Inter Black minúscula, filas separadas por líneas
+   negras de 2px, fotos a la derecha con drop-shadow suave. Todo el texto en
+   rem para respetar el tamaño de letra grande del celular (125/150/200%). */
+
+/* ── Barra superior fija ── */
+.stickyTop {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 calc(-1 * var(--page-padding)) 1.5rem;
+  padding: 0.6rem var(--page-padding) 0;
+  background: var(--bg);
 }
 
+.stickyTop > div:first-child {
+  margin-bottom: 0.4rem;
+}
+
+/* ── Secciones ── */
+.section {
+  margin-bottom: 3.5rem;
+  /* Barra fija (altura real medida en Menu.jsx) + 8px de aire. */
+  scroll-margin-top: calc(var(--menu-sticky-h, 7rem) + 8px);
+}
+
+/* La última sección llena al menos una pantalla bajo la barra: así Dips y
+   Bebidas también pueden subir hasta quedar justo debajo de las pestañas. */
 .section:last-of-type {
   margin-bottom: 0;
+  min-height: calc(100svh - var(--menu-sticky-h, 7rem) - 8px);
 }
 
 .sectionHead {
-  margin-bottom: 14px;
-  padding: 0 2px;
+  margin-bottom: 1.25rem;
 }
 
 .sectionTitle {
   margin: 0;
-  font-size: clamp(28px, 7vw, 44px);
+  font-size: clamp(2.6rem, 14vw, 4.5rem);
   font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+
+/* El título principal de la pantalla ("burgers.") va gigante. */
+.section:first-of-type .sectionTitle {
+  font-size: clamp(3rem, 21vw, 7rem);
 }
 
 .sectionTitleSide {
-  font-size: 13px;
-  font-weight: 800;
-  color: #ffc62a;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  display: none;
 }
 
 .sectionSub {
-  margin: 4px 0 0;
-  font-size: 13px;
-  opacity: 0.6;
-  letter-spacing: 0.01em;
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-/* TEMP ARGENTINA MATCH DAY: chip temático junto a títulos de sección. Quitar (o MATCH_DAY_CAMPAIGN=false) para revertir. */
+/* Línea de horario arriba de la recomendada. */
+.openingLine {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* TEMP ARGENTINA MATCH DAY: chip temático (solo si MATCH_DAY_CAMPAIGN). */
 .matchDayBadge {
   display: inline-block;
-  margin-top: 6px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #74C9F5;
-  background: rgba(116, 201, 245, 0.1);
-  border: 1px solid rgba(116, 201, 245, 0.4);
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 3px 9px;
+  padding: 0.15rem 0.6rem;
   line-height: 1.4;
-  white-space: nowrap;
 }
 
-/* TEMP ARGENTINA MATCH DAY: cinta temática entre hero y listado. Quitar (o MATCH_DAY_CAMPAIGN=false) para revertir. */
 .matchDayRibbon {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  margin: 0 0 22px;
-  padding: 8px 12px;
-  border-top: 1px solid rgba(116, 201, 245, 0.3);
-  border-bottom: 1px solid rgba(116, 201, 245, 0.3);
-  color: #74C9F5;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 900;
   text-align: center;
 }
 
 .matchDayRibbonIcon {
   flex-shrink: 0;
-  opacity: 0.85;
 }
 
-/* Promo: Coca gratis con triples */
+/* Promo: Coca de regalo en dobles y triples (ribbon legado). */
 .cokePromoRibbon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  margin: 0 0 22px;
-  padding: 6px 12px;
-  border-top: 1px solid rgba(255, 198, 42, 0.3);
-  border-bottom: 1px solid rgba(255, 198, 42, 0.3);
-  background: rgba(255, 198, 42, 0.04);
+  gap: 0.15rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
   text-align: center;
 }
 
 .cokePromoRibbonTitle {
-  color: #ffc62a;
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  line-height: 1.2;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
 }
 
-.cokePromoRibbonSub {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.75;
-  text-transform: none;
-  letter-spacing: 0.01em;
+.cokePromoRibbonSub,
+.cokePromoRibbonNote {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
   line-height: 1.3;
 }
 
-.cokePromoRibbonNote {
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.6;
-  text-transform: none;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-}
-
-/* ── Featured burger del día ── */
+/* ── Recomendada del día (wrapper) ── */
 .featuredWrap {
-  margin-bottom: 20px;
+  margin-bottom: 3rem;
 }
 
-/* ── Carousel wrapper ── */
+/* ── Listas verticales (antes carruseles) ── */
 .carouselWrap {
   position: relative;
 }
 
-/* Flechas: visibles en todos los breakpoints */
-.arrowBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: rgba(10, 10, 10, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  color: #fff;
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 0.15s ease;
-  padding: 0;
-}
-
-.arrowBtn:disabled {
+/* Flechas y barra de progreso ya no hacen falta. */
+.carouselWrap > button,
+.arrowBtn,
+.section > [aria-hidden="true"] {
   display: none;
 }
 
-.arrowLeft { left: 6px; }
-.arrowRight { right: 6px; }
-
-/* Mobile: tap sube opacidad brevemente */
-.arrowBtn:active {
-  opacity: 0.85;
-}
-
-/* Tablet y desktop */
-@media (min-width: 768px) {
-  .arrowBtn {
-    width: 32px;
-    height: 32px;
-    opacity: 0.72;
-  }
-
-  .arrowLeft { left: 8px; }
-  .arrowRight { right: 8px; }
-
-  .hscroll {
-    cursor: grab;
-  }
-
-  .hscroll:active {
-    cursor: grabbing;
-  }
-}
-
-/* Hover solo en dispositivos que lo soporten */
-@media (hover: hover) {
-  .carouselWrap:hover .arrowBtn:not(:disabled) {
-    opacity: 1;
-  }
-}
-
-/* ── Horizontal scroll row ── */
 .hscroll {
   display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-.hscroll::-webkit-scrollbar {
-  display: none;
+  flex-direction: column;
+  overflow: visible;
 }
 
-/* ── Burger cards — protagonistas ── */
+.hscroll > :last-child {
+  border-bottom: 2px solid var(--line);
+}
+
+/* ── Fila de burger ── */
 .burgerCard {
-  flex: 0 0 78%;
-  scroll-snap-align: start;
-  border-radius: 20px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  grid-template-rows: auto auto auto auto auto auto;
+  column-gap: 0.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 2px solid var(--line);
+  background: none;
+  cursor: pointer;
 }
 
 .burgerCard:focus-visible {
-  outline: 2px solid rgba(232, 200, 74, 0.8);
-  outline-offset: 3px;
-}
-
-.burgerCard:hover:not(.cardUnavailable) {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.07);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .cardUnavailable {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: default;
 }
 
-.badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: #ffcb3e;
-  color: #121212;
-  padding: 5px 10px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.burgerImgWrap {
-  width: 100%;
-  height: clamp(200px, 58vw, 320px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  padding: 0 8px;
-}
-
-.burgerImg {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: transform 0.2s ease;
-}
-
-.burgerCard:hover:not(.cardUnavailable) .burgerImg {
-  transform: scale(1.02);
-}
-
-.burgerImgSmoklahoma {
-  transform: scale(1.22) translateY(4px);
-}
-
-.burgerCard:hover:not(.cardUnavailable) .burgerImgSmoklahoma {
-  transform: scale(1.24) translateY(4px);
-}
-
 .burgerBody {
-  padding: 12px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
+  display: contents;
+}
+
+.badge {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  line-height: 1.3;
+}
+
+/* "recomendada del <día>": píldora negra, bien visible. */
+.recoBadge {
+  /* Ocupa todo el ancho para entrar en una línea. */
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: start;
+  margin: 0 0 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  line-height: 1.2;
+}
+
+.recoBadge ~ .burgerImgWrap {
+  grid-row: 2 / span 3;
 }
 
 .burgerName {
-  margin: 0;
-  font-size: clamp(20px, 5.5vw, 28px);
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  margin: 0 0 0.5rem;
+  /* "smoklahoma" = 6.04em; la columna de texto es ~58% del ancho útil. */
+  font-size: min(8vw, 2.6rem);
   font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-family: "Archivo Black", "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  overflow-wrap: normal;
 }
 
 .burgerNotice {
-  margin-top: -2px;
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0 0 0.4rem;
 }
 
 .burgerDesc {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
   margin: 0;
-  font-size: 12px;
-  opacity: 0.65;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.burgerImgWrap {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.burgerImg {
+  width: 100%;
+  height: auto;
+  max-height: 9rem;
+  object-fit: contain;
+  filter: var(--photo-shadow);
+}
+
+.burgerImgSmoklahoma {
+  transform: scale(1.15);
 }
 
 .burgerPrices {
+  grid-column: 1 / -1;
+  grid-row: 5;
   display: flex;
-  gap: 6px;
   flex-wrap: wrap;
-  margin-top: auto;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.unavailableMsg {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ── Píldoras de tamaño (S / D / T) ── */
+.priceBtnWrap {
+  position: relative;
+  flex: none;
 }
 
 .priceBtn {
-  flex: 1;
-  min-width: 60px;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-height: 44px;
   align-items: center;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: inherit;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
   font: inherit;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-  text-align: center;
 }
 
 .priceBtn:hover:not(:disabled),
 .priceBtn:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
+  background: var(--ink);
+  color: var(--on-ink);
   outline: none;
 }
 
-.priceBtn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
 .priceBtn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .priceBtnLabel {
-  font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.65);
 }
 
 .priceBtnOriginal {
-  font-size: 10px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
   text-decoration: line-through;
-  line-height: 1;
+}
+
+.priceBtn:hover:not(:disabled) .priceBtnOriginal,
+.priceBtn:focus-visible .priceBtnOriginal {
+  color: var(--on-ink);
 }
 
 .priceBtnValue {
-  font-size: 13px;
   font-weight: 900;
-  color: #fff;
-  line-height: 1;
 }
 
-.priceBtnWrap {
-  position: relative;
-  flex: 1;
-}
-
-.cokePromoLabel {
+/* Etiquetas sobre la píldora (coca gratis / -30%). */
+.cokePromoLabel,
+.flash15Tag {
   position: absolute;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 0.2rem);
   left: 0;
-  right: 0;
-  font-size: 10px;
-  font-weight: 700;
-  color: #ffc62a;
-  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
   line-height: 1;
-  letter-spacing: 0;
   white-space: nowrap;
 }
 
-.unavailableMsg {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 800;
-  color: #ffd786;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-/* ── Papas row — compacto ── */
-.hscrollCompact .papasCard,
-.hscrollCompact .papasCardDip {
-  flex: 0 0 64%;
-  max-width: 240px;
-}
-
-.papasCard {
-  scroll-snap-align: start;
-  flex: 0 0 64%;
-  max-width: 240px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.papasCard:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.papasCard:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.papasCardDip {
-  flex: 0 0 52%;
-  max-width: 200px;
-  background: rgba(255, 255, 255, 0.025);
-  border-color: rgba(255, 255, 255, 0.07);
-}
-
-.papasName {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.papasPrice {
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* ── Bebidas — layout horizontal compacto ── */
+/* ── Filas simples: papas, dips, bebidas ── */
+.papasCard,
 .bebidaCard {
-  scroll-snap-align: start;
-  flex: 0 0 64%;
-  max-width: 260px;
-  min-height: 116px;
-  max-height: 134px;
   display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  padding: 12px 0 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.9rem 0;
+  border: 0;
+  border-top: 2px solid var(--line);
+  background: none;
   color: inherit;
   font: inherit;
-  cursor: pointer;
   text-align: left;
-  transition: background 0.15s ease, border-color 0.15s ease;
-  overflow: hidden;
-  position: relative;
+  cursor: pointer;
 }
 
-.bebidaCard:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
+.papasCard:disabled,
 .bebidaCard:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+}
+
+.papasCard:focus-visible,
+.bebidaCard:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .bebidaInfo {
-  flex: 1 1 58%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+  gap: 0.2rem;
   min-width: 0;
-  z-index: 1;
 }
 
-.bebidaName {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: normal;
-  overflow-wrap: break-word;
+.bebidaName,
+.papasName {
+  font-size: clamp(1.4rem, 7vw, 2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
 }
 
-.bebidaPrice {
-  font-size: 12px;
-  font-weight: 600;
-  opacity: 0.6;
+.bebidaName::after,
+.papasName::after {
+  content: ".";
 }
 
-.dipDesc {
-  font-size: 12px;
-  font-weight: 500;
-  opacity: 0.8;
-  line-height: 1.25;
+.bebidaPrice,
+.papasPrice {
+  flex: none;
+  max-width: 45%;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-align: right;
 }
 
+.dipDesc,
 .dipIngredients {
-  font-size: 10px;
-  font-weight: 400;
-  opacity: 0.5;
-  line-height: 1.25;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.3;
 }
 
-.bebidaImgWrap {
-  flex: 0 0 38%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 6px 10px 6px 0;
-}
-
-.bebidaImg {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center right;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
-}
-
-.bebidaLarge {
-  height: 110%;
-}
-
-
-/* ── Desktop: más ancho para burgers ── */
-@media (min-width: 600px) {
-  .burgerCard {
-    flex: 0 0 58%;
-  }
-
-  .hscrollCompact .papasCard,
-  .hscrollCompact .papasCardDip {
-    flex: 0 0 260px;
-  }
-
-  .hscrollSmall .bebidaCard {
-    flex: 0 0 220px;
-  }
-}
-
-@media (min-width: 900px) {
-  .hscroll {
-    gap: 16px;
-  }
-
-  .burgerCard {
-    flex: 0 0 260px;
-  }
-}
-
-/* Campaña regalo: etiqueta, precio habitual tachado y precio promo. */
+/* ── Campaña regalo: etiqueta, precio habitual tachado y precio promo ── */
 .regaloBadge {
-  background: var(--y, #ffc62a);
-  color: #0b0b0b;
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .regaloPriceWrap {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 0.15rem;
 }
 
 .regaloPriceInline {
@@ -602,87 +452,39 @@
 
 .regaloTag {
   display: inline-block;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--y, #ffc62a);
-  color: #0b0b0b;
-  font-size: 10px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.65rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .regaloOriginal {
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
   text-decoration: line-through;
   line-height: 1;
 }
 
 .regaloValue {
-  color: var(--y, #ffc62a) !important;
+  color: inherit !important;
   font-weight: 900;
   opacity: 1 !important;
 }
 
-/* Cierre de la campaña regalo: franja finita, no compite con la recomendada. */
+/* Cierre de la campaña regalo: franja finita. */
 .recapStrip {
-  margin: 0 0 12px;
-  padding: 7px 12px;
-  color: rgba(245, 245, 245, 0.85);
-  font-size: 12px;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.35;
-  text-align: center;
 }
 
 .recapStrip strong {
-  color: #ffc62a;
+  color: var(--ink);
   font-weight: 900;
-  letter-spacing: 0.03em;
-}
-
-/* Coca de regalo en triples: aviso mas visible. */
-.cokePromoRibbon {
-  margin-bottom: 14px;
-  padding: 10px 12px;
-  border: 2px solid #ffc62a;
-  border-radius: 12px;
-  background: rgba(255, 198, 42, 0.1);
-}
-
-.cokePromoRibbonTitle {
-  font-size: 16px;
-  font-weight: 900;
-}
-
-.cokePromoRibbonSub {
-  font-size: 12px;
-  opacity: 0.85;
-}
-
-.cokePromoLabel {
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #ffc62a;
-  color: #0b0b0b;
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.flash15Tag {
-  position: absolute;
-  bottom: calc(100% + 2px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #ffc62a;
-  color: #0b0b0b;
-  font-size: 9px;
-  font-weight: 900;
-  white-space: nowrap;
 }

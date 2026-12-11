@@ -1,62 +1,51 @@
+/* Flash / sold out: franja entre líneas negras, sin tarjeta. */
 .wrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-radius: var(--radius, 14px);
-  background: var(--panel, #111);
-  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
-  margin: 0 auto 14px;
-  padding: 12px 14px;
-  width: min(100%, 620px);
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.5rem;
+  padding: 1rem 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
 }
 
 .text {
-  flex: 1;
   min-width: 0;
 }
 
 .title {
   margin: 0;
-  font-size: 15px;
+  font-size: clamp(1.4rem, 7vw, 2rem);
   font-weight: 900;
-  letter-spacing: -0.01em;
-  color: var(--y, #ffc62a);
-  line-height: 1.15;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .sub {
-  margin: 2px 0 0;
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.65);
-  line-height: 1.2;
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .countdown {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  padding: 6px 10px;
-  min-width: 68px;
+  align-items: flex-end;
 }
 
 .countdownLabel {
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .countdownValue {
-  margin-top: 2px;
-  font-size: 15px;
+  font-size: 1.6rem;
   font-weight: 900;
-  color: var(--text, #f5f5f5);
-  line-height: 1;
+  letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
 }

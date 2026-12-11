@@ -7,6 +7,11 @@ import ProductName from "../../components/ui/ProductName";
 import { getEffectiveNotice } from "../../utils/availability";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { getArgentinaTimeParts } from "../../utils/storeClosedMode";
+import {
+  CUADRUPLE_SIZE,
+  isBurgerSizeUnavailable,
+  getBurgerSizeUnavailableReason,
+} from "../../utils/burgerSizes";
 import styles from "./BurgerDelDia.module.css";
 
 const SIZES = [
@@ -15,9 +20,30 @@ const SIZES = [
   { size: "triple", label: "Triple" },
 ];
 
+// Tamaño protagonista de la recomendada: doble si existe, si no el primero con precio.
+function pickHeroSize(burger) {
+  const hasPrice = (size) => {
+    const info = getBurgerPriceInfo(burger, size);
+    return Boolean(info && info.basePrice);
+  };
+  if (hasPrice("doble")) return "doble";
+  return SIZES.find(({ size }) => hasPrice(size))?.size ?? null;
+}
+
 export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, onAddToCart, unavailable = false, unavailableReason = "" }) {
   if (!burger) return null;
 
+  const heroSize = pickHeroSize(burger);
+  const heroInfo = heroSize ? getBurgerPriceInfo(burger, heroSize) : null;
+  // Cuádruple: venta directa igual que en el listado de burgers.jsx (mismo
+  // criterio: nunca lleva descuento de "recomendada del día" ni otras
+  // promos, por eso no hace falta mostrar precio tachado acá); stock propio,
+  // independiente del de la burger.
+  const cuadrupleInfo = getBurgerPriceInfo(burger, CUADRUPLE_SIZE);
+  const cuadrupleOff = unavailable || isBurgerSizeUnavailable(burger, CUADRUPLE_SIZE);
+  const cuadrupleReason = cuadrupleOff
+    ? (unavailable ? unavailableReason : getBurgerSizeUnavailableReason(burger, CUADRUPLE_SIZE))
+    : "";
   const eyebrowText = eyebrow
     || (weekdayLabel ? `RECOMENDADA DEL ${weekdayLabel}` : "RECOMENDADA DE HOY");
 
@@ -30,7 +56,7 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
       className={`${styles.wrapper} ${unavailable ? styles.wrapperUnavailable : ""}`}
       onClick={onOpen} role="button" tabIndex={0}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onOpen(e); }}
-      aria-label={`Ver ${burger.name}`}>
+    >
 
       {/* TEMP ARGENTINA MATCH DAY: decoración festiva en las esquinas del hero. Quitar este bloque (o MATCH_DAY_CAMPAIGN=false) para revertir. */}
       {MATCH_DAY_CAMPAIGN ? (
@@ -99,17 +125,16 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
       ) : null}
 
       <div className={styles.body}>
-        <div className={styles.imgWrap}>
-          <img
-            src={resolvePublicPath(burger.img)}
-            alt={burger.name}
-            className={styles.img}
-          />
-        </div>
-
         <div className={styles.info}>
           {MATCH_DAY_CAMPAIGN ? null : (
-            <ProductName as="h2" className={styles.name} name={burger.name} />
+            <ProductName
+              as="h2"
+              className={styles.name}
+              name={burger.name}
+              suffix={
+                <span className={styles.nameSize}>{heroSize ? `${heroSize}.` : "."}</span>
+              }
+            />
           )}
           {getEffectiveNotice(burger) ? (
             <BurgerNotice notice={getEffectiveNotice(burger)} />
@@ -118,39 +143,83 @@ export default function BurgerDelDia({ burger, weekdayLabel, eyebrow, onOpen, on
           {isFriendsDay ? (
             <p className={styles.friendsDayNote}>Hoy la excusa es juntarse.</p>
           ) : null}
-          <p className={styles.papas}>+ papas incluidas</p>
+        </div>
 
-          <div className={styles.sizeButtons}>
-            {SIZES.map(({ size, label }) => {
-              const info = getBurgerPriceInfo(burger, size);
-              if (!info || !info.basePrice) return null;
-              const isFeatured = size === "doble";
-              return (
-                <div key={size} className={styles.sizeBtnWrapper}>
-                  {isFeatured && !isFriendsDay
-                    ? <span className={styles.featuredTag}>Elegí esta</span>
-                    : <span className={styles.featuredTagSpacer} aria-hidden="true">&nbsp;</span>
-                  }
+        <div className={styles.imgWrap}>
+          <img
+            src={resolvePublicPath(burger.img)}
+            alt={burger.name}
+            width={900}
+            height={560}
+            fetchPriority="high"
+            className={styles.img}
+          />
+        </div>
+
+        {heroInfo ? (
+          <div className={styles.buy}>
+            <p className={styles.price}>{formatMoney(heroInfo.finalPrice)}</p>
+            <p className={styles.priceNote}>
+              {heroInfo.hasDiscount
+                ? `normal ${formatMoney(heroInfo.basePrice)} · solo hoy`
+                : "con papas incluidas"}
+            </p>
+            <button
+              type="button"
+              className={styles.cta}
+              disabled={unavailable}
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToCart(burger, heroSize);
+              }}
+              aria-label={`pedir ${burger.name} ${heroSize} por ${formatMoney(heroInfo.finalPrice)}`}>
+              pedir {burger.name} {heroSize}
+            </button>
+
+            <div className={styles.sizeButtons}>
+              {SIZES.filter(({ size }) => size !== heroSize).map(({ size, label }) => {
+                const info = getBurgerPriceInfo(burger, size);
+                if (!info || !info.basePrice) return null;
+                return (
                   <button
+                    key={size}
                     type="button"
-                    className={`${styles.sizeBtn} ${isFeatured ? styles.sizeBtnFeatured : ""}`}
+                    className={styles.sizeBtn}
                     disabled={unavailable}
                     onClick={(e) => {
                       e.stopPropagation();
                       onAddToCart(burger, size);
                     }}
-                    aria-label={`Agregar ${burger.name} ${label} por ${formatMoney(info.finalPrice)}`}>
-                    <span className={styles.sizeBtnLabel}>{label}</span>
+                    aria-label={`${label.charAt(0)} ${info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(info.finalPrice)}, agregar ${burger.name} ${label}`}>
+                    <span aria-hidden="true">{label.charAt(0)}</span>
                     {info.hasDiscount ? (
                       <span className={styles.sizeBtnPriceOriginal}>{formatMoney(info.basePrice)}</span>
                     ) : null}
-                    <span className={styles.sizeBtnPrice}>{formatMoney(info.finalPrice)}</span>
+                    <span>{formatMoney(info.finalPrice)}</span>
                   </button>
-                </div>
-              );
-            })}
+                );
+              })}
+              {cuadrupleInfo?.basePrice > 0 ? (
+                <button
+                  type="button"
+                  className={styles.sizeBtn}
+                  disabled={cuadrupleOff}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onAddToCart(burger, CUADRUPLE_SIZE);
+                  }}
+                  aria-label={`C ${
+                    cuadrupleOff ? cuadrupleReason : formatMoney(cuadrupleInfo.finalPrice)
+                  }, agregar ${burger.name} cuádruple`}>
+                  <span aria-hidden="true">C</span>
+                  <span>
+                    {cuadrupleOff ? cuadrupleReason : formatMoney(cuadrupleInfo.finalPrice)}
+                  </span>
+                </button>
+              ) : null}
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </div>
   );

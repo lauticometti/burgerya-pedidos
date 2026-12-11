@@ -93,14 +93,14 @@ export default function Home() {
       <section className={styles.comboHero}>
         <div className={styles.comboImageWrap}>
           <img
-            src="/burgers/bacon.svg"
+            src="/burgers/bacon.webp"
             alt="Bacon doble"
             className={styles.comboImageBack}
             loading="lazy"
             decoding="async"
           />
           <img
-            src="/burgers/lautiboom.svg"
+            src="/burgers/lautiboom.webp"
             alt="Lautiboom doble"
             className={styles.comboImageFront}
             loading="lazy"

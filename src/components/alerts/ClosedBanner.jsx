@@ -1,11 +1,24 @@
 import { useStoreStatus } from "../../utils/storeClosedMode";
 import { ARGENTINA_ACCENT_THEME } from "../../utils/dailyFeaturePromo";
+import { TEST_FORCE_OPEN } from "../../utils/testMode";
 import styles from "./ClosedBanner.module.css";
 
-export default function ClosedBanner() {
+export default function ClosedBanner({ testMode = TEST_FORCE_OPEN }) {
   const { bannerState } = useStoreStatus();
 
-  if (!bannerState) return null;
+  // Aviso del modo de prueba (?abierto=1): TEST_FORCE_OPEN nunca es true en
+  // producción ni en burgerya.com.ar (ver utils/testMode.js).
+  if (testMode) {
+    return (
+      <div className={styles.banner} role="status">
+        <span className={styles.text}>modo de prueba: abierto.</span>
+      </div>
+    );
+  }
+
+  // Un solo mensaje de horario: el banner es solo para local cerrado. Abierto,
+  // la home muestra la línea de OPENING_COPY (constants/openingCopy.js).
+  if (!bannerState || bannerState.type !== "closed") return null;
 
   // Recolorea el banner (rojo/amarillo → celeste) como acento de identidad
   // Argentina, sin depender de si hay campaña de partido activa.

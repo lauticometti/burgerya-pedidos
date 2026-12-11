@@ -29,3 +29,6 @@ dist-ssr
 *.sw?
 .git-credentials
 !.env.os
+
+# Capturas del navegador de pruebas
+.playwright-mcp/

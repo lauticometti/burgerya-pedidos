@@ -6,7 +6,22 @@
       name="description"
       content="Hamburguesas smash en Hurlingham. Costra marcada, pan de papa, papas incluidas. Pedís por web, pagás por WhatsApp. Miércoles a domingos 20-00hs." />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+    <!-- Aplica el tema elegido antes del primer pintado (sin parpadeo).
+         Misma lógica que src/utils/theme.js. -->
+    <script>
+      (function () {
+        try {
+          var t = window.localStorage.getItem("burgerya:tema");
+          if (t !== "dark" && t !== "light") return;
+          document.documentElement.setAttribute("data-theme", t);
+          var color = t === "dark" ? "#0b0b0b" : "#ffffff";
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://burgerya.com.ar/" />
     <meta property="og:site_name" content="Burgerya" />
     <meta property="og:type" content="website" />

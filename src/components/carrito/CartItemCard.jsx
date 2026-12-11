@@ -15,7 +15,6 @@ import { FRIES_UPGRADE_LABELS, hasFriesUpgrade } from "../../utils/friesUpgrade"
 
 export default function CartItemCard({
   item,
-  onChangeNote,
   onOpenModify,
   onDecrease,
   onIncrease,
@@ -78,14 +77,18 @@ export default function CartItemCard({
   const burgerId = item.meta?.burgerId;
   const burger = burgerId ? burgersById[burgerId] : null;
   const burgerSizes = burger ? Object.keys(burger.prices || {}).length : 0;
-  const sizeLabel =
-    item.meta?.size === "doble"
+  // Combo: el nombre ya dice el talle ("COMBO CH D + papas + Coca 600").
+  const sizeLabel = item.meta?.combo
+    ? null
+    : item.meta?.size === "doble"
       ? "doble"
       : item.meta?.size === "triple"
         ? "triple"
         : item.meta?.size === "simple"
           ? "simple"
-          : null;
+          : item.meta?.size === "cuadruple"
+            ? "cuádruple"
+            : null;
   const description = item.meta?.description;
   const removedIngredients = item.removedIngredients || [];
   const showRemoveButton = !locked && !isCokePromo;
@@ -188,21 +191,6 @@ export default function CartItemCard({
                 : FRIES_UPGRADE_LABELS.idle}
             </Button>
           ) : null}
-        </div>
-      ) : null}
-
-      {!isPromo &&
-      !isBurger &&
-      item.meta?.type !== "papas" &&
-      item.meta?.type !== "bebida" ? (
-        <div className={styles.noteEditor}>
-          <TextareaField
-            placeholder="¿Alguna otra aclaración? (opcional)"
-            value={item.note || ""}
-            onChange={(event) => onChangeNote?.(event.target.value)}
-            rows={1}
-            className={styles.noteInput}
-          />
         </div>
       ) : null}
 

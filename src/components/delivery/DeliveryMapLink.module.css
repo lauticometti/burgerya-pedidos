@@ -8,14 +8,12 @@
   width: 100%;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background:
-    linear-gradient(120deg, rgba(255, 198, 42, 0.12), rgba(255, 49, 49, 0.08)),
-    #0f0f0f;
+  background: linear-gradient(120deg, var(--soft), var(--soft)),
+    var(--bg);
   color: inherit;
   text-decoration: none;
-  box-shadow: var(--shadow);
-  transition:
-    transform 120ms ease,
+  box-shadow: none;
+  transition: transform 120ms ease,
     border-color 140ms ease,
     background 140ms ease,
     box-shadow 160ms ease;
@@ -24,10 +22,9 @@
 .card:hover,
 .card:focus-visible {
   transform: translateY(-1px);
-  border-color: rgba(255, 198, 42, 0.65);
-  background:
-    linear-gradient(120deg, rgba(255, 198, 42, 0.16), rgba(255, 49, 49, 0.12)),
-    #121212;
+  border-color: var(--ink);
+  background: linear-gradient(120deg, var(--soft), var(--soft)),
+    var(--bg);
   outline: none;
 }
 
@@ -39,7 +36,7 @@
 }
 
 .kicker {
-  font-size: 11px;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -52,7 +49,7 @@
 }
 
 .caption {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted);
   line-height: 1.35;
 }
@@ -61,8 +58,8 @@
   flex: 0 0 auto;
   padding: 9px 12px;
   border-radius: 999px;
-  background: var(--y);
-  color: #111;
+  background: var(--ink);
+  color: var(--on-ink);
   font-weight: 800;
   font-size: 12px;
   border: 1px solid transparent;
@@ -72,7 +69,7 @@
 .compact {
   margin: 4px 0 12px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--soft);
   border-style: dashed;
   box-shadow: none;
 }

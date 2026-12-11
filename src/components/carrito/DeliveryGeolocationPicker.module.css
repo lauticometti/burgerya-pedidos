@@ -10,10 +10,10 @@
   gap: 8px;
   width: 100%;
   appearance: none;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   background: var(--panel);
   color: var(--text);
-  border-radius: 12px;
+  border-radius: 999px;
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 700;
@@ -28,9 +28,17 @@
 .button:disabled {
   opacity: 0.6;
   cursor: default;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .error {
   font-size: 12px;
-  color: var(--r);
+  color: var(--ink);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.error::before {
+  content: "! ";
 }

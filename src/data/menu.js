@@ -11,10 +11,15 @@ export const burgers = [
     id: "cheese",
     name: "Cheese",
     tier: "BASICA",
-    prices: { simple: 11500, doble: 15500, triple: 19500 },
+    prices: { simple: 11500, doble: 15500, triple: 19500, cuadruple: 23000 },
+    // Cuádruple (4 carnes), botón directo en la fila. Para sacarla de venta:
+    // isAvailable: 0 (queda apagada hasta volver a 1). Para que vuelva sola al
+    // próximo turno, sumar además unavailableSince: "AAAA-MM-DD" (hoy, miércoles
+    // a domingo) y unavailableShift: "noche".
+    sizeStock: { cuadruple: { isAvailable: 1, unavailableReason: "sin stock" } },
     desc: "Pan de papa, carne smash, cheddar",
     removableIngredients: [{ id: "cheddar", label: "Cheddar" }],
-    img: "/burgers/cheese.svg",
+    img: "/burgers/cheese.webp",
     isAvailable: 1,
   },
 
@@ -25,15 +30,15 @@ export const burgers = [
     tier: "PREMIUM",
     prices: { simple: 12500, doble: 16500, triple: 20500 },
     desc: "Cebolla caramelizada · Salsa especial",
-    notice: "Sin ceb. caramelizada",
-    noticeSince: "2026-11-13",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
     noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
       { id: "mil_islas", label: "Salsa Mil Islas" },
       { id: "caramelized_onion", label: "Cebolla caramelizada" },
     ],
-    img: "/burgers/lautiboom.svg",
+    img: "/burgers/lautiboom.webp",
     isAvailable: 1,
   },
   {
@@ -42,8 +47,8 @@ export const burgers = [
     tier: "PREMIUM",
     prices: { simple: 12500, doble: 16500, triple: 20500 },
     desc: "Lechuga · Tomate · Cebolla · Pepinos · Salsa especial",
-    notice: "Sin pepinos",
-    noticeSince: "2026-11-12",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
     noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
@@ -53,7 +58,7 @@ export const burgers = [
       { id: "onion", label: "Cebolla" },
       { id: "mil_islas", label: "Salsa Mil Islas" },
     ],
-    img: "/burgers/american.svg",
+    img: "/burgers/american.webp",
     isAvailable: 1,
   },
   {
@@ -66,7 +71,7 @@ export const burgers = [
       { id: "cheddar", label: "Cheddar" },
       { id: "bacon", label: "Bacon" },
     ],
-    img: "/burgers/bacon.svg",
+    img: "/burgers/bacon.webp",
     isAvailable: 1,
   },
 
@@ -77,9 +82,6 @@ export const burgers = [
     tier: "DELUXE",
     prices: { simple: 13000, doble: 17000, triple: 21000 },
     desc: "Bacon · Cebolla caramelizada · Tomate · Salsa barbacoa",
-    notice: "Sin ceb. caramelizada",
-    noticeSince: "2026-11-13",
-    noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
       { id: "bacon", label: "Bacon" },
@@ -87,7 +89,7 @@ export const burgers = [
       { id: "tomato", label: "Tomate" },
       { id: "caramelized_onion", label: "Cebolla caramelizada" },
     ],
-    img: "/burgers/bbqueen.svg",
+    img: "/burgers/bbqueen.webp",
     isAvailable: 1,
   },
   {
@@ -96,13 +98,16 @@ export const burgers = [
     tier: "DELUXE",
     prices: { simple: 13000, doble: 17000, triple: 21000 },
     desc: "Carne con cebolla ultrafina · Bacon · Salsa especial",
+    notice: "Sin salsa Mil Islas",
+    noticeSince: "2026-12-09",
+    noticeShift: "noche",
     removableIngredients: [
       { id: "cheddar", label: "Cheddar" },
       { id: "onion", label: "Cebolla" },
       { id: "mil_islas", label: "Salsa Mil Islas" },
       { id: "bacon", label: "Bacon" },
     ],
-    img: "/burgers/smoklahoma.svg",
+    img: "/burgers/smoklahoma.webp",
     isAvailable: 1,
   },
 ];
@@ -148,10 +153,7 @@ export const extras = [
     id: "cebolla_caram",
     name: "Cebolla caramelizada",
     price: 500,
-    isAvailable: 0,
-    unavailableReason: "Sin stock",
-    unavailableSince: "2026-11-13",
-    unavailableShift: "noche",
+    isAvailable: 1,
   },
   {
     id: "pepinos",
@@ -165,7 +167,15 @@ export const extras = [
   { id: "lechuga", name: "Lechuga", price: 500, isAvailable: 1 },
   { id: "tomate", name: "Tomate", price: 500, isAvailable: 1 },
   { id: "cebolla", name: "Cebolla", price: 500, isAvailable: 1 },
-  { id: "salsa_mil_islas", name: "Mil Islas", price: 500, isAvailable: 1 },
+  {
+    id: "salsa_mil_islas",
+    name: "Mil Islas",
+    price: 500,
+    isAvailable: 0,
+    unavailableReason: "Sin stock",
+    unavailableSince: "2026-12-09",
+    unavailableShift: "noche",
+  },
   { id: "salsa_bbq", name: "Barbacoa", price: 500, isAvailable: 1 },
 ];
 
@@ -181,7 +191,7 @@ export const papas = [
     name: "Porción grande sola",
     price: 9000,
     isAvailable: 1,
-    img: "/papas/papas-grandes.png",
+    img: "/papas/papas-grandes.webp",
   },
 ];
 
@@ -191,7 +201,7 @@ export const dips = [
     name: "Dip de salsa secreta",
     ingredients: "Mayonesa, ketchup, mostaza y algo más.",
     price: 1000,
-    img: "/dips/dip-salsa-secreta.svg",
+    img: "/dips/dip-salsa-secreta.webp",
     isAvailable: 0,
     unavailableReason: "Vuelve mañana",
     unavailableSince: "2026-11-05",
@@ -199,13 +209,38 @@ export const dips = [
   },
 ];
 
+// Orden de este array = orden en que se sugieren (listado del menú Y el
+// bloque "agregá una bebida." del carrito, que muestra las primeras
+// CART_DRINKS_PREVIEW a la venta, ver CartDrinksBlock.jsx). Reordenado
+// 10/12/2026 según margen real por unidad, con el costo de la factura PPP
+// Mayorista (0007-00899 y 0007-00906, 03 y 04/12/2026, neto del 10% efectivo
+// mayorista, sin IVA porque somos Responsable Inscripto y se recupera):
+// Smart Water 591 $1.622 margen (65%) > Coca 600 $1.488 (59,5%, único costo
+// confirmado entre las Coca; la Zero no tiene línea propia en la factura,
+// se asume igual pero no está confirmado) > Sprite/Aquarius 600 $1.459
+// (58,3%, empatadas entre sí — Sprite elegida primera de las tres sin motivo
+// de margen, podés rotar el orden entre ellas sin perder plata).
 export const bebidas = [
+  {
+    id: "smart_water_591",
+    name: "Smart Water 591ml",
+    orderName: "Smart Water 591",
+    price: 2500,
+    isAvailable: 1,
+  },
   {
     id: "coca_600",
     name: "Coca Cola 600ml",
     price: 2500,
     isAvailable: 1,
     img: "/bebidas/coca-cola-600ml.webp",
+  },
+  {
+    id: "sprite_600",
+    name: "Sprite 600ml",
+    orderName: "Sprite 600",
+    price: 2500,
+    isAvailable: 1,
   },
   {
     id: "coca_zero_600",
@@ -220,7 +255,10 @@ export const bebidas = [
     name: "Coca Cola 1.75L",
     orderName: "Coca 1.75",
     price: 4500,
-    isAvailable: 1,
+    isAvailable: 0,
+    unavailableReason: "Sin stock",
+    unavailableSince: "2026-12-08",
+    unavailableShift: "noche",
     img: "/bebidas/coca-cola-175l.webp",
   },
   {
@@ -231,6 +269,65 @@ export const bebidas = [
     isAvailable: 1,
     img: "/bebidas/coca-cola-zero-175l.webp",
   },
+  {
+    id: "aquarius_pera_600",
+    name: "Aquarius Pera 600ml",
+    orderName: "Aquarius Pera 600",
+    price: 2500,
+    isAvailable: 1,
+  },
+  // Próximamente (pedidas al proveedor). Se ven en el menú en gris, sin botón
+  // de agregar, y no se pueden enviar. Para activar una: borrar su línea
+  // "comingSoon: true".
+  {
+    id: "sprite_175",
+    name: "Sprite 1.75L",
+    orderName: "Sprite 1.75",
+    price: 4500, // mismo precio que la Coca 1.75L
+    comingSoon: true,
+  },
+  {
+    id: "aquarius_pera_225",
+    name: "Aquarius Pera 2.25L",
+    orderName: "Aquarius Pera 2.25",
+    price: 4500,
+    comingSoon: true,
+  },
+  {
+    id: "aquarius_manzana_600",
+    name: "Aquarius Manzana 600ml",
+    orderName: "Aquarius Manzana 600",
+    price: 2500,
+    isAvailable: 1,
+  },
+  {
+    id: "aquarius_manzana_225",
+    name: "Aquarius Manzana 2.25L",
+    orderName: "Aquarius Manzana 2.25",
+    price: 4500,
+    isAvailable: 1,
+  },
 ];
 
 export const cervezas = [];
+
+// COMBOS: burger doble (ya viene con papas chicas) + 1 bebida.
+// Precio = precio de la doble ese día (con la recomendada si corresponde)
+// + drinkPrice. No hay precios de combo escritos a mano. El stock de cada
+// bebida se toma de su entrada en "bebidas" (arriba).
+export const combos = {
+  size: "doble",
+  drinkPrice: 1500,
+  // Tarjetas fijas, además de la recomendada del día.
+  burgerIds: ["cheese", "bacon"],
+  // Nombre corto en carrito/WhatsApp/comanda; sin entrada, sale el nombre.
+  burgerCodes: { cheese: "CH" },
+  drinks: [
+    { id: "coca_600", label: "Coca 600", img: "/bebidas/coca-cola-600ml.webp" },
+    { id: "coca_zero_600", label: "Coca Zero 600", img: "/bebidas/coca-cola-zero-600.webp" },
+    { id: "sprite_600", label: "Sprite 600", img: "/bebidas/sprite-600ml.webp" },
+    { id: "aquarius_pera_600", label: "Aquarius Pera 600", img: "/bebidas/aquarius-pera-600ml.webp" },
+    { id: "aquarius_manzana_600", label: "Aquarius Manzana 600", img: "/bebidas/aquarius-manzana-600ml.webp" },
+    { id: "smart_water_591", label: "Smartwater 591", img: "/bebidas/smartwater-591ml.webp" },
+  ],
+};

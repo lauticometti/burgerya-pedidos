@@ -12,16 +12,16 @@ export const ARGENTINA_ACCENT_THEME = false;
 // acá (ej: "bacon") y la fecha en DAILY_FEATURE_OVERRIDE_DATE. Se aplica
 // SOLO ese día: a partir de las 00hs del día siguiente se ignora solo y
 // vuelve el mapping automático de siempre. null = sin override.
-// ACTIVO 2026-10-25: sin cebolla caramelizada (ver menu.js), que es el
-// ingrediente que distingue a Lautiboom. Hoy domingo se recomienda Bacon en
-// su lugar; el mapping normal (Lautiboom los domingos) sigue intacto para la
-// semana que viene.
-export const DAILY_FEATURE_OVERRIDE_ID = "bacon";
-export const DAILY_FEATURE_OVERRIDE_DATE = "2026-10-25";
+// ACTIVO 2026-12-08 (martes): hoy la recomendada es Cheese en vez de
+// Smoklahoma (mapping normal de los martes). Precios promo: reutiliza
+// PRICES_CHEESE vía findPricesForBurgerId (ya está en el mapping de los
+// lunes). El mapping normal del martes (Smoklahoma) vuelve solo mañana.
+export const DAILY_FEATURE_OVERRIDE_ID = "cheese";
+export const DAILY_FEATURE_OVERRIDE_DATE = "2026-12-08";
 
 // Texto del eyebrow cuando usás override manual. null = muestra "RECOMENDADA DEL <DÍA>" normal.
 // Mismo motivo que el cartel de la tele: avisa por qué cambió antes de mostrar la nueva burger.
-export const DAILY_FEATURE_OVERRIDE_LABEL = "SE ACABÓ LA CEBOLLA · RECOMENDADA DEL DOMINGO";
+export const DAILY_FEATURE_OVERRIDE_LABEL = null;
 
 // Día del Amigo: fecha puntual con label especial en vez de DAILY_FEATURE_OVERRIDE_LABEL.
 const FRIENDS_DAY_DATE_KEY = "2026-07-20";

@@ -1,8 +1,13 @@
+/* Carrito y checkout — blanco y negro.
+   Título gigante, filas separadas por líneas negras de 2px, controles −/+ en
+   círculos con borde, total grande y botón negro. Solo presentación. */
+
+/* ── Pasos ── */
 .steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
   align-items: stretch;
 }
 
@@ -10,434 +15,404 @@
   width: 100%;
 }
 
+/* No elegido: borde 2px y fondo blanco. Elegido: fondo negro y texto blanco. */
 .stepButton {
   min-width: 0;
-  min-height: 36px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  white-space: normal;
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-  font-weight: 500 !important;
+  min-height: 44px;
+  padding: 0.4rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+  background: var(--bg) !important;
+  border: 2px solid var(--ink) !important;
+  color: var(--ink) !important;
+  font-weight: 900 !important;
 }
 
 .stepButtonActive {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: rgba(255, 255, 255, 0.92) !important;
-  font-weight: 600 !important;
-  box-shadow: inset 0 -1px 0 rgba(255, 198, 42, 0.28) !important;
+  background: var(--ink) !important;
+  color: var(--on-ink) !important;
+  border-color: var(--ink) !important;
 }
 
-@media (max-width: 420px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .stepButton {
-    min-height: 36px;
-    padding: 6px;
-    font-size: 11px;
-    letter-spacing: -0.02em;
-  }
+.stepButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
+
+/* ── Lista ── */
 .items {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 0;
+}
+
+.group {
+  display: block;
+}
+
+.group {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  color: var(--muted);
+}
+
+.groupItems {
+  display: block;
+}
+
+/* Sin línea negra entre ítems: a lo sumo una gris de 1px. */
+.groupItems > div {
+  border-top: 0;
+  padding: 0.9rem 0;
+}
+
+.groupItems > div + div {
+  border-top: 1px solid var(--hair);
 }
 
 .addRow {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  gap: 16px;
-  margin-top: 12px;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .addLeft {
-  flex: 0 0 auto;
+  display: flex;
 }
 
 .addRight {
   display: flex;
-  gap: 8px;
-  align-items: center;
-  flex: 0 0 auto;
+  flex: 1 1 14rem;
+  gap: 0.5rem;
+  align-items: stretch;
+  min-width: 0;
 }
 
-.drinkCta {
-  height: 36px;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
+.drinkCta,
+.couponApply {
+  white-space: nowrap;
 }
 
 .cokeButton {
-  background: #e0192d;
-  border-color: #b81626;
-  color: #fff;
-  font-weight: 800;
-  font-size: 13.3px;
-  letter-spacing: 0.2px;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+  font-weight: 900;
 }
 
-.group {
-  display: grid;
-  gap: 10px;
-}
-
-.groupTitle {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.65;
-  margin-left: 2px;
-}
-
-.groupItems {
-  display: grid;
-  gap: 10px;
-}
-
+/* ── Totales ── */
 .stickyRight {
   display: grid;
-  gap: 6px;
-  justify-items: start;
+  justify-items: end;
+  gap: 0.25rem;
 }
 
 .stickyHint {
-  font-size: 12px;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
 }
 
-.missing {
-  font-size: 12px;
-  opacity: 0.7;
+.sendInfo .stickyHint {
+  text-align: left;
 }
 
 .sendInfo {
   display: grid;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
 }
 
-/* Upsell card */
+/* Validación: negrita + "!" (no depende del color). */
+.missing {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.missing::before {
+  content: "! ";
+}
+
 .upsellCard {
-  margin: 12px 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  display: grid;
-  gap: 8px;
+  margin: 0 0 1.25rem;
+}
+
+.upsellTitle {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .upsellRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
 }
 
 .upsellButton {
-  border: 1px solid rgba(255, 198, 42, 0.4);
-  background: rgba(255, 198, 42, 0.1);
-  color: #fff;
-  font-weight: 800;
-  padding: 10px 14px;
-  border-radius: 14px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
 }
 
 .upsellLink {
-  border: 1px solid #ffc62a;
-  background: transparent;
-  color: #ffc62a;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 7px 12px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition:
-    background 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.upsellLink:hover {
-  background: rgba(255, 198, 42, 0.12);
-  border-color: #ffc62a;
-}
-
-.upsellLink:focus-visible {
-  outline: 2px solid rgba(255, 198, 42, 0.5);
-  outline-offset: 2px;
-}
-
+/* ── Cupón ── */
 .couponBlock {
   display: grid;
-  gap: 8px;
-  margin-top: 10px;
-  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 .couponRow {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 16px;
-  align-items: center;
-  justify-content: flex-start;
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
 }
 
 .couponHint {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .couponInput {
-  height: 36px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.75);
-  min-width: 200px;
-  font-size: 13px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
 }
 
 .couponInput::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--muted);
 }
 
 .couponInput:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.25);
-  outline-offset: 1px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .couponButton {
-  border-radius: 12px;
   height: 44px;
   width: 100%;
 }
 
-.couponApply {
-  min-width: 80px;
-  max-width: 120px;
-  height: 36px;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .couponActions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-  justify-content: flex-start;
+  gap: 0.5rem;
 }
 
 .couponStatus {
-  font-size: 12px;
-  opacity: 0.8;
-  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .couponError {
-  font-size: 12px;
-  color: #ff6b6b;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
   grid-column: 1 / -1;
 }
 
+.couponError::before {
+  content: "! ";
+}
+
 .couponStatusLine {
-  margin-top: 6px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-end;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .couponStatusRemove {
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 900;
   text-decoration: underline;
   cursor: pointer;
-  padding: 0;
-  font-family: inherit;
-}
-
-.couponStatusRemove:hover {
-  color: rgba(255, 255, 255, 0.85);
 }
 
 .couponAppliedBlock {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 198, 42, 0.35);
-  background: rgba(255, 198, 42, 0.06);
   display: grid;
-  gap: 4px;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0 0;
+  border-top: 2px solid var(--line);
 }
 
 .couponAppliedHeader {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #ffc62a;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .couponAppliedCode {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .couponAppliedBenefit {
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
 
 .couponAppliedDiscount {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .couponAppliedRemove {
   justify-self: start;
-  margin-top: 4px;
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
-  text-decoration: underline;
+  margin-top: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
   cursor: pointer;
-  padding: 0;
-  font-family: inherit;
 }
 
-.couponAppliedRemove:hover {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* Resumen Subtotal / Descuento / Envío / Total: bloque propio con aire, para
-   que no quede pegado a la tarjeta de pago. Etiquetas pueden hacer wrap; los
-   montos nunca se cortan. */
+/* ── Desglose y total grande ── */
 .totalBreakdown {
-  margin: 12px 0;
-  padding: 12px 14px;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line);
   display: grid;
-  gap: 6px;
-  font-size: 14px;
-  line-height: 1.3;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  gap: 0.35rem;
 }
 
 .totalBreakdownRow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
-  opacity: 0.85;
-}
-
-.totalBreakdownRow > span:first-child {
-  min-width: 0;
-  overflow-wrap: break-word;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .totalBreakdownRow > span:last-child {
-  flex: none;
+  font-weight: 900;
+  color: var(--ink);
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .totalBreakdownFinal {
-  margin-top: 2px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 16px;
-  font-weight: 800;
-  opacity: 1;
+  margin-top: 0.5rem;
+  align-items: baseline;
 }
 
-@media (max-width: 420px) {
-  .addRow {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .addLeft,
-  .addRight {
-    flex: 1 1 auto;
-    width: 100%;
-  }
-
-  .addRight {
-    min-width: 0;
-  }
-
-  .drinkCta,
-  .couponApply {
-    width: 100%;
-    max-width: none;
-  }
-
-  .couponInput {
-    min-width: 0;
-    flex: 1 1 auto;
-    width: 100%;
-  }
-
-  .stickyRight {
-    width: 100%;
-    min-width: 0;
-    justify-items: end;
-  }
-
-  .stickyRight > * {
-    width: auto;
-    max-width: 100%;
-  }
-
-  .stickyHint {
-    max-width: 100%;
-    text-align: right;
-    white-space: normal;
-    overflow-wrap: break-word;
-  }
+.totalBreakdownFinal > span:first-child {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-/* Campaña regalo: aviso debajo del selector de horario. */
+.totalBreakdownFinal > span:last-child {
+  font-size: clamp(2.4rem, 13vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ── Aviso de horario (campaña regalo) ── */
 .regaloScheduleNotice {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 198, 42, 0.12);
-  border: 1px solid rgba(255, 198, 42, 0.45);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.35;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .regaloScheduleNoticeWarn {
-  background: rgba(255, 49, 49, 0.16);
-  border-color: rgba(255, 49, 49, 0.5);
+  font-weight: 800;
+}
+
+.regaloScheduleNoticeWarn::before {
+  content: "! ";
+}
+
+.undoBar {
+  margin-bottom: 0.5rem;
+}
+
+.undoText {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.undoButton {
+  min-height: 40px;
+}
+
+/* ── Aclaraciones del pedido ── */
+.notesBlock {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line);
+}
+
+.notesTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ── Todo el carrito y checkout en minúscula (no toca lo que se escribe) ── */
+.lower,
+.lower button,
+.lower select,
+.lower input::placeholder,
+.lower textarea::placeholder {
+  text-transform: lowercase;
+}
+
+.lower input,
+.lower textarea {
+  text-transform: none;
 }

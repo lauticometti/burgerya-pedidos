@@ -1,7 +1,8 @@
-﻿.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px;
+/* Sin tarjeta: bloque separado por línea negra de 2px. */
+.card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--line);
+  border-radius: 0;
+  padding: 1rem 0;
 }
-

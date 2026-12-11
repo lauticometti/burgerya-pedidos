@@ -1,131 +1,77 @@
+/* Modal de Coca de regalo: mismo criterio que "Personalizar burger". */
 .varietiesList {
   display: grid;
-  gap: 10px;
+  gap: 0.5rem;
   overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 198, 42, 0.7) rgba(255, 255, 255, 0.08);
 }
 
-.varietiesList::-webkit-scrollbar {
-  width: 8px;
-}
-
-.varietiesList::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
-}
-
-.varietiesList::-webkit-scrollbar-thumb {
-  background: rgba(255, 198, 42, 0.65);
-  border-radius: 999px;
-  border: 2px solid #0f0f10;
-}
-
-.varietiesList::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 198, 42, 0.85);
-}
-
+/* No elegida: borde 2px y fondo blanco. Elegida: negro con texto blanco. */
 .varietyOption {
-  display: grid;
-  grid-template-columns: 80px 1fr auto;
-  gap: 12px;
+  display: flex;
   align-items: center;
-  position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 14px;
-  cursor: pointer;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease,
-    transform 0.08s ease;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
   text-align: left;
-  appearance: none;
-  font-family: inherit;
-  color: inherit;
-}
-
-.varietyOption:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 198, 42, 0.3);
+  cursor: pointer;
 }
 
 .varietyOption:focus-visible {
-  outline: 2px solid rgba(255, 220, 60, 0.5);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 .varietyOptionSelected {
-  background: rgba(255, 198, 42, 0.15);
-  border-color: rgba(255, 198, 42, 0.5);
-}
-
-.varietyOptionSelected:hover {
-  background: rgba(255, 198, 42, 0.2);
-  border-color: rgba(255, 198, 42, 0.6);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .varietyOptionDisabled {
-  opacity: 0.55;
+  opacity: 0.45;
+  border-style: dashed;
   cursor: not-allowed;
-  background: rgba(255, 213, 120, 0.08);
-  border-color: rgba(255, 213, 120, 0.25);
-}
-
-.varietyOptionDisabled:hover {
-  background: rgba(255, 213, 120, 0.08);
-  border-color: rgba(255, 213, 120, 0.25);
-}
-
-.varietyImg {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.varietyImg img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
 }
 
 .varietyInfo {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
   min-width: 0;
 }
 
 .varietyName {
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 1.2;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
 }
 
 .varietyAgotada {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: #ffd77a;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: lowercase;
 }
 
 .varietyCheckmark {
-  color: rgba(255, 198, 42, 0.8);
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
+  flex: none;
 }
 
 .expiredFooter {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.confirm {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 56px;
 }

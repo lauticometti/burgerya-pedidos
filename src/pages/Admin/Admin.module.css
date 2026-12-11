@@ -14,14 +14,16 @@
 }
 
 .label {
-  font-size: 12px;
-  opacity: 0.8;
+  font-size: 0.875rem;
   font-weight: 700;
+  color: var(--muted);
 }
 
 .error {
-  color: #ff8a8a;
+  color: var(--ink);
   font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .header {
@@ -45,9 +47,9 @@
 .select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  border: 1px solid var(--hair-weak);
+  background: var(--soft);
+  color: var(--ink);
 }
 
 .table {
@@ -58,8 +60,8 @@
 .tableHead {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 0.7fr 0.7fr 0.9fr 0.8fr 1fr;
-  font-size: 12px;
-  opacity: 0.7;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .row {
@@ -67,8 +69,8 @@
   grid-template-columns: 1.4fr 1fr 1fr 0.7fr 0.7fr 0.9fr 0.8fr 1fr;
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--hair-weak);
+  background: var(--soft);
   gap: 6px;
   align-items: center;
 }
@@ -86,4 +88,8 @@
 .state {
   font-size: 12px;
   font-weight: 700;
+}
+
+.error::before {
+  content: "! ";
 }

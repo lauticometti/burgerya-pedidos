@@ -1,3 +1,7 @@
+import { safeStorage } from "./safeStorage";
+
+const storage = safeStorage();
+
 function getTodayKey() {
   const now = new Date();
   const yyyy = now.getFullYear();
@@ -7,11 +11,11 @@ function getTodayKey() {
 }
 
 export function getNextOrderId() {
-  if (typeof window === "undefined" || !window.localStorage) return "1";
+  if (typeof window === "undefined") return "1";
   const key = getTodayKey();
-  const raw = window.localStorage.getItem(key);
+  const raw = storage.getItem(key);
   const current = Number.parseInt(raw || "0", 10);
   const next = Number.isNaN(current) ? 1 : current + 1;
-  window.localStorage.setItem(key, String(next));
+  storage.setItem(key, String(next));
   return String(next);
 }

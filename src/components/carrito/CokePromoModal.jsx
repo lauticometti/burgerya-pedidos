@@ -2,12 +2,10 @@ import React from "react";
 import Button from "../ui/Button";
 import CloseButton from "../ui/CloseButton";
 import useEscapeToClose from "../../hooks/useEscapeToClose";
-import { resolvePublicPath } from "../../utils/assetPath";
 import {
   COKE_PROMO_VARIETIES,
   hasCokePromoVarietyStock,
 } from "../../utils/cokePromo";
-import { bebidas } from "../../data/menu";
 import styles from "./CokePromoModal.module.css";
 import baseStyles from "../ItemExtrasModal.module.css";
 
@@ -26,20 +24,11 @@ export default function CokePromoModal({
 }) {
   useEscapeToClose(open, onClose);
 
-  const bebidasById = React.useMemo(() => {
-    const idx = {};
-    for (const bebida of bebidas) {
-      idx[bebida.id] = bebida;
-    }
-    return idx;
-  }, []);
-
   if (!open) return null;
 
   const varieties = Object.keys(COKE_PROMO_VARIETIES).map((varietyId) => ({
     varietyId,
     ...COKE_PROMO_VARIETIES[varietyId],
-    bebida: bebidasById[varietyId],
     hasStock: hasCokePromoVarietyStock(varietyId),
   }));
 
@@ -98,7 +87,7 @@ export default function CokePromoModal({
         </div>
 
         <div className={styles.varietiesList}>
-          {varieties.map(({ varietyId, name, hasStock, bebida }) => {
+          {varieties.map(({ varietyId, name, hasStock }) => {
             const isSelected = selectedVariety === varietyId;
             const isDisabled = !hasStock;
 
@@ -115,15 +104,6 @@ export default function CokePromoModal({
                 }}
                 aria-pressed={isSelected}
                 aria-disabled={isDisabled}>
-                {bebida?.img ? (
-                  <div className={styles.varietyImg}>
-                    <img
-                      src={resolvePublicPath(bebida.img)}
-                      alt={name}
-                      loading="lazy"
-                    />
-                  </div>
-                ) : null}
                 <div className={styles.varietyInfo}>
                   <div className={styles.varietyName}>{name}</div>
                   {isDisabled ? (
@@ -152,6 +132,7 @@ export default function CokePromoModal({
 
         <div className={baseStyles.footer}>
           <Button
+            className={styles.confirm}
             variant="primary"
             type="button"
             onClick={onConfirm}
