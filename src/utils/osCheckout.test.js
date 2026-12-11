@@ -104,3 +104,36 @@ describe("total confirmado por el OS", () => {
     expect(confirmedTotalView({ totalPesos: null }, 17000, { isDelivery: true }).kind).toBe("no-zone");
   });
 });
+
+describe("cupones del OS", () => {
+  it("el cupón va en el pedido solo si se aplicó", () => {
+    const form = { deliveryMode: "Retiro", name: "Ana", pay: "Transferencia" };
+    expect(buildOsPayload({ idempotencyKey: "k", form, phone: "1", consent: true, lines: [], grandTotal: 1, couponCode: "BURGER10" }).couponCode).toBe("BURGER10");
+    expect("couponCode" in buildOsPayload({ idempotencyKey: "k", form, phone: "1", consent: true, lines: [], grandTotal: 1 })).toBe(false);
+  });
+
+  it("un total con descuento de cupón no se marca como cambio de precios", async () => {
+    const { confirmedTotalView } = await import("./osCheckout");
+    expect(confirmedTotalView({ totalPesos: 15300, discountPesos: 1700 }, 17000)).toEqual({ kind: "ok", total: 15300, changed: false });
+  });
+});
+
+describe("WhatsApp solo si el OS se cae", () => {
+  const reply = (status, body) => async () => ({ ok: status < 400, status, json: async () => body });
+
+  it("red caída, 5xx o INTERNAL → outage (se ofrece WhatsApp)", async () => {
+    const { callOs } = await import("./osCheckout");
+    await expect(callOs("x", {}, "falló", async () => { throw new TypeError("network"); })).rejects.toMatchObject({ outage: true, message: "falló" });
+    await expect(callOs("x", {}, "falló", reply(500, { error: { status: "INTERNAL", message: "boom" } }))).rejects.toMatchObject({ outage: true, message: "falló" });
+    await expect(callOs("x", {}, "falló", reply(502, null))).rejects.toMatchObject({ outage: true });
+  });
+
+  it("el OS contestó que algo no vale → se muestra el motivo, sin WhatsApp", async () => {
+    const { callOs } = await import("./osCheckout");
+    const stock = reply(400, { error: { status: "INVALID_ARGUMENT", message: "Cheese cuádruple: no disponible por hoy." } });
+    await expect(callOs("x", {}, "falló", stock)).rejects.toMatchObject({ outage: false, message: "Cheese cuádruple: no disponible por hoy." });
+    const closed = reply(400, { error: { status: "FAILED_PRECONDITION", message: "Estamos cerrados." } });
+    await expect(callOs("x", {}, "falló", closed)).rejects.toMatchObject({ outage: false });
+    await expect(callOs("x", {}, "falló", reply(200, { result: { ok: 1 } }))).resolves.toEqual({ ok: 1 });
+  });
+});

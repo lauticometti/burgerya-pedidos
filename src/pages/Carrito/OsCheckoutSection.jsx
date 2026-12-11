@@ -18,34 +18,44 @@ import styles from "./OsCheckoutSection.module.css";
 // Solo se muestra con VITE_OS_FUNCTIONS_URL y VITE_OS_TRACKING_ORIGIN (checkout contra Burger Ya OS).
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
-// El botón de WhatsApp sigue debajo como contingencia.
+// El botón "Confirmar pedido" está en la barra de abajo (Carrito.jsx llama a `submit` por la ref).
+// WhatsApp aparece SOLO como último recurso: promo que el OS no maneja, o el OS caído (`fallback`).
 
-export default function OsCheckoutSection({ form, items, totals, hasPromo, canSend, isClosed }) {
+const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
+  { form, items, totals, hasPromo, canSend, isClosed, onState },
+  ref,
+) {
   const [phone, setPhone] = React.useState("");
   const [consent, setConsent] = React.useState(true);
   const [paysWith, setPaysWith] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState(null);
+  const [outage, setOutage] = React.useState(false);
+  const [couponInput, setCouponInput] = React.useState("");
+  const [couponCode, setCouponCode] = React.useState("");
 
   const { lines, unsupported } = React.useMemo(() => cartToOsLines(items), [items]);
   const [quote, setQuote] = React.useState(null);
-  const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false });
-  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng]);
+  const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false, message: null });
+  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode]);
+  const reason = hasPromo ? "tu pedido tiene una promo de la web" : unsupported;
   React.useEffect(() => {
-    if (unsupported || hasPromo) return undefined;
+    if (reason) return undefined;
     let alive = true;
-    setQuoteState({ loading: true, failed: false });
+    setQuoteState((s) => ({ ...s, loading: true }));
     const t = setTimeout(() => {
-      quoteOsOrder({ lines, form })
+      quoteOsOrder({ lines, form, couponCode: couponCode || null })
         .then((q) => {
           if (!alive) return;
           setQuote(q);
-          setQuoteState({ loading: false, failed: false });
+          setQuoteState({ loading: false, failed: false, message: null });
+          setOutage(false);
         })
-        .catch(() => {
+        .catch((err) => {
           if (!alive) return;
           setQuote(null);
-          setQuoteState({ loading: false, failed: true });
+          setQuoteState({ loading: false, failed: true, message: err.outage ? null : err.message });
+          if (err.outage) setOutage(true);
         });
     }, 300);
     return () => {
@@ -53,23 +63,27 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
       clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quoteKey, unsupported, hasPromo]);
+  }, [quoteKey, reason]);
+
   const view = confirmedTotalView(quote, totals.grandTotal, { ...quoteState, isDelivery: form.deliveryMode === "Delivery" });
   const isCash = form.pay === "Efectivo";
   const paysWithParsed = parsePaysWith(isCash ? paysWith : "", view.total ?? totals.grandTotal);
-  const reason = hasPromo ? "tu pedido tiene un descuento o promo" : unsupported;
   const phoneOk = String(phone).replace(/\D/g, "").length >= 8;
-
-  if (reason) {
-    return (
-      <Card className={styles.card}>
-        <div className={styles.note}>Este pedido va por WhatsApp ({reason}).</div>
-      </Card>
-    );
-  }
+  const coupon = quote?.coupon ?? null;
+  const couponPending = Boolean(couponCode) && (quoteState.loading || !coupon || coupon.code !== normalize(couponCode));
+  const fallback = Boolean(reason) || outage;
+  const canSubmit =
+    !fallback &&
+    !isClosed &&
+    canSend &&
+    phoneOk &&
+    !busy &&
+    view.kind === "ok" &&
+    !couponPending &&
+    !paysWithParsed.error;
 
   const submit = async () => {
-    if (busy) return;
+    if (!canSubmit) return;
     setBusy(true);
     setError(null);
     try {
@@ -79,39 +93,98 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
         phone,
         consent,
         lines,
-        grandTotal: quote?.totalPesos ?? totals.grandTotal,
+        grandTotal: view.total,
         paysWithPesos: paysWithParsed.pesos,
+        couponCode: coupon?.ok ? coupon.code : null,
       });
       const { idempotencyKey: _ignored, ...withoutKey } = base;
       const payload = { ...base, idempotencyKey: idempotencyKeyFor(withoutKey) };
       const result = await createOsOrder(payload);
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
+      if (err.outage) setOutage(true);
       setError(err.message);
       setBusy(false);
     }
   };
 
+  React.useImperativeHandle(ref, () => ({ submit }));
+  const total = view.kind === "ok" ? view.total : null;
+  React.useEffect(() => {
+    onState?.({ fallback, canSubmit, busy, total });
+  }, [fallback, canSubmit, busy, total, onState]);
+
+  if (reason) {
+    return (
+      <Card className={styles.card}>
+        <div className={styles.note}>Este pedido va por WhatsApp ({reason}). Mandalo con el botón de abajo.</div>
+      </Card>
+    );
+  }
+
+  const applyCoupon = () => setCouponCode(couponInput.trim());
+  const removeCoupon = () => {
+    setCouponCode("");
+    setCouponInput("");
+  };
+
   return (
     <Card className={styles.card}>
       <div className={styles.title}>Confirmá tu pedido</div>
+      {view.kind === "ok" && quote?.discountPesos > 0 ? (
+        <div className={styles.row}>
+          <span>Descuento {coupon?.code}</span>
+          <span>-{formatMoney(quote.discountPesos)}</span>
+        </div>
+      ) : null}
       <div className={styles.total} aria-live="polite">
         {view.kind === "ok" ? (
           <>
-            <span>Total confirmado</span>
+            <span>Total a pagar</span>
             <b>{formatMoney(view.total)}</b>
           </>
         ) : view.kind === "loading" ? (
           <span className={styles.note}>Confirmando el total…</span>
         ) : view.kind === "no-zone" ? (
           <span className={styles.note}>Marcá tu ubicación en el mapa para confirmar el envío.</span>
+        ) : quoteState.message ? (
+          <span className={styles.error}>{quoteState.message}</span>
         ) : (
-          <span className={styles.note}>No pudimos confirmar el total ahora. Si no se registra, mandalo por WhatsApp.</span>
+          <span className={styles.note}>No pudimos confirmar el total. Mandá el pedido por WhatsApp con el botón de abajo.</span>
         )}
       </div>
       {view.changed ? (
         <div className={styles.note}>El total se actualizó con los precios de hoy: es el que vas a pagar.</div>
       ) : null}
+
+      {coupon?.ok && couponCode ? (
+        <div className={styles.row}>
+          <span className={styles.ok}>
+            Cupón {coupon.code} aplicado ({coupon.label})
+          </span>
+          <Button size="xs" onClick={removeCoupon}>
+            Quitar
+          </Button>
+        </div>
+      ) : (
+        <div className={styles.couponRow}>
+          <TextInput
+            placeholder="¿Tenés un cupón?"
+            autoCapitalize="characters"
+            value={couponInput}
+            onChange={(e) => setCouponInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") applyCoupon();
+            }}
+            aria-label="Cupón"
+          />
+          <Button size="sm" disabled={!couponInput.trim() || couponPending} onClick={applyCoupon}>
+            Aplicar
+          </Button>
+        </div>
+      )}
+      {coupon && !coupon.ok && couponCode ? <div className={styles.error}>{coupon.message}</div> : null}
+
       <TextInput
         placeholder="Teléfono (obligatorio)"
         inputMode="tel"
@@ -135,14 +208,16 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         Quiero recibir avisos de mi pedido por WhatsApp
       </label>
-      <Button variant="primary" disabled={isClosed || !canSend || !phoneOk || busy || view.kind === "loading" || view.kind === "no-zone" || Boolean(paysWithParsed.error)} onClick={submit}>
-        {busy ? "Registrando…" : "Confirmar pedido"}
-      </Button>
       {error ? <div className={styles.error}>{error}</div> : null}
       <div className={styles.note}>
-        Te mostramos el seguimiento y, si pagás por transferencia, los datos para transferir.
+        {isCash
+          ? "Al confirmar te mostramos el seguimiento de tu pedido. Pagás en efectivo al recibirlo."
+          : "Al confirmar te mostramos el seguimiento y los datos para transferir."}
       </div>
-      <div className={styles.note}>Si preferís, también podés mandarlo por WhatsApp con el botón de abajo.</div>
     </Card>
   );
-}
+});
+
+const normalize = (code) => String(code || "").toUpperCase().replace(/[\s_-]+/g, "");
+
+export default OsCheckoutSection;

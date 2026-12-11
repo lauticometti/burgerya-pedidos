@@ -95,8 +95,10 @@ function TotalsBreakdown({ totals, discountLabel, subtotalLabel = "Subtotal" }) 
   );
 }
 
-// Campo de cupón visible (Lautaro, 11/12). Un pedido con cupón no va por el OS: el checkout ofrece WhatsApp.
+// Campo de cupón visible (Lautaro, 11/12). Con el checkout del OS prendido, el cupón se escribe en el paso 2
+// (lo valida el OS con los cupones que cargan los dueños) y este campo de la web se oculta.
 const COUPONS_UI_ENABLED = true;
+const OS_CHECKOUT = isOsCheckoutEnabled();
 
 export default function Carrito() {
   const cart = useCart();
@@ -309,6 +311,10 @@ export default function Carrito() {
     burgersById,
   });
   const sendEnabled = !isClosed && canSend;
+  // Checkout del OS: la barra de abajo confirma en el OS; WhatsApp solo si el OS no puede (osState.fallback).
+  const osRef = React.useRef(null);
+  const [osState, setOsState] = React.useState({ fallback: false, canSubmit: false, busy: false, total: null });
+  const useOs = OS_CHECKOUT && step === 2 && !osState.fallback;
 
   // Revalida la campaña con la hora de este instante, justo antes de abrir
   // WhatsApp: una pestaña abierta desde antes de las 21:00 (o con un horario
@@ -512,7 +518,7 @@ export default function Carrito() {
               <div className={styles.addLeft}>
               </div>
               <div className={styles.addRight}>
-                {COUPONS_UI_ENABLED && (!appliedCoupon || dbardoActive) && !couponsBlocked ? (
+                {COUPONS_UI_ENABLED && !OS_CHECKOUT && (!appliedCoupon || dbardoActive) && !couponsBlocked ? (
                   <>
                     <input
                       className={styles.couponInput}
@@ -682,22 +688,26 @@ export default function Carrito() {
           ) : null}
         </>
       )}
-      {step === 2 && isOsCheckoutEnabled() ? (
-        // Checkout contra Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL); el WhatsApp sigue abajo como respaldo.
+      {step === 2 && OS_CHECKOUT ? (
+        // Checkout contra Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL). WhatsApp solo como último recurso.
         <OsCheckoutSection
+          ref={osRef}
           form={{ deliveryMode, name, address, selectedLocation, cross, pay, payCashAmount, notes, whenMode, whenSlot }}
           items={cart.items}
           totals={totals}
           hasPromo={totals.discountAmount > 0 || couponApplied || regalo.applies}
           canSend={sendEnabled}
           isClosed={isClosed}
+          onState={setOsState}
         />
       ) : null}
       {step === 2 ? (
         <div className={styles.sendInfo}>
-          <div className={styles.stickyHint}>
-            Se abrirá WhatsApp con tu pedido listo para enviar.
-          </div>
+          {useOs ? null : (
+            <div className={styles.stickyHint}>
+              Se abrirá WhatsApp con tu pedido listo para enviar.
+            </div>
+          )}
           {missingFields.length > 0 && (
             <div className={styles.missing}>
               Falta completar: {missingFields.join(", ")}.
@@ -707,7 +717,7 @@ export default function Carrito() {
       ) : null}
 
       <StickyBar>
-        <CartSummary total={grandTotal} label="Total" />
+        <CartSummary total={useOs && osState.total != null ? osState.total : grandTotal} label="Total" />
         {step === 1 ? (
           <div className={styles.stickyRight}>
             <Button
@@ -719,6 +729,18 @@ export default function Carrito() {
             {!canContinue ? (
               <div className={styles.stickyHint}>Agrega items para continuar.</div>
             ) : null}
+          </div>
+        ) : useOs ? (
+          <div className={styles.stickyRight}>
+            {isClosed ? (
+              <div className={styles.stickyHint}>Pedí desde las 19:30</div>
+            ) : null}
+            <Button
+              variant="primary"
+              disabled={!osState.canSubmit}
+              onClick={() => osRef.current?.submit()}>
+              {isClosed ? closedActionLabel : osState.busy ? "Registrando…" : "Confirmar pedido"}
+            </Button>
           </div>
         ) : (
           <div className={styles.stickyRight}>

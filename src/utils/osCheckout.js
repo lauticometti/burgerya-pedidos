@@ -5,10 +5,12 @@
 // servidor del OS, que recalcula precios, guarda el pedido y devuelve el
 // enlace de seguimiento /su-envio/:token.
 //
-// El OS todavia NO replica promos, cupones ni regalos: si el carrito trae algo
-// de eso, este adaptador lo marca como no soportado y el pedido sigue por
-// WhatsApp (contingencia del piloto). El servidor ademas compara el total que
-// vio el cliente con el suyo y rechaza si no coinciden.
+// El OS calcula la recomendada del día, el regalo de papas, los combos y los
+// CUPONES que cargan los dueños en el OS (el cliente escribe el código en el
+// paso 2). Las promos viejas de la web (Coca de regalo, picks, ofertas) no se
+// migraron: si el carrito trae algo de eso, va por WhatsApp. WhatsApp queda
+// SOLO como último recurso: promo no migrada o el OS caído. El servidor además
+// compara el total que vio el cliente con el suyo y rechaza si no coinciden.
 
 import { safeRandomUUID } from "./uuid";
 
@@ -107,7 +109,7 @@ export function parsePaysWith(input, total) {
   return { pesos, error: null };
 }
 
-export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal, paysWithPesos = null }) {
+export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal, paysWithPesos = null, couponCode = null }) {
   const isDelivery = form.deliveryMode === "Delivery";
   return {
     idempotencyKey,
@@ -131,7 +133,44 @@ export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, gr
     },
     lines,
     expectedTotalPesos: grandTotal,
+    ...(couponCode ? { couponCode } : {}),
   };
+}
+
+/**
+ * Error del OS. `outage` = el OS no contestó o falló por dentro (red, 5xx, INTERNAL): ahí, y solo ahí, el
+ * cliente puede mandar el pedido por WhatsApp. Si el OS contestó que algo no vale (stock, zona, cupón, total),
+ * se muestra el motivo y el pedido NO se desvía a WhatsApp.
+ */
+export class OsError extends Error {
+  constructor(message, outage) {
+    super(message);
+    this.outage = outage;
+  }
+}
+
+const OUTAGE_STATUS = new Set(["INTERNAL", "UNAVAILABLE", "UNKNOWN", "DEADLINE_EXCEEDED", "DATA_LOSS"]);
+
+/** POST a una función callable de Firebase (sin SDK). Lanza OsError. */
+export async function callOs(name, data, fallbackMessage, fetchImpl = fetch) {
+  let res;
+  try {
+    res = await fetchImpl(`${OS_FUNCTIONS_URL}/${name}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data }),
+    });
+  } catch {
+    throw new OsError(fallbackMessage, true);
+  }
+  const body = await res.json().catch(() => null);
+  if (!body) throw new OsError(fallbackMessage, true);
+  if (body.error || !res.ok) {
+    const status = String(body.error?.status || "");
+    const outage = res.status >= 500 && !status ? true : OUTAGE_STATUS.has(status) || (!status && !res.ok);
+    throw new OsError(outage ? fallbackMessage : body.error?.message || fallbackMessage, outage);
+  }
+  return body.result;
 }
 
 // Misma clave mientras el carrito y los datos no cambien: un doble clic o un
@@ -150,38 +189,25 @@ export function idempotencyKeyFor(payloadWithoutKey) {
   }
 }
 
-/** Llama a createOrder (protocolo callable de Firebase, sin SDK). */
-export async function createOsOrder(payload) {
-  const res = await fetch(`${OS_FUNCTIONS_URL}/createOrder`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ data: payload }),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) {
-    throw new Error(body.error?.message || "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
-  }
-  return body.result;
+/** Llama a createOrder. */
+export function createOsOrder(payload) {
+  return callOs("createOrder", payload, "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
 }
 
-/** Cotización del servidor (precios, recomendada del día, regalo, envío). La web muestra esto, no recalcula. */
-export async function quoteOsOrder({ lines, form }) {
+/** Cotización del servidor (precios, recomendada, regalo, cupón, envío). La web muestra esto, no recalcula. */
+export function quoteOsOrder({ lines, form, couponCode = null }) {
   const isDelivery = form?.deliveryMode === "Delivery";
-  const res = await fetch(`${OS_FUNCTIONS_URL}/quoteOrder`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      data: {
-        lines,
-        fulfillment: isDelivery ? "delivery" : "retiro",
-        lat: isDelivery ? form?.selectedLocation?.lat : undefined,
-        lng: isDelivery ? form?.selectedLocation?.lng : undefined,
-      },
-    }),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) throw new Error(body.error?.message || "No pudimos cotizar el pedido.");
-  return body.result;
+  return callOs(
+    "quoteOrder",
+    {
+      lines,
+      fulfillment: isDelivery ? "delivery" : "retiro",
+      lat: isDelivery ? form?.selectedLocation?.lat : undefined,
+      lng: isDelivery ? form?.selectedLocation?.lng : undefined,
+      ...(couponCode ? { couponCode } : {}),
+    },
+    "No pudimos confirmar el total.",
+  );
 }
 
 export const trackingUrl = (token) => `${OS_TRACKING_ORIGIN}/su-envio/${token}`;
@@ -196,5 +222,7 @@ export function confirmedTotalView(quote, localTotal, { loading = false, failed 
   if (loading && !quote) return { kind: "loading", total: null, changed: false };
   if (failed || !quote) return { kind: "unavailable", total: null, changed: false };
   if (quote.totalPesos == null) return { kind: isDelivery ? "no-zone" : "unavailable", total: null, changed: false };
-  return { kind: "ok", total: quote.totalPesos, changed: quote.totalPesos !== localTotal };
+  // Con cupón el total baja a propósito: no es un "cambio de precios".
+  const changed = quote.totalPesos !== localTotal && !(quote.discountPesos > 0);
+  return { kind: "ok", total: quote.totalPesos, changed };
 }
