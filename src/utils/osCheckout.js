@@ -19,10 +19,18 @@ import { safeRandomUUID } from "./uuid";
 const withHost = (url) =>
   String(url || "").replace("{host}", typeof window === "undefined" ? "localhost" : window.location.hostname);
 export const OS_FUNCTIONS_URL = withHost(import.meta.env.VITE_OS_FUNCTIONS_URL);
-export const OS_TRACKING_ORIGIN = withHost(import.meta.env.VITE_OS_TRACKING_ORIGIN);
+// Seguimiento: en la web publicada, el MISMO dominio del cliente (burgerya.com.ar/su-envio/:token; vercel.json lo
+// sirve desde el OS por debajo), así nunca ve el dominio del OS. VITE_OS_TRACKING_ORIGIN solo se usa en desarrollo
+// local, donde Vite no tiene ese rewrite.
+export const OS_TRACKING_ORIGIN =
+  import.meta.env.DEV && import.meta.env.VITE_OS_TRACKING_ORIGIN
+    ? withHost(import.meta.env.VITE_OS_TRACKING_ORIGIN)
+    : typeof window === "undefined"
+      ? ""
+      : window.location.origin;
 
 export function isOsCheckoutEnabled() {
-  return Boolean(OS_FUNCTIONS_URL && OS_TRACKING_ORIGIN);
+  return Boolean(OS_FUNCTIONS_URL);
 }
 
 const ids = (list) => (list || []).map((x) => x?.id).filter(Boolean);

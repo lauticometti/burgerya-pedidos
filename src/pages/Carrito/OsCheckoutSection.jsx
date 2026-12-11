@@ -15,7 +15,7 @@ import {
 import { formatMoney } from "../../utils/formatMoney";
 import styles from "./OsCheckoutSection.module.css";
 
-// Solo se muestra con VITE_OS_FUNCTIONS_URL y VITE_OS_TRACKING_ORIGIN (checkout contra Burger Ya OS).
+// Solo se muestra con VITE_OS_FUNCTIONS_URL (checkout contra Burger Ya OS).
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
 // El botón "Confirmar pedido" está en la barra de abajo (Carrito.jsx llama a `submit` por la ref).
