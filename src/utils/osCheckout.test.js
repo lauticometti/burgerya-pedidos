@@ -80,6 +80,20 @@ describe("carrito de la web → pedido del OS", () => {
   });
 });
 
+describe("¿Con cuánto pagás?", () => {
+  it("opcional, solo efectivo, entero y no menor al total", async () => {
+    const { parsePaysWith, buildOsPayload } = await import("./osCheckout");
+    expect(parsePaysWith("", 17000)).toEqual({ pesos: null, error: null });
+    expect(parsePaysWith("20.000", 17000)).toEqual({ pesos: 20000, error: null });
+    expect(parsePaysWith("10000", 17000).error).toBeTruthy();
+    const form = { deliveryMode: "Retiro", name: "Juan", whenMode: "Ahora" };
+    const cash = buildOsPayload({ idempotencyKey: "k", form: { ...form, pay: "Efectivo" }, phone: "1", consent: true, lines: [], grandTotal: 17000, paysWithPesos: 20000 });
+    expect(cash.checkout.cashPaysWithPesos).toBe(20000);
+    const transfer = buildOsPayload({ idempotencyKey: "k", form: { ...form, pay: "Transferencia" }, phone: "1", consent: true, lines: [], grandTotal: 17000, paysWithPesos: 20000 });
+    expect(transfer.checkout.cashPaysWithPesos).toBeNull();
+  });
+});
+
 describe("total confirmado por el OS", () => {
   it("muestra el total del servidor y avisa si cambió respecto del carrito", async () => {
     const { confirmedTotalView } = await import("./osCheckout");

@@ -8,6 +8,7 @@ import {
   confirmedTotalView,
   createOsOrder,
   idempotencyKeyFor,
+  parsePaysWith,
   quoteOsOrder,
   trackingUrl,
 } from "../../utils/osCheckout";
@@ -22,6 +23,7 @@ import styles from "./OsCheckoutSection.module.css";
 export default function OsCheckoutSection({ form, items, totals, hasPromo, canSend, isClosed }) {
   const [phone, setPhone] = React.useState("");
   const [consent, setConsent] = React.useState(true);
+  const [paysWith, setPaysWith] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState(null);
 
@@ -53,6 +55,8 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quoteKey, unsupported, hasPromo]);
   const view = confirmedTotalView(quote, totals.grandTotal, { ...quoteState, isDelivery: form.deliveryMode === "Delivery" });
+  const isCash = form.pay === "Efectivo";
+  const paysWithParsed = parsePaysWith(isCash ? paysWith : "", view.total ?? totals.grandTotal);
   const reason = hasPromo ? "tu pedido tiene un descuento o promo" : unsupported;
   const phoneOk = String(phone).replace(/\D/g, "").length >= 8;
 
@@ -69,7 +73,15 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
     setBusy(true);
     setError(null);
     try {
-      const base = buildOsPayload({ idempotencyKey: "", form, phone, consent, lines, grandTotal: quote?.totalPesos ?? totals.grandTotal });
+      const base = buildOsPayload({
+        idempotencyKey: "",
+        form,
+        phone,
+        consent,
+        lines,
+        grandTotal: quote?.totalPesos ?? totals.grandTotal,
+        paysWithPesos: paysWithParsed.pesos,
+      });
       const { idempotencyKey: _ignored, ...withoutKey } = base;
       const payload = { ...base, idempotencyKey: idempotencyKeyFor(withoutKey) };
       const result = await createOsOrder(payload);
@@ -107,11 +119,23 @@ export default function OsCheckoutSection({ form, items, totals, hasPromo, canSe
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
       />
+      {isCash ? (
+        <>
+          <TextInput
+            placeholder="¿Con cuánto pagás? (opcional, para tu vuelto)"
+            inputMode="numeric"
+            value={paysWith}
+            onChange={(e) => setPaysWith(e.target.value.replace(/\D/g, ""))}
+            aria-label="¿Con cuánto pagás?"
+          />
+          {paysWithParsed.error ? <div className={styles.error}>{paysWithParsed.error}</div> : null}
+        </>
+      ) : null}
       <label className={styles.consent}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         Quiero recibir avisos de mi pedido por WhatsApp
       </label>
-      <Button variant="primary" disabled={isClosed || !canSend || !phoneOk || busy || view.kind === "loading" || view.kind === "no-zone"} onClick={submit}>
+      <Button variant="primary" disabled={isClosed || !canSend || !phoneOk || busy || view.kind === "loading" || view.kind === "no-zone" || Boolean(paysWithParsed.error)} onClick={submit}>
         {busy ? "Registrando…" : "Confirmar pedido"}
       </Button>
       {error ? <div className={styles.error}>{error}</div> : null}

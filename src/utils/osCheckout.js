@@ -94,7 +94,20 @@ export function slotToIso(slot, now = new Date()) {
 
 const PAY = { Efectivo: "efectivo", Transferencia: "transferencia", Mixto: "mixto" };
 
-export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal }) {
+/**
+ * "¿Con cuánto pagás?" (solo efectivo, opcional): pesos enteros o null. `error` si no alcanza para el total.
+ * @returns {{ pesos: number|null, error: string|null }}
+ */
+export function parsePaysWith(input, total) {
+  const digits = String(input ?? "").replace(/\D/g, "");
+  if (!digits) return { pesos: null, error: null };
+  const pesos = Number(digits);
+  if (!pesos) return { pesos: null, error: null };
+  if (typeof total === "number" && pesos < total) return { pesos, error: "Tiene que ser igual o mayor al total." };
+  return { pesos, error: null };
+}
+
+export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal, paysWithPesos = null }) {
   const isDelivery = form.deliveryMode === "Delivery";
   return {
     idempotencyKey,
@@ -113,6 +126,7 @@ export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, gr
       scheduledFor: form.whenMode === "Mas tarde" || form.whenMode === "Más tarde" ? slotToIso(form.whenSlot) : null,
       paymentMethod: PAY[form.pay] || "efectivo",
       mixedCashPesos: form.pay === "Mixto" ? Number(form.payCashAmount) || null : null,
+      cashPaysWithPesos: form.pay === "Efectivo" && paysWithPesos ? paysWithPesos : null,
       notes: form.notes || undefined,
     },
     lines,
