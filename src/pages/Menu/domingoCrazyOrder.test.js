@@ -4,7 +4,7 @@ import { burgers } from "../../data/menu";
 import { toast } from "../../utils/toast";
 import { addDomingoCrazyBurger, DOMINGO_CRAZY_ADDED_MESSAGE } from "./domingoCrazyOrder";
 
-const TODAY = new Date("2026-11-29T21:00:00-03:00");
+const TODAY = new Date("2026-12-13T21:00:00-03:00");
 const cheese = burgers.find((b) => b.id === "cheese");
 
 describe("botón 'pedir cheese doble'", () => {

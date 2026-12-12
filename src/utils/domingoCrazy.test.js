@@ -8,7 +8,7 @@ import { buildWhatsAppText } from "./whatsapp";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
 
-const TODAY = new Date("2026-11-29T21:00:00-03:00");
+const TODAY = new Date("2026-12-13T21:00:00-03:00");
 const byId = (id) => burgers.find((b) => b.id === id);
 const cheese = byId("cheese");
 
@@ -16,7 +16,7 @@ function line(size, date) {
   return buildBurgerCartItem(cheese, size, getBurgerPriceInfo(cheese, size, date));
 }
 
-describe("Domingo Crazy (29/11/2026)", () => {
+describe("Domingo Crazy (13/12/2026)", () => {
   it("solo la cheese doble sale $11.500", () => {
     expect(getBurgerPriceInfo(cheese, "doble", TODAY).finalPrice).toBe(11500);
     expect(getBurgerPriceInfo(cheese, "simple", TODAY).finalPrice).toBe(cheese.prices.simple);
@@ -26,14 +26,14 @@ describe("Domingo Crazy (29/11/2026)", () => {
     );
   });
 
-  it("dura todo el 29 (hora argentina) y se apaga desde el 30", () => {
+  it("dura todo el 13 (hora argentina) y se apaga desde el 14", () => {
     const offer = (iso) => getBurgerPriceInfo(cheese, "doble", new Date(iso)).offerId;
-    expect(offer("2026-11-29T00:00:00-03:00")).toBe("domingo-crazy");
-    expect(offer("2026-11-29T23:59:00-03:00")).toBe("domingo-crazy");
-    expect(offer("2026-11-28T23:59:00-03:00")).not.toBe("domingo-crazy");
-    expect(offer("2026-11-30T00:00:00-03:00")).not.toBe("domingo-crazy");
-    // otro domingo
-    expect(offer("2026-12-06T21:00:00-03:00")).not.toBe("domingo-crazy");
+    expect(offer("2026-12-13T00:00:00-03:00")).toBe("domingo-crazy");
+    expect(offer("2026-12-13T23:59:00-03:00")).toBe("domingo-crazy");
+    expect(offer("2026-12-12T23:59:00-03:00")).not.toBe("domingo-crazy");
+    expect(offer("2026-12-14T00:00:00-03:00")).not.toBe("domingo-crazy");
+    // el Domingo Crazy anterior (29/11) ya no aplica
+    expect(offer("2026-11-29T21:00:00-03:00")).not.toBe("domingo-crazy");
   });
 
   it("solo la línea en promo queda bloqueada", () => {

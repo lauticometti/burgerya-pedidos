@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { resolveTestMode, shouldForceOpen } from "./testMode";
 import { getStoreStatus } from "./storeClosedMode";
 
-// Domingo 29/11/2026 17:30 (BA): antes de abrir.
-const CLOSED_TIME = new Date("2026-11-29T17:30:00-03:00");
+// Domingo 13/12/2026 17:30 (BA): antes de abrir.
+const CLOSED_TIME = new Date("2026-12-13T17:30:00-03:00");
 const PREVIEW_HOST = "burgerya-pedidos-abc.vercel.app";
 
 const statusFor = (params) =>
@@ -82,6 +82,6 @@ describe("modo de prueba ?abierto=1", () => {
       expect(status.isClosed).toBe(true);
     }
     expect(getStoreStatus(CLOSED_TIME).isClosed).toBe(true);
-    expect(getStoreStatus(new Date("2026-11-29T20:30:00-03:00")).isClosed).toBe(false);
+    expect(getStoreStatus(new Date("2026-12-13T20:30:00-03:00")).isClosed).toBe(false);
   });
 });
