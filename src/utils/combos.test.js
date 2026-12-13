@@ -27,9 +27,11 @@ describe("combos", () => {
     expect(combo("bacon").unitPrice).toBe(18000);
   });
 
-  it("no repite tarjeta cuando la recomendada es una fija", () => {
-    expect(getComboBurgers(byId("smoklahoma")).map((b) => b.id)).toEqual(["smoklahoma", "cheese", "bacon"]);
-    expect(getComboBurgers(byId("cheese")).map((b) => b.id)).toEqual(["cheese", "bacon"]);
+  it("solo la Bacon, y la recomendada del dia nunca entra", () => {
+    expect(getComboBurgers(byId("smoklahoma")).map((b) => b.id)).toEqual(["bacon"]);
+    expect(getComboBurgers(byId("cheese")).map((b) => b.id)).toEqual(["bacon"]);
+    expect(getComboBurgers(byId("bacon"))).toEqual([]);
+    expect(getComboBurgers(null).map((b) => b.id)).toEqual(["bacon"]);
   });
 
   it("otra bebida o una burger suelta son lineas distintas", () => {

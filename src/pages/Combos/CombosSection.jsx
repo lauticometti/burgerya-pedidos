@@ -86,9 +86,6 @@ export default function CombosSection({
                 />
               </span>
               <span className={styles.info}>
-                {burger.id === featuredBurger?.id ? (
-                  <span className={styles.tag}>recomendada de hoy</span>
-                ) : null}
                 <ProductName as="span" className={styles.name} name={burger.name} />
                 <span className={styles.includes}>doble + papas + bebida</span>
                 <span className={styles.price}>{formatMoney(price)}</span>

@@ -22,12 +22,14 @@ export function buildComboCartItem(burger, drink, priceInfo) {
   };
 }
 
-// Recomendada del día primero y después las fijas, sin repetir.
+// Solo las fijas, y nunca la recomendada del día (no entra en combos, así rota).
 export function getComboBurgers(featuredBurger) {
-  const fixed = combos.burgerIds
+  return combos.burgerIds
     .map((id) => burgers.find((burger) => burger.id === id))
-    .filter(Boolean);
-  return [featuredBurger, ...fixed.filter((b) => b.id !== featuredBurger?.id)].filter(
-    (burger) => burger && typeof burger.prices?.[combos.size] === "number",
-  );
+    .filter(
+      (burger) =>
+        burger &&
+        burger.id !== featuredBurger?.id &&
+        typeof burger.prices?.[combos.size] === "number",
+    );
 }

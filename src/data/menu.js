@@ -312,14 +312,15 @@ export const bebidas = [
 export const cervezas = [];
 
 // COMBOS: burger doble (ya viene con papas chicas) + 1 bebida.
-// Precio = precio de la doble ese día (con la recomendada si corresponde)
-// + drinkPrice. No hay precios de combo escritos a mano. El stock de cada
-// bebida se toma de su entrada en "bebidas" (arriba).
+// Precio = precio de la doble ese día + drinkPrice. No hay precios de combo
+// escritos a mano. El stock de cada bebida se toma de su entrada en "bebidas"
+// (arriba). La recomendada del día NO entra en combos (así rota), aunque esté
+// en burgerIds; si no queda ninguna, la sección no se muestra.
 export const combos = {
   size: "doble",
   drinkPrice: 1500,
-  // Tarjetas fijas, además de la recomendada del día.
-  burgerIds: ["cheese", "bacon"],
+  // Tarjetas fijas. La Cheese salió de combos el 13/12 (quedaba muy barata).
+  burgerIds: ["bacon"],
   // Nombre corto en carrito/WhatsApp/comanda; sin entrada, sale el nombre.
   burgerCodes: { cheese: "CH" },
   drinks: [
