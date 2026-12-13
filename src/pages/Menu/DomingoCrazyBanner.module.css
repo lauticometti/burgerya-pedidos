@@ -216,6 +216,38 @@
   margin-bottom: 0.15em;
 }
 
+/* ---- Agotadas (DOMINGO_CRAZY_SOLD_OUT) ---- */
+.statusSoldOut {
+  justify-content: center;
+  color: var(--crazy-yellow);
+  font-size: clamp(0.95rem, 4.4vw, 1.3rem);
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Sello de goma cruzado sobre la foto, en lugar del "SOLO 40". */
+.stampSoldOut {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  width: auto;
+  aspect-ratio: auto;
+  padding: 0.35rem 0.9rem 0.4rem;
+  border-radius: 10px;
+  font-size: clamp(2.2rem, 12vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  white-space: nowrap;
+}
+
+.priceGone {
+  opacity: 0.5;
+  text-decoration-thickness: 0.09em;
+}
+
 @keyframes crazyPing {
   0% { box-shadow: 0 0 0 0 rgba(255, 212, 0, 0.75); }
   100% { box-shadow: 0 0 0 0.6em rgba(255, 212, 0, 0); }

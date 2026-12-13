@@ -1,8 +1,15 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { burgers } from "../../data/menu";
 import { toast } from "../../utils/toast";
 import { addDomingoCrazyBurger, DOMINGO_CRAZY_ADDED_MESSAGE } from "./domingoCrazyOrder";
+
+// Estos tests son del Crazy ACTIVO: fijan el interruptor "se terminaron" en
+// false para que sigan valiendo aunque en main se pase a true.
+vi.mock("../../utils/domingoCrazy", async (importOriginal) => ({
+  ...(await importOriginal()),
+  DOMINGO_CRAZY_SOLD_OUT: false,
+}));
 
 const TODAY = new Date("2026-12-13T21:00:00-03:00");
 const cheese = burgers.find((b) => b.id === "cheese");

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { burgers } from "../data/menu";
 import { dbardoCoupons } from "../data/dbardoCoupons";
 import { getBurgerPriceInfo } from "./burgerPricing";
@@ -7,6 +7,13 @@ import { evaluateCoupon, evaluateDbardoStack } from "./coupons";
 import { buildWhatsAppText } from "./whatsapp";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
+
+// Estos tests son del Crazy ACTIVO: fijan el interruptor "se terminaron" en
+// false para que sigan valiendo aunque en main se pase a true.
+vi.mock("./domingoCrazy", async (importOriginal) => ({
+  ...(await importOriginal()),
+  DOMINGO_CRAZY_SOLD_OUT: false,
+}));
 
 const TODAY = new Date("2026-12-13T21:00:00-03:00");
 const byId = (id) => burgers.find((b) => b.id === id);

@@ -33,6 +33,7 @@ export function getComboBurgers(featuredBurger, date) {
         burger &&
         burger.id !== featuredBurger?.id &&
         typeof burger.prices?.[combos.size] === "number" &&
-        !getBurgerPriceInfo(burger, combos.size, date).hasDiscount,
+        // keepDomingoCrazy: la Cheese no vuelve a combos aunque se agote el Crazy.
+        !getBurgerPriceInfo(burger, combos.size, date, { keepDomingoCrazy: true }).hasDiscount,
     );
 }
