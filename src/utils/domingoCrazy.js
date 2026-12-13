@@ -19,3 +19,23 @@ export function isDomingoCrazyDay(dateKey) {
 export function hasDomingoCrazyInCart(items = []) {
   return items.some((it) => it.meta?.comboLockedBy === DOMINGO_CRAZY_OFFER_ID);
 }
+
+// Banner: "SOLO 40" es solo un sello de texto. La web NO cuenta cuántas se
+// vendieron, así que nunca mostramos un "quedan X".
+export const DOMINGO_CRAZY_LIMIT = 40;
+// Apertura de la promo en hora argentina (offset -03:00 explícito: vale igual
+// aunque el celular del cliente esté en otra zona horaria).
+export const DOMINGO_CRAZY_OPENS_AT_TS = Date.parse(`${DOMINGO_CRAZY_DATE_KEY}T19:30:00-03:00`);
+
+const pad2 = (n) => String(n).padStart(2, "0");
+
+// Reloj del banner: antes de las 19:30 devuelve la cuenta regresiva
+// "hh:mm:ss"; desde las 19:30, { isOpen: true }.
+export function getDomingoCrazyCountdown(nowMs, opensAtMs = DOMINGO_CRAZY_OPENS_AT_TS) {
+  const left = Math.ceil((opensAtMs - nowMs) / 1000);
+  if (!(left > 0)) return { isOpen: true, label: "" };
+  const h = Math.floor(left / 3600);
+  const m = Math.floor((left % 3600) / 60);
+  const s = left % 60;
+  return { isOpen: false, label: `${pad2(h)}:${pad2(m)}:${pad2(s)}` };
+}
