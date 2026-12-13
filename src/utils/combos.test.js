@@ -21,17 +21,22 @@ describe("combos", () => {
     expect(drinks).toHaveLength(6);
   });
 
-  it("precio = doble del dia + 1500", () => {
-    expect(combo("cheese").unitPrice).toBe(17000);
-    expect(combo("smoklahoma").unitPrice).toBe(17000);
-    expect(combo("bacon").unitPrice).toBe(18000);
+  it("precio = doble de lista + 2000", () => {
+    expect(combo("cheese").unitPrice).toBe(17500);
+    expect(combo("bacon").unitPrice).toBe(18500);
+    expect(combo("bbqueen").unitPrice).toBe(19000);
   });
 
-  it("solo la Bacon, y la recomendada del dia nunca entra", () => {
-    expect(getComboBurgers(byId("smoklahoma")).map((b) => b.id)).toEqual(["bacon"]);
-    expect(getComboBurgers(byId("cheese")).map((b) => b.id)).toEqual(["bacon"]);
-    expect(getComboBurgers(byId("bacon"))).toEqual([]);
-    expect(getComboBurgers(null).map((b) => b.id)).toEqual(["bacon"]);
+  it("entran todas menos las del dia (recomendada y promos)", () => {
+    // Jueves: recomendada Smoklahoma.
+    expect(getComboBurgers(byId("smoklahoma"), THURSDAY).map((b) => b.id)).toEqual([
+      "cheese", "bacon", "lautiboom", "american", "bbqueen",
+    ]);
+    // Domingo Crazy 13/12: recomendada Lautiboom + Cheese doble en promo.
+    const crazy = new Date("2026-12-13T21:00:00-03:00");
+    expect(getComboBurgers(byId("lautiboom"), crazy).map((b) => b.id)).toEqual([
+      "bacon", "american", "bbqueen", "smoklahoma",
+    ]);
   });
 
   it("otra bebida o una burger suelta son lineas distintas", () => {
@@ -49,7 +54,7 @@ describe("combos", () => {
   it("cupones no ven la bebida", () => {
     const items = [{ ...combo("cheese"), qty: 2 }];
     expect(stripComboDrinks(items)[0].unitPrice).toBe(15500);
-    expect(getComboDrinksTotal(items)).toBe(3000);
+    expect(getComboDrinksTotal(items)).toBe(4000);
   });
 
   it("sale legible en el WhatsApp, bajo BURGERS", () => {

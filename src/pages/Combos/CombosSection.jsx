@@ -17,6 +17,9 @@ import { toast } from "../../utils/toast";
 import { buildComboCartItem, getComboBurgers } from "./comboOrder";
 import styles from "./CombosSection.module.css";
 
+// Las papas chicas que trae cada doble, entre la burger y la bebida.
+const COMBO_FRIES_IMG = "/combos/papas-chicas-cono.webp";
+
 export default function CombosSection({
   featuredBurger,
   pricingDate,
@@ -31,7 +34,7 @@ export default function CombosSection({
 
   const drinks = getComboDrinks();
   const inStock = drinks.filter((drink) => !drink.unavailable);
-  const cards = getComboBurgers(featuredBurger);
+  const cards = getComboBurgers(featuredBurger, pricingDate);
   const priceFor = (burger) => getBurgerPriceInfo(burger, combos.size, pricingDate);
 
   const activeBurger = cards.find((burger) => burger.id === burgerId) || null;
@@ -75,6 +78,12 @@ export default function CombosSection({
                 <img
                   className={styles.burgerImg}
                   src={resolvePublicPath(burger.img)}
+                  alt=""
+                  loading="lazy"
+                />
+                <img
+                  className={styles.friesImg}
+                  src={resolvePublicPath(COMBO_FRIES_IMG)}
                   alt=""
                   loading="lazy"
                 />

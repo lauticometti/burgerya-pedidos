@@ -2,6 +2,7 @@ import { burgers, combos } from "../../data/menu";
 import { buildBurgerCartItem } from "../Burgers/burgersUtils";
 import { buildBurgerLineKey } from "../../utils/cartKeys";
 import { getComboName } from "../../utils/combos";
+import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 
 export function buildComboCartItem(burger, drink, priceInfo) {
   const base = buildBurgerCartItem(burger, combos.size, priceInfo);
@@ -22,14 +23,16 @@ export function buildComboCartItem(burger, drink, priceInfo) {
   };
 }
 
-// Solo las fijas, y nunca la recomendada del día (no entra en combos, así rota).
-export function getComboBurgers(featuredBurger) {
+// Todas las candidatas menos las del día (así rota): la recomendada del día y
+// cualquiera cuya doble tenga promo ese día (ej. la Cheese del Domingo Crazy).
+export function getComboBurgers(featuredBurger, date) {
   return combos.burgerIds
     .map((id) => burgers.find((burger) => burger.id === id))
     .filter(
       (burger) =>
         burger &&
         burger.id !== featuredBurger?.id &&
-        typeof burger.prices?.[combos.size] === "number",
+        typeof burger.prices?.[combos.size] === "number" &&
+        !getBurgerPriceInfo(burger, combos.size, date).hasDiscount,
     );
 }
