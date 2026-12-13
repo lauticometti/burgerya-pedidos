@@ -56,6 +56,21 @@
   filter: brightness(1.06);
 }
 
+.choiceButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* Aviso de "más tarde" apagado (utils/laterOrders). */
+.laterOff {
+  margin: -2px 0 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+}
+
 .choiceButtonActive {
   background: var(--ink);
   color: var(--on-ink);
