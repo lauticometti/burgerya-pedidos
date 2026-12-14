@@ -7,7 +7,7 @@ export const DOMINGO_CRAZY_ENABLED = true;
 // ¿Se vendieron las 40? Poné DOMINGO_CRAZY_SOLD_OUT en true: el banner queda
 // con "agotadas" y manda a la recomendada, la Cheese doble vuelve a su precio
 // normal y quien ya la tenía en el carrito a $11.500 puede terminar el pedido.
-export const DOMINGO_CRAZY_SOLD_OUT = false;
+export const DOMINGO_CRAZY_SOLD_OUT = true;
 export const DOMINGO_CRAZY_DATE_KEY = "2026-12-13";
 export const DOMINGO_CRAZY_OFFER_ID = "domingo-crazy";
 export const DOMINGO_CRAZY_BURGER_ID = "cheese";
