@@ -13,6 +13,7 @@
 // compara el total que vio el cliente con el suyo y rechaza si no coinciden.
 
 import { safeRandomUUID } from "./uuid";
+import { pruebaField } from "./pruebaKey";
 
 // "{host}" en la variable = la misma PC desde la que se abrió la web (así anda
 // igual en http://localhost y desde el iPhone en http://192.168.x.x).
@@ -199,7 +200,7 @@ export function idempotencyKeyFor(payloadWithoutKey) {
 
 /** Llama a createOrder. */
 export function createOsOrder(payload) {
-  return callOs("createOrder", payload, "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
+  return callOs("createOrder", { ...payload, ...pruebaField() }, "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
 }
 
 /** Cotización del servidor (precios, recomendada, regalo, cupón, envío). La web muestra esto, no recalcula. */
@@ -213,6 +214,7 @@ export function quoteOsOrder({ lines, form, couponCode = null }) {
       lat: isDelivery ? form?.selectedLocation?.lat : undefined,
       lng: isDelivery ? form?.selectedLocation?.lng : undefined,
       ...(couponCode ? { couponCode } : {}),
+      ...pruebaField(),
     },
     "No pudimos confirmar el total.",
   );

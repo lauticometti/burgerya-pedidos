@@ -201,8 +201,10 @@ function getSnapshotKeyFromStatus(status) {
 let osStore = null;
 
 /** @param {{open: boolean, message?: string, opensAt?: string|null}|null} store  lo que devuelve getStoreState */
-export function setOsStoreStatus(store) {
+export function setOsStoreStatus(store, { testMode = false } = {}) {
   osStore = store && typeof store.open === "boolean" ? store : null;
+  // Modo prueba (?prueba=CLAVE confirmada por el OS): se ve abierto aunque el horario diga cerrado.
+  if (testMode) osStore = { ...(osStore ?? {}), open: true, testMode: true };
   syncSnapshotAndEmit();
 }
 
@@ -742,9 +744,11 @@ export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}
   const realBannerState = getBannerState(parts);
   const bannerState = osStore
     ? osStore.open
-      ? realBannerState?.type === "closed"
-        ? null
-        : realBannerState
+      ? osStore.testMode
+        ? { type: "cooking", message: "modo de prueba: los pedidos que hagas son de PRUEBA." }
+        : realBannerState?.type === "closed"
+          ? null
+          : realBannerState
       : { type: "closed", message: osStore.message || "Estamos cerrados." }
     : forceOpen && realBannerState.type === "closed"
       ? { type: "cooking", message: "modo de prueba: abierto." }

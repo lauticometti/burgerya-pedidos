@@ -8,6 +8,7 @@
 import { useSyncExternalStore } from "react";
 import * as menu from "../data/menu";
 import { isOsCheckoutEnabled, OS_FUNCTIONS_URL } from "./osCheckout";
+import { pruebaField } from "./pruebaKey";
 import { setOsStoreStatus } from "./storeClosedMode";
 import { getEffectiveForcedRemovals } from "./availability";
 
@@ -120,12 +121,12 @@ export async function loadOsStoreState() {
     const res = await fetch(`${OS_FUNCTIONS_URL}/getStoreState`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: {} }),
+      body: JSON.stringify({ data: { ...pruebaField() } }),
     });
     const body = await res.json();
     if (!res.ok || body.error) return null;
     applyStoreState(body.result);
-    setOsStoreStatus(body.result?.store ?? null);
+    setOsStoreStatus(body.result?.store ?? null, { testMode: body.result?.testMode === true });
     return body.result;
   } catch {
     return null;
