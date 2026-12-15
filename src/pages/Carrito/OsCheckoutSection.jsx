@@ -100,6 +100,12 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       const { idempotencyKey: _ignored, ...withoutKey } = base;
       const payload = { ...base, idempotencyKey: idempotencyKeyFor(withoutKey) };
       const result = await createOsOrder(payload);
+      // El pedido ya está registrado: se vacía el carrito guardado para no repetirlo al volver al menú.
+      try {
+        window.localStorage.setItem("burgerya:cart:v1", JSON.stringify({ items: {} }));
+      } catch {
+        /* sin storage: no hay carrito guardado que vaciar */
+      }
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
       if (err.outage) setOutage(true);
