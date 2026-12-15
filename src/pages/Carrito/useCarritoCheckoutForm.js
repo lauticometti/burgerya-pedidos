@@ -1,6 +1,7 @@
 import React from "react";
 import { DELIVERY_ENABLED } from "../../data/menu";
 import { safeStorage } from "../../utils/safeStorage";
+import { normalizeWhenMode } from "../../utils/laterOrders";
 
 const storage = safeStorage();
 
@@ -43,6 +44,11 @@ export default function useCarritoCheckoutForm() {
       const saved = JSON.parse(raw);
       if (!VALID_WHEN_OPTIONS.includes(saved.whenMode)) {
         saved.whenMode = "Ahora";
+      }
+      // Más tarde apagado (utils/laterOrders): un "Mas tarde" guardado vuelve a "Ahora".
+      if (normalizeWhenMode(saved.whenMode) !== saved.whenMode) {
+        saved.whenMode = "Ahora";
+        saved.whenSlot = "";
       }
 
       if (!DELIVERY_ENABLED && saved.deliveryMode === "Delivery") {
@@ -112,7 +118,7 @@ export default function useCarritoCheckoutForm() {
     setPay: (val) => updateField("pay", val),
     setPayCashAmount: (val) => updateField("payCashAmount", val),
     setNotes: (val) => updateField("notes", val),
-    setWhenMode: (val) => updateField("whenMode", val),
+    setWhenMode: (val) => updateField("whenMode", normalizeWhenMode(val)),
     setWhenSlot: (val) => updateField("whenSlot", val),
 
     // Full form data for components that need it

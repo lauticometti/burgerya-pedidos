@@ -320,7 +320,10 @@ export function CartProvider({ children }) {
       // cobrar el precio de la promo, aunque "ahora" sí esté dentro de la
       // ventana (ver getPricingDateForWhen).
       const pricingDate = getPricingDateForWhen({ whenMode, whenSlot });
-      const priceInfo = getBurgerPriceInfo(burger, size, pricingDate);
+      // Domingo Crazy agotado: la que ya estaba en el carrito sigue a $11.500.
+      const priceInfo = getBurgerPriceInfo(burger, size, pricingDate, {
+        keepDomingoCrazy: item.meta?.comboLockedBy === DOMINGO_CRAZY_OFFER_ID,
+      });
       // Combo: precio de la burger de ese momento + la bebida en combo.
       const drinkPrice = item.meta?.combo ? combos.drinkPrice : 0;
       const unitPrice = priceInfo.finalPrice + drinkPrice;

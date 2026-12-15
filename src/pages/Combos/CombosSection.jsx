@@ -17,6 +17,9 @@ import { toast } from "../../utils/toast";
 import { buildComboCartItem, getComboBurgers } from "./comboOrder";
 import styles from "./CombosSection.module.css";
 
+// Las papas chicas que trae cada doble, entre la burger y la bebida.
+const COMBO_FRIES_IMG = "/combos/papas-chicas-cono.webp";
+
 export default function CombosSection({
   featuredBurger,
   pricingDate,
@@ -31,7 +34,7 @@ export default function CombosSection({
 
   const drinks = getComboDrinks();
   const inStock = drinks.filter((drink) => !drink.unavailable);
-  const cards = getComboBurgers(featuredBurger);
+  const cards = getComboBurgers(featuredBurger, pricingDate);
   const priceFor = (burger) => getBurgerPriceInfo(burger, combos.size, pricingDate);
 
   const activeBurger = cards.find((burger) => burger.id === burgerId) || null;
@@ -79,6 +82,12 @@ export default function CombosSection({
                   loading="lazy"
                 />
                 <img
+                  className={styles.friesImg}
+                  src={resolvePublicPath(COMBO_FRIES_IMG)}
+                  alt=""
+                  loading="lazy"
+                />
+                <img
                   className={styles.drinkImg}
                   src={resolvePublicPath((inStock[0] || drinks[0]).img)}
                   alt=""
@@ -86,9 +95,6 @@ export default function CombosSection({
                 />
               </span>
               <span className={styles.info}>
-                {burger.id === featuredBurger?.id ? (
-                  <span className={styles.tag}>recomendada de hoy</span>
-                ) : null}
                 <ProductName as="span" className={styles.name} name={burger.name} />
                 <span className={styles.includes}>doble + papas + bebida</span>
                 <span className={styles.price}>{formatMoney(price)}</span>

@@ -1,6 +1,7 @@
 import Card from "../ui/Card";
 import { TextareaField, TextInput } from "../ui/FormFields";
 import { resolveMixedPayment } from "../../utils/checkoutTotals";
+import { LATER_ORDERS_ENABLED, LATER_ORDERS_OFF_MESSAGE } from "../../utils/laterOrders";
 import styles from "./PaymentScheduleCard.module.css";
 
 function digitsOnly(value) {
@@ -20,6 +21,7 @@ export default function PaymentScheduleCard({
   availableSlots = [],
   onWhenModeChange,
   onWhenSlotChange,
+  laterEnabled = LATER_ORDERS_ENABLED,
 }) {
   const isMixed = pay === "Mixto";
   // Mixto: se guarda solo el efectivo; la transferencia es siempre
@@ -121,12 +123,19 @@ export default function PaymentScheduleCard({
             className={`${styles.choiceButton} ${
               whenMode === "Mas tarde" ? styles.choiceButtonActive : ""
             }`}
-            aria-pressed={whenMode === "Mas tarde"}
+            aria-pressed={laterEnabled && whenMode === "Mas tarde"}
+            disabled={!laterEnabled}
+            aria-describedby={laterEnabled ? undefined : "later-orders-off"}
             onClick={() => onWhenModeChange("Mas tarde")}>
             Más tarde
           </button>
         </div>
-        {whenMode === "Mas tarde" && (
+        {!laterEnabled ? (
+          <p id="later-orders-off" className={styles.laterOff}>
+            {LATER_ORDERS_OFF_MESSAGE}
+          </p>
+        ) : null}
+        {laterEnabled && whenMode === "Mas tarde" && (
           <div className={styles.slotSelector}>
             <select
               value={whenSlot || ""}

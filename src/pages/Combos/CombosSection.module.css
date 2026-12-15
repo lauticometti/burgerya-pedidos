@@ -52,6 +52,14 @@
   filter: var(--photo-shadow);
 }
 
+.friesImg {
+  position: relative;
+  width: 34%;
+  height: auto;
+  margin-left: -26%;
+  object-fit: contain;
+  filter: var(--photo-shadow);
+}
 .drinkImg {
   position: relative;
   width: 58%;

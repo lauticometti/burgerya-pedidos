@@ -37,7 +37,11 @@ import { addDomingoCrazyBurger } from "./domingoCrazyOrder";
 import TriplePromoBanner from "./TriplePromoBanner";
 import { addTriplePromoBurger } from "./triplePromoOrder";
 import { isTriplePromoActive, TRIPLE_PROMO_BURGER_ID } from "../../utils/triplePromo";
-import { isDomingoCrazyDay, DOMINGO_CRAZY_BURGER_ID } from "../../utils/domingoCrazy";
+import {
+  isDomingoCrazyDay,
+  DOMINGO_CRAZY_BURGER_ID,
+  DOMINGO_CRAZY_SOLD_OUT,
+} from "../../utils/domingoCrazy";
 import { useListingPageActions } from "../../hooks/useListingPageActions";
 import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { useCarouselControls } from "../../hooks/useCarouselControls";
@@ -325,6 +329,14 @@ export default function Menu() {
     setModalOpen(true);
   }
 
+  // Domingo Crazy agotado: el botón del banner abre la recomendada del día
+  // (con su precio de recomendada), igual que su propio banner.
+  function openFeaturedFromCrazy(evt) {
+    if (!featuredBurger) return;
+    setModalSkipScroll(true);
+    openBurger(featuredBurger, evt);
+  }
+
   function addBurgerToCart(
     burger,
     size,
@@ -434,6 +446,9 @@ export default function Menu() {
           <DomingoCrazyBanner
             burger={burgersById[DOMINGO_CRAZY_BURGER_ID]}
             unavailable={isItemUnavailable(burgersById[DOMINGO_CRAZY_BURGER_ID])}
+            soldOut={DOMINGO_CRAZY_SOLD_OUT}
+            altBurger={featuredBurger}
+            onOrderAlt={openFeaturedFromCrazy}
             onOrder={() =>
               addDomingoCrazyBurger({
                 burger: burgersById[DOMINGO_CRAZY_BURGER_ID],

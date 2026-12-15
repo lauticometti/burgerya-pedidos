@@ -17,6 +17,7 @@ import {
   DOMINGO_CRAZY_SIZE,
   DOMINGO_CRAZY_PRICE,
   DOMINGO_CRAZY_OFFER_ID,
+  DOMINGO_CRAZY_SOLD_OUT,
 } from "./domingoCrazy";
 import {
   isTriplePromoActive,
@@ -92,9 +93,17 @@ function getDailyFeatureOffer(burger, size, date = getStoreNow()) {
 }
 
 // Domingo Crazy (ver utils/domingoCrazy.js): solo la Cheese doble, solo por fecha.
-function getDomingoCrazyOffer(burger, size, date = getStoreNow()) {
+// Agotada (DOMINGO_CRAZY_SOLD_OUT) ya no se vende a $11.500, salvo las líneas
+// que ya estaban en el carrito (keepDomingoCrazy, ver CartProvider).
+function getDomingoCrazyOffer(
+  burger,
+  size,
+  date = getStoreNow(),
+  { soldOut = DOMINGO_CRAZY_SOLD_OUT, keepDomingoCrazy = false } = {},
+) {
   if (burger?.id !== DOMINGO_CRAZY_BURGER_ID || size !== DOMINGO_CRAZY_SIZE) return null;
   if (!isDomingoCrazyDay(getArgentinaTimeParts(date).dateKey)) return null;
+  if (soldOut && !keepDomingoCrazy) return null;
   return {
     id: DOMINGO_CRAZY_OFFER_ID,
     finalPrice: DOMINGO_CRAZY_PRICE,
@@ -134,14 +143,14 @@ function matchesOffer(offer, burger, size) {
   return true;
 }
 
-function getActiveOffer(burger, size, date = getStoreNow()) {
+function getActiveOffer(burger, size, date = getStoreNow(), options = {}) {
   let best = null;
   const basePrice = burger?.prices?.[size];
   const offers = [
     getAutomaticOffer(burger, size, date),
     getDailyFeatureOffer(burger, size, date),
     getFlash15Offer(burger, size, date),
-    getDomingoCrazyOffer(burger, size, date),
+    getDomingoCrazyOffer(burger, size, date, options),
     getTriplePromoOffer(burger, size, date),
     ...BURGER_PRICE_OFFERS,
   ].filter(Boolean);
@@ -176,7 +185,7 @@ function getActiveOffer(burger, size, date = getStoreNow()) {
   return best;
 }
 
-export function getBurgerPriceInfo(burger, size, date = getStoreNow()) {
+export function getBurgerPriceInfo(burger, size, date = getStoreNow(), options = {}) {
   const basePrice = burger?.prices?.[size];
   if (typeof basePrice !== "number") {
     return {
@@ -190,7 +199,7 @@ export function getBurgerPriceInfo(burger, size, date = getStoreNow()) {
     };
   }
 
-  const activeOffer = getActiveOffer(burger, size, date);
+  const activeOffer = getActiveOffer(burger, size, date, options);
   const finalPrice =
     typeof activeOffer?.finalPrice === "number"
       ? activeOffer.finalPrice
