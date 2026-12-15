@@ -6,6 +6,10 @@ import { getBurgerPriceInfo } from "./burgerPricing";
 import { getComboDrinks, getComboDrinksTotal, stripComboDrinks } from "./combos";
 import { getCategory } from "./itemGrouping";
 import { buildWhatsAppText } from "./whatsapp";
+import { __setDomingoCrazyDateKeyForTests } from "./domingoCrazy";
+
+// Simula el Crazy del 13/12/2026 (hoy el código no tiene fecha: DATE_KEY = null).
+__setDomingoCrazyDateKeyForTests("2026-12-13");
 
 const byId = (id) => burgers.find((b) => b.id === id);
 // Jueves 10/12/2026 21:00 de Buenos Aires: recomendada Smoklahoma.

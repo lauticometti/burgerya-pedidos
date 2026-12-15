@@ -6,6 +6,10 @@ import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 import { DOMINGO_CRAZY_OFFER_ID } from "../../utils/domingoCrazy";
 import { isItemUnavailable } from "../../utils/availability";
 import DomingoCrazyBanner from "./DomingoCrazyBanner";
+import { __setDomingoCrazyDateKeyForTests } from "../../utils/domingoCrazy";
+
+// Simula el Crazy del 13/12/2026 (hoy el código no tiene fecha: DATE_KEY = null).
+__setDomingoCrazyDateKeyForTests("2026-12-13");
 
 const TODAY = new Date("2026-12-13T21:00:00-03:00");
 const cheese = burgers.find((b) => b.id === "cheese");

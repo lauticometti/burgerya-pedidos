@@ -3,6 +3,10 @@ import { describe, expect, it, vi } from "vitest";
 import { burgers } from "../../data/menu";
 import { toast } from "../../utils/toast";
 import { addDomingoCrazyBurger, DOMINGO_CRAZY_ADDED_MESSAGE } from "./domingoCrazyOrder";
+import { __setDomingoCrazyDateKeyForTests } from "../../utils/domingoCrazy";
+
+// Simula el Crazy del 13/12/2026 (hoy el código no tiene fecha: DATE_KEY = null).
+__setDomingoCrazyDateKeyForTests("2026-12-13");
 
 // Estos tests son del Crazy ACTIVO: fijan el interruptor "se terminaron" en
 // false para que sigan valiendo aunque en main se pase a true.
