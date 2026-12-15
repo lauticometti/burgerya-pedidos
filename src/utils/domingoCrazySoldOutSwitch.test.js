@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { burgers } from "../data/menu";
 import { getBurgerPriceInfo } from "./burgerPricing";
 import { getComboBurgers } from "../pages/Combos/comboOrder";
+import { __setDomingoCrazyDateKeyForTests } from "./domingoCrazy";
+
+// Simula el Crazy del 13/12/2026 (hoy el código no tiene fecha: DATE_KEY = null).
+__setDomingoCrazyDateKeyForTests("2026-12-13");
 
 // El interruptor real en true (lo que pasa cuando se avisa "se terminaron").
 vi.mock("./domingoCrazy", async (importOriginal) => ({

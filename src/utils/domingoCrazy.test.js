@@ -7,6 +7,10 @@ import { evaluateCoupon, evaluateDbardoStack } from "./coupons";
 import { buildWhatsAppText } from "./whatsapp";
 import { getDailyFeature } from "./dailyFeaturePromo";
 import { DOMINGO_CRAZY_BLOCKED_MESSAGE } from "./domingoCrazy";
+import { __setDomingoCrazyDateKeyForTests } from "./domingoCrazy";
+
+// Simula el Crazy del 13/12/2026 (hoy el código no tiene fecha: DATE_KEY = null).
+__setDomingoCrazyDateKeyForTests("2026-12-13");
 
 // Estos tests son del Crazy ACTIVO: fijan el interruptor "se terminaron" en
 // false para que sigan valiendo aunque en main se pase a true.
