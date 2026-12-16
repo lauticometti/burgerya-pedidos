@@ -20,7 +20,7 @@ import styles from "./OsCheckoutSection.module.css";
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
 // El botón "Confirmar pedido" está en la barra de abajo (Carrito.jsx llama a `submit` por la ref).
-// Nada sale por WhatsApp: si algo no se puede pedir se le dice que lo saque; si el OS no responde, que reintente.
+// WhatsApp aparece SOLO si el OS no responde (`fallback`). Si algo no se puede pedir, se le dice que lo saque.
 
 const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   { form, items, totals, hasPromo, canSend, isClosed, onState },
@@ -34,12 +34,11 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const [outage, setOutage] = React.useState(false);
   const [couponInput, setCouponInput] = React.useState("");
   const [couponCode, setCouponCode] = React.useState("");
-  const [retry, setRetry] = React.useState(0);
 
   const { lines, unsupported } = React.useMemo(() => cartToOsLines(items), [items]);
   const [quote, setQuote] = React.useState(null);
   const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false, message: null });
-  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode, retry]);
+  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode]);
   const reason = hasPromo ? "tiene una promo que ya no está disponible" : unsupported;
   React.useEffect(() => {
     if (reason) return undefined;
@@ -112,7 +111,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       }
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
-      // Se puede volver a tocar "Confirmar": la clave de idempotencia evita pedidos repetidos.
+      if (err.outage) setOutage(true);
       setError(err.message);
       setBusy(false);
     }
@@ -121,8 +120,8 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   React.useImperativeHandle(ref, () => ({ submit }));
   const total = view.kind === "ok" ? view.total : null;
   React.useEffect(() => {
-    onState?.({ canSubmit, busy, total });
-  }, [canSubmit, busy, total, onState]);
+    onState?.({ fallback: outage && !reason, canSubmit, busy, total });
+  }, [outage, reason, canSubmit, busy, total, onState]);
 
   if (reason) {
     return (
@@ -160,18 +159,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
         ) : quoteState.message ? (
           <span className={styles.error}>{quoteState.message}</span>
         ) : (
-          <span className={styles.note}>
-            No pudimos conectar con el local.{" "}
-            <Button
-              size="sm"
-              onClick={() => {
-                setOutage(false);
-                setQuoteState({ loading: true, failed: false, message: null });
-                setRetry((n) => n + 1);
-              }}>
-              Reintentar
-            </Button>
-          </span>
+          <span className={styles.note}>No pudimos confirmar el total. Mandá el pedido por WhatsApp con el botón de abajo.</span>
         )}
       </div>
       {view.changed ? (

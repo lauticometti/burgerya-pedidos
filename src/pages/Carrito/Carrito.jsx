@@ -312,10 +312,10 @@ export default function Carrito() {
     burgersById,
   });
   const sendEnabled = !isClosed && canSend;
-  // Checkout del OS: la barra de abajo confirma SIEMPRE en el OS. Nada sale por WhatsApp.
+  // Checkout del OS: la barra de abajo confirma en el OS; WhatsApp solo si el OS no responde.
   const osRef = React.useRef(null);
-  const [osState, setOsState] = React.useState({ canSubmit: false, busy: false, total: null });
-  const useOs = OS_CHECKOUT && step === 2;
+  const [osState, setOsState] = React.useState({ fallback: false, canSubmit: false, busy: false, total: null });
+  const useOs = OS_CHECKOUT && step === 2 && !osState.fallback;
 
   // Revalida la campaña con la hora de este instante, justo antes de abrir
   // WhatsApp: una pestaña abierta desde antes de las 21:00 (o con un horario
@@ -690,7 +690,7 @@ export default function Carrito() {
         </>
       )}
       {step === 2 && OS_CHECKOUT ? (
-        // Checkout contra Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL).
+        // Checkout contra Burger Ya OS (apagado sin VITE_OS_FUNCTIONS_URL). WhatsApp solo si el OS no responde.
         <OsCheckoutSection
           ref={osRef}
           form={{ deliveryMode, name, address, selectedLocation, cross, pay, payCashAmount, notes, whenMode, whenSlot }}
