@@ -5,8 +5,8 @@ import { sendToOs } from "./send";
 const step = (key) => STEPS.find((s) => s.key === key);
 
 describe("preguntas", () => {
-  it("descartan solo las cuatro condiciones, con su motivo", () => {
-    expect(STEPS.filter((s) => s.discard).map((s) => s.discard)).toEqual(["menor", "dias", "horario", "cruce"]);
+  it("descartan solo las cinco condiciones, con su motivo", () => {
+    expect(STEPS.filter((s) => s.discard).map((s) => s.discard)).toEqual(["menor", "dias", "feriados", "horario", "cruce"]);
     expect(discardReason(step("mayor"), { mayor: "no" })).toBe("menor");
     expect(discardReason(step("mayor"), { mayor: "si" })).toBeNull();
     expect(discardReason(step("cruce"), { cruce: "si" })).toBe("cruce");
