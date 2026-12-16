@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
+import TopNotices from "./components/alerts/TopNotices";
 import BottomCartBar from "./components/cart/BottomCartBar";
 import Menu from "./pages/Menu/Menu";
 // PROMOS DADAS DE BAJA (2026-08-14). La pagina seguia viva: no habia link en la
@@ -341,6 +342,7 @@ export default function App() {
   return (
     <>
       <ToastHost />
+      <TopNotices />
       <Routes>
         <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
 

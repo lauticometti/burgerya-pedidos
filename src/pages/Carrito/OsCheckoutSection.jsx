@@ -15,6 +15,7 @@ import {
 import { normalizeArPhone, PHONE_HELP } from "../../utils/phone";
 import { formatMoney } from "../../utils/formatMoney";
 import styles from "./OsCheckoutSection.module.css";
+import { saveCurrentOrder } from "../../utils/currentOrder";
 
 // Solo se muestra con VITE_OS_FUNCTIONS_URL (checkout contra Burger Ya OS).
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
@@ -109,6 +110,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       } catch {
         /* sin storage: no hay carrito guardado que vaciar */
       }
+      saveCurrentOrder(result);
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
       if (err.outage) setOutage(true);
