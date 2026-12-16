@@ -1,3 +1,4 @@
+import { buildPapasCartItem } from "../pages/Papas/papasUtils";
 import { describe, expect, it } from "vitest";
 import { buildOsPayload, cartToOsLines, slotToIso } from "./osCheckout";
 
@@ -135,5 +136,14 @@ describe("WhatsApp solo si el OS se cae", () => {
     const closed = reply(400, { error: { status: "FAILED_PRECONDITION", message: "Estamos cerrados." } });
     await expect(callOs("x", {}, "falló", closed)).rejects.toMatchObject({ outage: false });
     await expect(callOs("x", {}, "falló", reply(200, { result: { ok: 1 } }))).resolves.toEqual({ ok: 1 });
+  });
+});
+
+describe("papas sueltas del menú y de /papas", () => {
+  it("entran al OS (nada queda afuera)", () => {
+    for (const [size, productId] of [["chica", "porcion_extra"], ["grande", "porcion_grande_solas"]]) {
+      const item = buildPapasCartItem(size, { id: "sola", price: 1 });
+      expect(cartToOsLines([item])).toEqual({ lines: [{ type: "papas", productId, qty: 1 }], unsupported: null });
+    }
   });
 });

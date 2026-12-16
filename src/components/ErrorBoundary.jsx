@@ -41,7 +41,7 @@ export default class ErrorBoundary extends React.Component {
           Algo salió mal al cargar la página.
         </p>
         <p style={{ fontSize: 14, opacity: 0.75, margin: 0, maxWidth: 320 }}>
-          Probá recargar. Si sigue sin funcionar, escribinos por WhatsApp para hacer el pedido.
+          Probá recargar en un momento.
         </p>
         <button
           type="button"

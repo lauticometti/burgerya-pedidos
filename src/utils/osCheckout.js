@@ -9,7 +9,7 @@
 // CUPONES que cargan los dueños en el OS (el cliente escribe el código en el
 // paso 2). Las promos viejas de la web (Coca de regalo, picks, ofertas) no se
 // migraron: si el carrito trae algo de eso, va por WhatsApp. WhatsApp queda
-// SOLO como último recurso: promo no migrada o el OS caído. El servidor además
+// No se usa: todo pedido entra al OS. Si algo no se puede, se le pide al cliente sacarlo o reintentar. El servidor además
 // compara el total que vio el cliente con el suyo y rechaza si no coinciden.
 
 import { safeRandomUUID } from "./uuid";
@@ -36,6 +36,9 @@ export function isOsCheckoutEnabled() {
 
 const ids = (list) => (list || []).map((x) => x?.id).filter(Boolean);
 const PAPAS_KEYS = {
+  // Sección "papas extra" del menú y página /papas.
+  "papas:chica": "porcion_extra",
+  "papas:grande": "porcion_grande_solas",
   "papas:chica:solas": "porcion_extra",
   "papas:porcion_extra": "porcion_extra",
   "papas:porcion_grande_solas": "porcion_grande_solas",
@@ -200,7 +203,7 @@ export function idempotencyKeyFor(payloadWithoutKey) {
 
 /** Llama a createOrder. */
 export function createOsOrder(payload) {
-  return callOs("createOrder", { ...payload, ...pruebaField() }, "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
+  return callOs("createOrder", { ...payload, ...pruebaField() }, "No pudimos registrar el pedido. Probá de nuevo en un momento.");
 }
 
 /** Cotización del servidor (precios, recomendada, regalo, cupón, envío). La web muestra esto, no recalcula. */

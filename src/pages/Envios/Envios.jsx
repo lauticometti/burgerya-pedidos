@@ -68,8 +68,7 @@ export default function Envios() {
         <div className={styles.tip}>
           <span className={styles.tipBadge}>2</span>
           <div className={styles.tipBody}>
-            Si quedas muy cerca del borde entre zonas, escribinos por WhatsApp y
-            te confirmamos el valor final.
+            Para ver tu envío exacto, marcá tu ubicación en el mapa al hacer el pedido.
           </div>
         </div>
       </div>

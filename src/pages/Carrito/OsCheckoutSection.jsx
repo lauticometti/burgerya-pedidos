@@ -20,7 +20,7 @@ import styles from "./OsCheckoutSection.module.css";
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
 // El botón "Confirmar pedido" está en la barra de abajo (Carrito.jsx llama a `submit` por la ref).
-// WhatsApp aparece SOLO como último recurso: promo que el OS no maneja, o el OS caído (`fallback`).
+// Nada sale por WhatsApp: si algo no se puede pedir se le dice que lo saque; si el OS no responde, que reintente.
 
 const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   { form, items, totals, hasPromo, canSend, isClosed, onState },
@@ -34,12 +34,13 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const [outage, setOutage] = React.useState(false);
   const [couponInput, setCouponInput] = React.useState("");
   const [couponCode, setCouponCode] = React.useState("");
+  const [retry, setRetry] = React.useState(0);
 
   const { lines, unsupported } = React.useMemo(() => cartToOsLines(items), [items]);
   const [quote, setQuote] = React.useState(null);
   const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false, message: null });
-  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode]);
-  const reason = hasPromo ? "tu pedido tiene una promo de la web" : unsupported;
+  const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode, retry]);
+  const reason = hasPromo ? "tiene una promo que ya no está disponible" : unsupported;
   React.useEffect(() => {
     if (reason) return undefined;
     let alive = true;
@@ -74,9 +75,9 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const phoneBad = String(phone).trim() !== "" && !phoneOk;
   const coupon = quote?.coupon ?? null;
   const couponPending = Boolean(couponCode) && (quoteState.loading || !coupon || coupon.code !== normalize(couponCode));
-  const fallback = Boolean(reason) || outage;
+  const blocked = Boolean(reason) || outage;
   const canSubmit =
-    !fallback &&
+    !blocked &&
     !isClosed &&
     canSend &&
     phoneOk &&
@@ -111,7 +112,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       }
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
-      if (err.outage) setOutage(true);
+      // Se puede volver a tocar "Confirmar": la clave de idempotencia evita pedidos repetidos.
       setError(err.message);
       setBusy(false);
     }
@@ -120,13 +121,13 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   React.useImperativeHandle(ref, () => ({ submit }));
   const total = view.kind === "ok" ? view.total : null;
   React.useEffect(() => {
-    onState?.({ fallback, canSubmit, busy, total });
-  }, [fallback, canSubmit, busy, total, onState]);
+    onState?.({ canSubmit, busy, total });
+  }, [canSubmit, busy, total, onState]);
 
   if (reason) {
     return (
       <Card className={styles.card}>
-        <div className={styles.note}>Este pedido va por WhatsApp ({reason}). Mandalo con el botón de abajo.</div>
+        <div className={styles.note}>No podemos tomar el pedido así: {reason}. Volvé a “1. pedido” y sacalo para seguir.</div>
       </Card>
     );
   }
@@ -159,7 +160,18 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
         ) : quoteState.message ? (
           <span className={styles.error}>{quoteState.message}</span>
         ) : (
-          <span className={styles.note}>No pudimos confirmar el total. Mandá el pedido por WhatsApp con el botón de abajo.</span>
+          <span className={styles.note}>
+            No pudimos conectar con el local.{" "}
+            <Button
+              size="sm"
+              onClick={() => {
+                setOutage(false);
+                setQuoteState({ loading: true, failed: false, message: null });
+                setRetry((n) => n + 1);
+              }}>
+              Reintentar
+            </Button>
+          </span>
         )}
       </div>
       {view.changed ? (

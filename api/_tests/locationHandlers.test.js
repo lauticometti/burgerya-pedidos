@@ -316,7 +316,7 @@ describe("configuracion y errores del proveedor", () => {
     await autocomplete(makeReq({ input: "Malaspina 1602", sessionToken: "tok-1" }), res);
     expect(res.statusCode).toBe(503);
     expect(res.body.error).toBe("not_configured");
-    expect(res.body.message).toMatch(/WhatsApp/);
+    expect(res.body.message).toMatch(/mapa/);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

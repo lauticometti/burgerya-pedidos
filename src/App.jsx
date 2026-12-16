@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
-import WhatsAppFab from "./components/ui/WhatsAppFab";
 import BottomCartBar from "./components/cart/BottomCartBar";
 import Menu from "./pages/Menu/Menu";
 // PROMOS DADAS DE BAJA (2026-08-14). La pagina seguia viva: no habia link en la
@@ -301,24 +300,6 @@ function MaintenancePage() {
         }}>
         Estamos actualizando el sistema de pedidos.
       </p>
-      <a
-        href="https://wa.me/5491134158607"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          marginTop: "0.5rem",
-          display: "inline-block",
-          padding: "0.75rem 1.5rem",
-          background: "#fff",
-          color: "#0f0f0f",
-          fontWeight: 700,
-          fontSize: "0.95rem",
-          borderRadius: "999px",
-          textDecoration: "none",
-          letterSpacing: "0.01em",
-        }}>
-        Para pedir, escribinos por WhatsApp
-      </a>
     </div>
   );
 }
@@ -381,7 +362,6 @@ export default function App() {
         )}
       </Routes>
       {!isCheeseburgerDayActive && <BottomCartBar />}
-      {!isCheeseburgerDayActive && <WhatsAppFab />}
     </>
   );
 }
