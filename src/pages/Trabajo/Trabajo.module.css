@@ -1,0 +1,171 @@
+/* /trabajo: blanco y negro como el resto del sitio; solo tokens de styles/global.css. */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) calc(48px + env(safe-area-inset-bottom, 0px));
+  line-height: 1.45;
+}
+.preview {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.title {
+  font-size: clamp(44px, 14vw, 68px);
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.98;
+  margin: 28px 0 20px;
+}
+.title:focus,
+.ask:focus {
+  outline: none;
+}
+.lead {
+  font-size: 18px;
+}
+.facts {
+  margin: 0;
+  border-top: 2px solid var(--line);
+}
+.facts dt {
+  font-weight: 900;
+  margin-top: 14px;
+}
+.facts dd {
+  margin: 2px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+.truth {
+  font-weight: 900;
+  font-size: 18px;
+  margin: 22px 0;
+}
+.progress {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 18px 0 6px;
+}
+.bar {
+  height: 4px;
+  background: var(--soft);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.question {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.question legend {
+  padding: 0;
+}
+.ask {
+  font-size: clamp(26px, 7.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+  margin: 22px 0 16px;
+}
+.help {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border: 2px solid var(--hair);
+  border-radius: var(--radius);
+  font-size: 17px;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+.option input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: currentColor;
+}
+.field {
+  display: block;
+  margin: 14px 0;
+}
+.field span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+/* 16px o más: iOS no hace zoom al tocar el campo. */
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  resize: vertical;
+}
+.actions {
+  display: flex;
+  gap: var(--gap);
+  margin-top: 22px;
+}
+.primary,
+.back {
+  min-height: 54px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+}
+.primary {
+  flex: 1;
+  width: 100%;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.back {
+  padding: 0 20px;
+  background: transparent;
+  color: var(--text);
+}
+.primary:disabled {
+  opacity: 0.35;
+}
+.page :is(button, input, textarea):focus-visible,
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--line);
+  outline-offset: 3px;
+}
+.error {
+  border-left: 4px solid var(--line);
+  padding: 6px 12px;
+  font-weight: 700;
+}
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import Trabajo from "./pages/Trabajo/Trabajo";
 import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
 import WhatsAppFab from "./components/ui/WhatsAppFab";
@@ -333,6 +334,9 @@ const DBADMIN_ROUTE_ELEMENT = <Navigate to="/" replace />;
 export default function App() {
   // Stock del OS: cuando llega, se vuelve a dibujar (ver utils/osStoreState.js).
   useStoreStateVersion();
+  const { pathname } = useLocation();
+  // Búsqueda de planchero: se ve aunque el local esté cerrado o sold out, y sin carrito ni botón de WhatsApp.
+  if (/^\/trabajo\/?$/.test(pathname)) return <Trabajo />;
   // Sold out: tapa toda la web con el aviso.
   // Para desactivar: SOLD_OUT_ENABLED = false en pages/SoldOut/soldOutConfig.js.
   if (SOLD_OUT_ENABLED) {

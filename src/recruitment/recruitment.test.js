@@ -1,0 +1,49 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { STEPS, discardReason, stepComplete, toPayload } from "./questions";
+import { sendToOs } from "./send";
+
+const step = (key) => STEPS.find((s) => s.key === key);
+
+describe("preguntas", () => {
+  it("descartan solo las cuatro condiciones, con su motivo", () => {
+    expect(STEPS.filter((s) => s.discard).map((s) => s.discard)).toEqual(["menor", "dias", "horario", "cruce"]);
+    expect(discardReason(step("mayor"), { mayor: "no" })).toBe("menor");
+    expect(discardReason(step("mayor"), { mayor: "si" })).toBeNull();
+    expect(discardReason(step("cruce"), { cruce: "si" })).toBe("cruce");
+    expect(discardReason(step("cruce"), { cruce: "no" })).toBeNull();
+    expect(discardReason(step("neighborhood"), { neighborhood: "otro" })).toBeNull();
+  });
+  it("no deja avanzar sin responder; la referencia es opcional", () => {
+    expect(stepComplete(step("start"), {})).toBe(false);
+    expect(stepComplete(step("start"), { start: "ya" })).toBe(true);
+    expect(stepComplete(step("reference"), {})).toBe(true);
+    expect(stepComplete(step("whatsapp"), { whatsapp: "2345 6789" })).toBe(false);
+    expect(stepComplete(step("whatsapp"), { whatsapp: "11 2345-6789" })).toBe(true);
+  });
+  it("no manda las respuestas de descarte ni campos de más", () => {
+    const payload = toPayload({ mayor: "si", name: " Ana ", extra: "x" });
+    expect(payload.name).toBe("Ana");
+    expect(Object.keys(payload).sort()).toEqual(
+      ["experience", "foodCard", "instagram", "name", "neighborhood", "previousWork", "referenceName", "referencePhone", "ride", "start", "whatsapp"],
+    );
+  });
+});
+
+describe("envío", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const reply = (body) => vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => body }));
+
+  it("usa el formato de las funciones del OS", async () => {
+    reply({ result: { ok: true } });
+    await sendToOs("https://os.test", { discard: "menor" });
+    expect(fetch).toHaveBeenCalledWith("https://os.test/submitJobApplication", expect.objectContaining({ body: '{"data":{"discard":"menor"}}' }));
+  });
+  it("muestra el mensaje del OS y tapa los errores técnicos", async () => {
+    reply({ error: { message: "Revisá el WhatsApp.", status: "FAILED_PRECONDITION" } });
+    await expect(sendToOs("x", {})).rejects.toThrow("Revisá el WhatsApp.");
+    reply({ error: { message: "INTERNAL", status: "INTERNAL" } });
+    await expect(sendToOs("x", {})).rejects.toThrow("No pudimos enviar");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
+    await expect(sendToOs("x", {})).rejects.toThrow("No pudimos enviar");
+  });
+});
