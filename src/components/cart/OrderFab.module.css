@@ -1,0 +1,18 @@
+.fab {
+  position: fixed;
+  right: var(--page-padding);
+  bottom: calc(var(--bottom-bar-h, 0px) + 14px + env(safe-area-inset-bottom, 0px));
+  z-index: 44; /* bajo "ver pedido" (45) y los popups (50+) */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}

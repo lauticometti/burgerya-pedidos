@@ -57,7 +57,6 @@ import CokePromoModal from "../../components/carrito/CokePromoModal";
 import useCokePromoModal from "../Carrito/useCokePromoModal";
 import SectionNav from "./SectionNav";
 import InfoBlock from "../../components/info/InfoBlock";
-import { MENU_ANCHOR } from "../../components/nav/BottomNav";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { isCokePromoAvailable, canOfferCokePromo, isCokePromoEligibleSize } from "../../utils/cokePromo";
 import CokeGiftFeature from "../../components/promos/CokeGiftFeature";
@@ -530,7 +529,7 @@ export default function Menu() {
           headClassName={styles.sectionHead}
         />
 
-        <div className={`${styles.sectionHead} ${styles.menuAnchor}`} id={MENU_ANCHOR}>
+        <div className={styles.sectionHead}>
           <h2 className={styles.sectionTitle}>burgers.</h2>
           <p className={styles.sectionSub}>todas con papas.</p>
           <MatchDayBadge>Las titulares</MatchDayBadge>

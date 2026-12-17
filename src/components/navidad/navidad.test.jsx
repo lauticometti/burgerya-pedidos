@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { isNavidadActive } from "./navidadConfig";
+import { isNavidadActive, navidadLevel, resolvePreviewDay } from "./navidadConfig";
 import InfoBlock from "../info/InfoBlock";
 
 const day = (dateKey) => ({ dateKey });
@@ -14,11 +14,30 @@ describe("tema navideño", () => {
     expect(isNavidadActive(day("2027-01-07"))).toBe(false);
     expect(isNavidadActive(day("2027-02-01"))).toBe(false);
   });
+
+  it("la deco suma un nivel por día y no baja hasta el final", () => {
+    expect(navidadLevel(day("2026-12-16"))).toBe(0);
+    expect(navidadLevel(day("2026-12-17"))).toBe(1);
+    expect(navidadLevel(day("2026-12-18"))).toBe(2);
+    expect(navidadLevel(day("2026-12-19"))).toBe(3);
+    expect(navidadLevel(day("2026-12-20"))).toBe(4);
+    expect(navidadLevel(day("2026-12-31"))).toBe(4);
+    expect(navidadLevel(day("2027-01-07"))).toBe(0);
+  });
+
+  it("?navidad=fecha solo funciona fuera de producción", () => {
+    const search = "?navidad=2026-12-20";
+    expect(resolvePreviewDay({ search, vercelEnv: "preview", hostname: "x.vercel.app" })).toBe("2026-12-20");
+    expect(resolvePreviewDay({ search, vercelEnv: "production", hostname: "burgerya.com.ar" })).toBeNull();
+    expect(resolvePreviewDay({ search, vercelEnv: "preview", hostname: "burgerya.com.ar" })).toBeNull();
+    expect(resolvePreviewDay({ search, vercelEnv: "", hostname: "localhost", isDev: false })).toBeNull();
+    expect(resolvePreviewDay({ search: "?navidad=hoy", vercelEnv: "preview" })).toBeNull();
+  });
 });
 
 describe("bloque de info", () => {
   it("con Navidad: aviso de las fiestas + datos fijos", () => {
-    const html = renderToStaticMarkup(<InfoBlock navidad />);
+    const html = renderToStaticMarkup(<InfoBlock navidad level={1} />);
     expect(html).toContain("24 y 31 cerrado");
     expect(html).toContain("25 y 1/1 abierto");
     expect(html).toContain("Malaspina 1602, Hurlingham");
@@ -27,25 +46,15 @@ describe("bloque de info", () => {
   });
 
   it("después del 7/1: solo los datos fijos", () => {
-    const html = renderToStaticMarkup(<InfoBlock navidad={false} />);
+    const html = renderToStaticMarkup(<InfoBlock navidad={false} level={0} />);
     expect(html).not.toContain("cerrado");
     expect(html).toContain("Malaspina 1602, Hurlingham");
   });
 });
 
-describe("barra de navegación inferior", () => {
-  const css = readFileSync("src/components/nav/BottomNav.module.css", "utf8");
-  it("solo en celular y respetando la safe-area del iPhone", () => {
-    expect(css).toMatch(/@media \(min-width: 768px\)\s*{\s*\.nav\s*{\s*display: none;/);
-    expect(css).toContain("env(safe-area-inset-bottom");
-  });
-  it("en celular el carrito vive en la barra: sin el rectángulo 'ver pedido'", () => {
-    const bar = readFileSync("src/components/cart/BottomCartBar.module.css", "utf8");
-    expect(bar).toMatch(/@media \(max-width: 767px\)\s*{\s*\.bar\s*{\s*display: none;/);
-  });
-  it("la página y las barras de abajo le dejan su lugar", () => {
-    expect(readFileSync("src/components/layout/Page.module.css", "utf8")).toContain("var(--bottom-nav-h, 0px)");
-    expect(readFileSync("src/components/layout/StickyBar.module.css", "utf8")).toContain("bottom: var(--bottom-nav-h, 0px)");
-    expect(readFileSync("src/components/cart/BottomCartBar.module.css", "utf8")).toContain("bottom: var(--bottom-nav-h, 0px)");
+describe("carrito en celular", () => {
+  it("la barra 'ver pedido' sigue sin cambios y no hay barra de navegación inferior", () => {
+    expect(readFileSync("src/components/cart/BottomCartBar.module.css", "utf8")).not.toContain("display: none");
+    expect(() => readFileSync("src/components/nav/BottomNav.jsx", "utf8")).toThrow();
   });
 });
