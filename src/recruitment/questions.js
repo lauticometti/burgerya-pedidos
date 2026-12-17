@@ -7,6 +7,29 @@ const YES_NO = options([
   ["no", "No"],
 ]);
 
+// Autoevaluación: no descarta a nadie; se ve en la tarjeta. Mismo orden que SELF_STATEMENTS del OS.
+export const SELF_STATEMENTS = [
+  "Me resulta fácil ponerme a hablar con gente que no conozco.",
+  "Sigo los pasos de cada tarea al pie de la letra para que salga bien.",
+  "Para mí, cumplir las normas del local está antes que lo que pida el cliente.",
+  "Prefiero defender lo que está bien, aunque eso traiga una discusión.",
+  "Prefiero resolver sobre la marcha antes que seguir un plan estricto.",
+  "Me entusiasma rotar de puesto y aprender cosas que no sé.",
+  "Trato de que el cliente se vaya conforme, aunque sea difícil.",
+  "Prefiero dominar una sola tarea hasta hacerla perfecta.",
+  "Mantengo la calma cuando el ritmo se pone muy intenso.",
+  "Tengo orden y siempre cumplo el horario.",
+  "Prefiero que las tareas sean previsibles y no cambien de golpe.",
+  "A veces descuido los detalles y me cuesta sostener una tarea repetitiva.",
+];
+const SCALE = options([
+  ["1", "Muy en desacuerdo"],
+  ["2", "En desacuerdo"],
+  ["3", "De acuerdo"],
+  ["4", "Muy de acuerdo"],
+]);
+const SELF_STEPS = SELF_STATEMENTS.map((title, i) => ({ key: `auto${i + 1}`, title, help: "¿Cuánto te identifica?", options: SCALE }));
+
 /** `discard` = motivo que se guarda si elige `discardOn`. Ahí termina el formulario. */
 export const STEPS = [
   { key: "mayor", title: "¿Sos mayor de 18 años?", options: YES_NO, discard: "menor", discardOn: "no" },
@@ -88,6 +111,7 @@ export const STEPS = [
       ["despues", "Más adelante"],
     ]),
   },
+  ...SELF_STEPS,
   {
     key: "name",
     title: "¿Cómo te llamás?",
