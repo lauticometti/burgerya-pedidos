@@ -102,6 +102,15 @@ export const STEPS = [
     ]),
   },
   {
+    key: "record",
+    title: "¿Tenés el certificado de antecedentes penales vigente?",
+    options: options([
+      ["tengo", "Sí, está vigente"],
+      ["tramite", "Está en trámite"],
+      ["no", "No lo tengo"],
+    ]),
+  },
+  {
     key: "start",
     title: "¿Desde cuándo podés empezar?",
     options: options([

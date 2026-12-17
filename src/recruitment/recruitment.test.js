@@ -21,14 +21,14 @@ describe("preguntas", () => {
     expect(stepComplete(step("whatsapp"), { whatsapp: "11 2345-6789" })).toBe(true);
   });
   it("suma las 12 de autoevaluación sin descartar", () => {
-    expect(STEPS).toHaveLength(27);
+    expect(STEPS).toHaveLength(28);
     expect(STEPS.filter((s) => s.key.startsWith("auto") && !s.discard)).toHaveLength(12);
   });
   it("no manda las respuestas de descarte ni campos de más", () => {
     const payload = toPayload({ mayor: "si", name: " Ana ", extra: "x" });
     expect(payload.name).toBe("Ana");
     expect(Object.keys(payload).filter((k) => !k.startsWith("auto")).sort()).toEqual(
-      ["experience", "foodCard", "instagram", "name", "neighborhood", "previousWork", "referenceName", "referencePhone", "ride", "start", "whatsapp"],
+      ["experience", "foodCard", "instagram", "name", "neighborhood", "previousWork", "record", "referenceName", "referencePhone", "ride", "start", "whatsapp"],
     );
   });
 });
