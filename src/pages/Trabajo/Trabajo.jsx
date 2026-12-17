@@ -171,7 +171,7 @@ export default function Trabajo() {
           </h1>
           <dl className={styles.facts}>
             <dt>Cuándo</dt>
-            <dd>Miércoles a domingo, todos, y los feriados. De 19 a 1:30.</dd>
+            <dd>Miércoles a domingo, todos, y los feriados. Hay que estar 19:20 (5 minutos de tolerancia), hasta la 1:30.</dd>
             <dt>Al llegar</dt>
             <dd>Uniforme y cofia, prender las planchas, puesto ordenado, preparar plancha y bacon.</dd>
             <dt>Durante y al cierre</dt>

@@ -37,7 +37,7 @@ export const STEPS = [
   { key: "mayor", title: "¿Sos mayor de 18 años?", options: YES_NO, discard: "menor", discardOn: "no" },
   { key: "dias", title: "¿Podés trabajar todos los miércoles, jueves, viernes, sábados y domingos?", options: YES_NO, discard: "dias", discardOn: "no" },
   { key: "feriados", title: "¿Podés trabajar los feriados?", options: YES_NO, discard: "feriados", discardOn: "no" },
-  { key: "horario", title: "¿Podés trabajar de 19 a 1:30?", options: YES_NO, discard: "horario", discardOn: "no" },
+  { key: "horario", title: "¿Podés trabajar de 19:20 a 1:30?", options: YES_NO, discard: "horario", discardOn: "no" },
   { key: "cruce", title: "¿Tenés otro trabajo o estudio que se cruce con esos días u horarios?", options: YES_NO, discard: "cruce", discardOn: "si" },
   {
     key: "neighborhood",
