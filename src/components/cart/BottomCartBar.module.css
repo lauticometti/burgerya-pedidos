@@ -2,13 +2,15 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--bottom-nav-h, 0px); /* encima de la barra de navegación (celular) */
   z-index: 45; /* sobre la barra superior (40), bajo los popups (50+) */
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 56px;
-  padding: 0.75rem var(--page-padding) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  /* Con la barra de navegación debajo, la safe-area ya la cubre ella. */
+  padding: 0.75rem var(--page-padding)
+    calc(0.75rem + max(0px, env(safe-area-inset-bottom, 0px) - var(--bottom-nav-h, 0px)));
   background: var(--bar-bg);
   color: var(--bar-text);
   border: var(--bar-border-w) solid var(--bar-border);

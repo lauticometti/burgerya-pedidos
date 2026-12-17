@@ -39,3 +39,8 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* Navidad: el punto del logo en rojo. */
+.xmasDot {
+  color: var(--xmas-red);
+}

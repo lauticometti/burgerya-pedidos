@@ -24,6 +24,11 @@
   scroll-margin-top: calc(var(--menu-sticky-h, 7rem) + 8px);
 }
 
+/* Destino del botón "Menú" de la barra inferior: queda justo bajo la barra fija. */
+.menuAnchor {
+  scroll-margin-top: calc(var(--menu-sticky-h, 7rem) + 8px);
+}
+
 /* La última sección llena al menos una pantalla bajo la barra: así Dips y
    Bebidas también pueden subir hasta quedar justo debajo de las pestañas. */
 .section:last-of-type {

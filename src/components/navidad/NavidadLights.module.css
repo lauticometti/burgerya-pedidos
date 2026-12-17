@@ -1,0 +1,70 @@
+/* Cable fino con lamparitas rojas, verdes y cálidas que titilan suave. */
+.strip {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 18px;
+  padding: 0 10px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 1px;
+  background: var(--hair-strong);
+}
+
+.bulb {
+  position: relative;
+  top: 5px;
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--xmas-red);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 1.5px;
+  width: 3px;
+  height: 3px;
+  background: var(--muted);
+}
+
+.bulb:nth-child(3n + 2) {
+  background: var(--xmas-green);
+  animation-delay: 0.8s;
+}
+
+.bulb:nth-child(3n) {
+  background: var(--xmas-warm);
+  animation-delay: 1.6s;
+}
+
+.bulb:nth-child(2n) {
+  top: 7px;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}

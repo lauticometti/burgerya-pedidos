@@ -3,23 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { useCart } from "../../store/useCart";
 import { formatMoney } from "../../utils/formatMoney";
 import usePulse from "../../hooks/usePulse";
+import useModalOpen from "../../hooks/useModalOpen";
 import styles from "./BottomCartBar.module.css";
 
 // Barra fija inferior "ver pedido · N · $total". Solo con ítems en el carrito;
 // oculta en carrito/checkout (ahí ya está "continuar"), en el admin y mientras
 // hay un popup abierto. Publica su alto en --bottom-bar-h para que la página
 // deje espacio y el botón de WhatsApp se suba por encima.
-function useModalOpen() {
-  const [open, setOpen] = React.useState(false);
-  React.useEffect(() => {
-    const check = () => setOpen(!!document.querySelector('[aria-modal="true"]'));
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => mo.disconnect();
-  }, []);
-  return open;
-}
 
 export default function BottomCartBar() {
   const cart = useCart();

@@ -4,6 +4,8 @@ import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
 import TopNotices from "./components/alerts/TopNotices";
 import BottomCartBar from "./components/cart/BottomCartBar";
+import BottomNav from "./components/nav/BottomNav";
+import NavidadLights from "./components/navidad/NavidadLights";
 import Menu from "./pages/Menu/Menu";
 // PROMOS DADAS DE BAJA (2026-08-14). La pagina seguia viva: no habia link en la
 // home, pero se llegaba por /envios -> TopNav -> "Promos", o entrando a /promos
@@ -346,6 +348,7 @@ export default function App() {
   return (
     <>
       <ToastHost />
+      <NavidadLights />
       <TopNotices />
       <Routes>
         <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
@@ -368,6 +371,7 @@ export default function App() {
         )}
       </Routes>
       {!isCheeseburgerDayActive && <BottomCartBar />}
+      {!isCheeseburgerDayActive && <BottomNav />}
     </>
   );
 }
