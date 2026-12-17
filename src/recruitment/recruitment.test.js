@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { STEPS, discardReason, stepComplete, toPayload } from "./questions";
+import { STEPS, discardReason, firstInvalidStep, stepComplete, stepErrors, stepForServerError, toPayload } from "./questions";
 import { clearProgress, loadProgress, saveProgress } from "./progress";
 import { searchIsOpen, sendToOs } from "./send";
 
@@ -86,5 +86,35 @@ describe("búsqueda abierta o cerrada", () => {
     expect(await searchIsOpen("x")).toBe(false);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     expect(await searchIsOpen("x")).toBe(true);
+  });
+});
+
+describe("cada error en su pantalla", () => {
+  const at = (key) => STEPS.indexOf(step(key));
+
+  it("el WhatsApp se valida con la regla del OS, no contando dígitos", () => {
+    for (const bad of ["", "2345 6789", "11 2345 67890", "1234567890123", "11 2345 678a"]) {
+      expect(stepErrors(step("whatsapp"), { whatsapp: bad }).whatsapp, bad).toMatch(/WhatsApp/);
+    }
+    for (const ok of ["11 2345 6789", "011 15 2345-6789", "+54 9 11 2345 6789", "15 2345 6789"]) {
+      expect(stepErrors(step("whatsapp"), { whatsapp: ok }), ok).toEqual({});
+    }
+  });
+  it("nombre, trabajo e Instagram avisan; el teléfono de referencia solo si lo escriben mal", () => {
+    expect(stepErrors(step("name"), { name: " a " }).name).toBeTruthy();
+    expect(stepErrors(step("previousWork"), {}).previousWork).toBeTruthy();
+    expect(stepErrors(step("instagram"), { instagram: "x" }).instagram).toBeTruthy();
+    expect(stepErrors(step("reference"), {})).toEqual({});
+    expect(stepErrors(step("reference"), { referenceName: "Ana", referencePhone: "4665" }).referencePhone).toBeTruthy();
+    expect(stepErrors(step("reference"), { referencePhone: "11 4665 1234" })).toEqual({});
+  });
+  it("un rechazo del OS lleva a su pantalla", () => {
+    expect(stepForServerError("Revisá el WhatsApp: poné código de área y número (ej. 11 2345 6789).", {})).toBe(at("whatsapp"));
+    expect(stepForServerError("Falta tu nombre.", {})).toBe(at("name"));
+    expect(stepForServerError("Falta dónde trabajaste.", {})).toBe(at("previousWork"));
+    expect(stepForServerError("Falta tu Instagram.", {})).toBe(at("instagram"));
+    expect(stepForServerError("Falta responder alguna pregunta.", {})).toBe(0);
+    expect(stepForServerError("No pudimos enviar tus respuestas.", {})).toBe(-1);
+    expect(firstInvalidStep({})).toBe(0);
   });
 });

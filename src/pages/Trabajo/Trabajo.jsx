@@ -1,7 +1,15 @@
 /* global __VERCEL_ENV__ */
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "../../components/brand/BrandLogo";
-import { STEPS, discardReason, stepComplete, toPayload } from "../../recruitment/questions";
+import {
+  STEPS,
+  discardReason,
+  firstInvalidStep,
+  stepComplete,
+  stepErrors,
+  stepForServerError,
+  toPayload,
+} from "../../recruitment/questions";
 import { clearProgress, loadProgress, saveProgress } from "../../recruitment/progress";
 import { searchIsOpen, sendToOs } from "../../recruitment/send";
 import { OS_FUNCTIONS_URL } from "../../utils/osCheckout";
@@ -29,10 +37,13 @@ export default function Trabajo() {
   const [result, setResult] = useState(null); // "enviado" | "descartado"
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [tried, setTried] = useState(false); // ya tocó "Siguiente" en esta pantalla: se ven los errores
+  const [fixing, setFixing] = useState(false); // volvió desde el final a corregir una respuesta
   const [website, setWebsite] = useState(""); // campo trampa para bots
   const heading = useRef(null);
   const step = STEPS[index];
   const last = index === STEPS.length - 1;
+  const fieldErrors = tried && step ? stepErrors(step, answers) : {};
 
   useEffect(() => {
     const previous = document.title;
@@ -55,6 +66,7 @@ export default function Trabajo() {
   function restart() {
     clearProgress(storage());
     setAnswers({});
+    setFixing(false);
     go(-1);
   }
 
@@ -65,12 +77,27 @@ export default function Trabajo() {
 
   function go(next) {
     setError("");
+    setTried(false);
     setIndex(next);
+  }
+
+  /** Lleva a la pantalla con el problema, con el aviso puesto; al corregirlo vuelve al final. */
+  function fix(at) {
+    go(at);
+    setTried(true);
+    setFixing(true);
   }
 
   async function submit(event) {
     event.preventDefault();
-    if (sending || !stepComplete(step, answers)) return;
+    if (sending) return;
+    if (!stepComplete(step, answers)) {
+      setTried(true);
+      // El aviso está debajo del campo: el foco va ahí para que se vea con el teclado abierto.
+      const bad = Object.keys(stepErrors(step, answers))[0];
+      event.currentTarget.querySelector(`[name="${bad}"]`)?.focus();
+      return;
+    }
     const discard = discardReason(step, answers);
     if (discard) {
       setResult("descartado");
@@ -78,7 +105,18 @@ export default function Trabajo() {
       if (OS_FUNCTIONS_URL) sendToOs(OS_FUNCTIONS_URL, { discard, website }).catch(() => {});
       return;
     }
-    if (!last) return go(index + 1);
+    if (!last && !fixing) return go(index + 1);
+    const invalid = firstInvalidStep(answers);
+    if (invalid >= 0) {
+      fix(invalid);
+      // En las de texto el aviso ya sale debajo del campo.
+      if (STEPS[invalid].options) setError("Falta responder esta pregunta.");
+      return;
+    }
+    if (!last) {
+      setFixing(false);
+      return go(STEPS.length - 1);
+    }
     if (PREVIEW) return setResult("enviado");
     setSending(true);
     setError("");
@@ -86,13 +124,18 @@ export default function Trabajo() {
       await sendToOs(OS_FUNCTIONS_URL, { answers: toPayload(answers), website });
       setResult("enviado");
     } catch (e) {
+      const at = stepForServerError(e.message, answers);
+      if (at >= 0 && at !== index) fix(at);
       setError(e.message);
     } finally {
       setSending(false);
     }
   }
 
-  const set = (key, value) => setAnswers((a) => ({ ...a, [key]: value }));
+  function set(key, value) {
+    setError("");
+    setAnswers((a) => ({ ...a, [key]: value }));
+  }
 
   return (
     <main className={styles.page}>
@@ -172,6 +215,9 @@ export default function Trabajo() {
                 <label key={f.key} className={styles.field}>
                   <span>{f.label}</span>
                   <Field
+                    name={f.key}
+                    aria-invalid={fieldErrors[f.key] ? true : undefined}
+                    aria-describedby={fieldErrors[f.key] ? `${f.key}-error` : undefined}
                     type={f.multiline ? undefined : f.type || "text"}
                     rows={f.multiline ? 3 : undefined}
                     maxLength={f.maxLength}
@@ -180,6 +226,11 @@ export default function Trabajo() {
                     value={answers[f.key] || ""}
                     onChange={(e) => set(f.key, e.target.value)}
                   />
+                  {fieldErrors[f.key] && (
+                    <span role="alert" id={`${f.key}-error`} className={styles.fieldError}>
+                      {fieldErrors[f.key]}
+                    </span>
+                  )}
                 </label>
               );
             })}
@@ -197,8 +248,8 @@ export default function Trabajo() {
             <button type="button" className={styles.back} disabled={sending} onClick={() => go(index - 1)}>
               Atrás
             </button>
-            <button type="submit" className={styles.primary} disabled={sending || !stepComplete(step, answers)}>
-              {sending ? "Enviando…" : last ? "Enviar" : "Siguiente"}
+            <button type="submit" className={styles.primary} disabled={sending || Boolean(step.options && !stepComplete(step, answers))}>
+              {sending ? "Enviando…" : last ? "Enviar" : fixing ? "Guardar y volver" : "Siguiente"}
             </button>
           </div>
           {last && <p className={styles.help}>Usamos tus datos solo para esta búsqueda.</p>}

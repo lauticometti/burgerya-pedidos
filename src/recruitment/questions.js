@@ -1,6 +1,8 @@
 // Formulario para planchero (/trabajo). Una pregunta por pantalla.
 // Los ids de las opciones los valida el OS (burger-ya-os, domain/jobs.ts): no cambiarlos de un solo lado.
 
+import { normalizeArPhone } from "../utils/phone";
+
 const options = (pairs) => pairs.map(([id, label]) => ({ id, label }));
 const YES_NO = options([
   ["si", "Sí"],
@@ -81,7 +83,7 @@ export const STEPS = [
     key: "previousWork",
     title: "¿Dónde trabajaste?",
     help: "El lugar y qué hacías. Si nunca trabajaste, escribilo así.",
-    fields: [{ key: "previousWork", label: "Dónde trabajaste", multiline: true, maxLength: 300, required: true }],
+    fields: [{ key: "previousWork", label: "Dónde trabajaste", multiline: true, maxLength: 300, required: true, error: "Contanos dónde trabajaste. Si nunca trabajaste, escribilo así." }],
   },
   {
     key: "reference",
@@ -89,7 +91,7 @@ export const STEPS = [
     help: "Opcional. Podés seguir sin completar.",
     fields: [
       { key: "referenceName", label: "Nombre", maxLength: 80 },
-      { key: "referencePhone", label: "Teléfono", maxLength: 30, type: "tel" },
+      { key: "referencePhone", label: "Teléfono", maxLength: 30, type: "tel", phone: true, error: "Revisá el teléfono: con código de área, o dejalo vacío." },
     ],
   },
   {
@@ -124,19 +126,19 @@ export const STEPS = [
   {
     key: "name",
     title: "¿Cómo te llamás?",
-    fields: [{ key: "name", label: "Nombre y apellido", maxLength: 80, required: true, autoComplete: "name" }],
+    fields: [{ key: "name", label: "Nombre y apellido", maxLength: 80, required: true, autoComplete: "name", error: "Escribí tu nombre y apellido." }],
   },
   {
     key: "whatsapp",
     title: "¿Cuál es tu WhatsApp?",
     help: "Con código de área. Ej.: 11 2345 6789",
-    fields: [{ key: "whatsapp", label: "WhatsApp", maxLength: 30, required: true, type: "tel", autoComplete: "tel", phone: true }],
+    fields: [{ key: "whatsapp", label: "WhatsApp", maxLength: 30, required: true, type: "tel", autoComplete: "tel", phone: true, error: "Revisá el WhatsApp: poné código de área y número (ej. 11 2345 6789)." }],
   },
   {
     key: "instagram",
     title: "¿Cuál es tu Instagram?",
     help: "Si no tenés, escribí: no tengo.",
-    fields: [{ key: "instagram", label: "Instagram", maxLength: 40, required: true, autoCapitalize: "none" }],
+    fields: [{ key: "instagram", label: "Instagram", maxLength: 40, required: true, autoCapitalize: "none", error: "Escribí tu Instagram. Si no tenés, poné: no tengo." }],
   },
 ];
 
@@ -145,14 +147,40 @@ export function discardReason(step, answers) {
   return step.discard && answers[step.key] === step.discardOn ? step.discard : null;
 }
 
-/** ¿Se puede pasar de pantalla? El WhatsApp se valida de verdad en el OS. */
+// Las mismas reglas que aplica el OS al recibir (burger-ya-os, domain/jobs.ts): lo que pasa acá, pasa allá.
+function fieldOk(field, answers) {
+  const value = (answers[field.key] || "").replace(/\s+/g, " ").trim();
+  if (!value) return !field.required;
+  if (field.phone) return /^[+()\d\s.-]+$/.test(value) && normalizeArPhone(value) !== null;
+  return !field.required || value.length >= 2;
+}
+
+/** Errores de una pantalla de texto, por campo. Vacío si está bien. */
+export function stepErrors(step, answers) {
+  return Object.fromEntries((step.fields || []).filter((f) => !fieldOk(f, answers)).map((f) => [f.key, f.error]));
+}
+
+/** ¿Se puede pasar de pantalla? */
 export function stepComplete(step, answers) {
   if (step.options) return step.options.some((o) => o.id === answers[step.key]);
-  return step.fields.every((f) => {
-    const value = (answers[f.key] || "").trim();
-    if (f.phone) return /^[+()\d\s.-]+$/.test(value) && value.replace(/\D/g, "").length >= 10;
-    return !f.required || value.length >= 2;
-  });
+  return Object.keys(stepErrors(step, answers)).length === 0;
+}
+
+/** Primera pantalla sin responder o con un error, o -1. */
+export function firstInvalidStep(answers) {
+  return STEPS.findIndex((s) => !stepComplete(s, answers));
+}
+
+/** A qué pantalla corresponde un rechazo del OS, o -1 si no se puede saber (ej. sin conexión). */
+export function stepForServerError(message, answers) {
+  const key = [
+    [/whatsapp/i, "whatsapp"],
+    [/tu nombre/i, "name"],
+    [/dónde trabajaste/i, "previousWork"],
+    [/instagram/i, "instagram"],
+  ].find(([pattern]) => pattern.test(message))?.[1];
+  if (key) return STEPS.findIndex((s) => s.fields?.some((f) => f.key === key));
+  return /falta responder/i.test(message) ? firstInvalidStep(answers) : -1;
 }
 
 /** Lo que se manda al OS: sin las preguntas que descartan (si llegó al final, las pasó). */
