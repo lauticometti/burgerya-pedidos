@@ -121,7 +121,7 @@ export function parsePaysWith(input, total) {
   return { pesos, error: null };
 }
 
-export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal, paysWithPesos = null, couponCode = null }) {
+export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, grandTotal, paysWithPesos = null, couponCode = null, transferHolder = "" }) {
   const isDelivery = form.deliveryMode === "Delivery";
   return {
     idempotencyKey,
@@ -141,6 +141,7 @@ export function buildOsPayload({ idempotencyKey, form, phone, consent, lines, gr
       paymentMethod: PAY[form.pay] || "efectivo",
       mixedCashPesos: form.pay === "Mixto" ? Number(form.payCashAmount) || null : null,
       cashPaysWithPesos: form.pay === "Efectivo" && paysWithPesos ? paysWithPesos : null,
+      transferHolder: form.pay !== "Efectivo" && transferHolder.trim() ? transferHolder.trim() : null,
       notes: form.notes || undefined,
     },
     lines,

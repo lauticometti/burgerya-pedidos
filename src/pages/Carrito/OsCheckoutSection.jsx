@@ -30,6 +30,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const [phone, setPhone] = React.useState("");
   const [consent, setConsent] = React.useState(true);
   const [paysWith, setPaysWith] = React.useState("");
+  const [holder, setHolder] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState(null);
   const [outage, setOutage] = React.useState(false);
@@ -73,6 +74,8 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const phoneNorm = normalizeArPhone(phone);
   const phoneOk = phoneNorm !== null;
   const phoneBad = String(phone).trim() !== "" && !phoneOk;
+  // Transferencia o mixto: el titular es obligatorio, para reconocer la plata en la cuenta.
+  const holderMissing = !isCash && holder.trim().length < 2;
   const coupon = quote?.coupon ?? null;
   const couponPending = Boolean(couponCode) && (quoteState.loading || !coupon || coupon.code !== normalize(couponCode));
   const blocked = Boolean(reason) || outage;
@@ -84,6 +87,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
     !busy &&
     view.kind === "ok" &&
     !couponPending &&
+    !holderMissing &&
     !paysWithParsed.error;
 
   const submit = async () => {
@@ -100,6 +104,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
         grandTotal: view.total,
         paysWithPesos: paysWithParsed.pesos,
         couponCode: coupon?.ok ? coupon.code : null,
+        transferHolder: holder,
       });
       const { idempotencyKey: _ignored, ...withoutKey } = base;
       const payload = { ...base, idempotencyKey: idempotencyKeyFor(withoutKey) };
@@ -217,7 +222,22 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
           />
           {paysWithParsed.error ? <div className={styles.error}>{paysWithParsed.error}</div> : null}
         </>
-      ) : null}
+      ) : (
+        <>
+          <TextInput
+            placeholder="Nombre del titular que transfiere"
+            autoComplete="off"
+            maxLength={60}
+            value={holder}
+            onChange={(e) => setHolder(e.target.value)}
+            aria-label="Nombre del titular que transfiere"
+            aria-required="true"
+          />
+          <div className={holderMissing ? styles.error : styles.hint}>
+            {holderMissing ? "Obligatorio: ¿a nombre de quién está la cuenta que transfiere?" : "Titular de la cuenta que transfiere"}
+          </div>
+        </>
+      )}
       <label className={styles.consent}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         Quiero recibir avisos de mi pedido por WhatsApp
