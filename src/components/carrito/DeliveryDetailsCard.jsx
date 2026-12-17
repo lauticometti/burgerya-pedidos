@@ -52,8 +52,12 @@ export default function DeliveryDetailsCard({
         </div>
         {hasDeliveryMode ? (
           <>
+            <label className={styles.fieldLabel} htmlFor="checkout-name">
+              Tu nombre
+            </label>
             <TextInput
-              placeholder="Nombre"
+              id="checkout-name"
+              placeholder="Como te llamamos al entregar"
               value={name}
               autoComplete="name"
               onChange={(e) => onNameChange(e.target.value)}

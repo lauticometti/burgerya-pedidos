@@ -476,16 +476,9 @@ export default function Carrito() {
               onAddBebida={() => bebidaModal.openBebidaModal()}
             />
           ) : null}
-          <CartDipUpsellBanner
-            items={cart.items}
-            onAddDip={(item) => {
-              cart.add(item);
-              toast.added(item.name);
-            }}
-          />
           <div className={styles.items}>
             {cart.items.length === 0 ? (
-              <div>No hay items.</div>
+              <div>Tu carrito está vacío. Volvé al menú para sumar algo.</div>
             ) : (
               <CartGroupsList
                 groups={CART_GROUP_ORDER}
@@ -506,6 +499,14 @@ export default function Carrito() {
               />
             )}
           </div>
+          {/* El dip se ofrece después de lo que pidió, para que su pedido quede arriba. */}
+          <CartDipUpsellBanner
+            items={cart.items}
+            onAddDip={(item) => {
+              cart.add(item);
+              toast.added(item.name);
+            }}
+          />
           {cart.items.length > 0 ? (
             <CartDrinksBlock
               onAdd={(item) => {
@@ -729,7 +730,7 @@ export default function Carrito() {
               Continuar
             </Button>
             {!canContinue ? (
-              <div className={styles.stickyHint}>Agrega items para continuar.</div>
+              <div className={styles.stickyHint}>Sumá algo para seguir.</div>
             ) : null}
           </div>
         ) : useOs ? (

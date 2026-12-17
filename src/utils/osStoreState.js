@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 import * as menu from "../data/menu";
 import { isOsCheckoutEnabled, OS_FUNCTIONS_URL } from "./osCheckout";
 import { pruebaField } from "./pruebaKey";
-import { setOsStoreStatus } from "./storeClosedMode";
+import { markOsStorePending, setOsStoreStatus } from "./storeClosedMode";
 import { getEffectiveForcedRemovals } from "./availability";
 
 const EVENT = "burgerya:store-state";
@@ -138,6 +138,7 @@ export async function loadOsStoreState() {
  * 22:45") aparece y se levanta sin que el cliente recargue.
  */
 export function startOsStoreStatePolling() {
+  if (isOsCheckoutEnabled()) markOsStorePending();
   loadOsStoreState();
   if (!isOsCheckoutEnabled() || typeof window === "undefined") return;
   setInterval(loadOsStoreState, 60_000);

@@ -203,7 +203,7 @@ export function idempotencyKeyFor(payloadWithoutKey) {
 
 /** Llama a createOrder. */
 export function createOsOrder(payload) {
-  return callOs("createOrder", { ...payload, ...pruebaField() }, "No pudimos registrar el pedido. Probá de nuevo o mandalo por WhatsApp.");
+  return callOs("createOrder", { ...payload, ...pruebaField() }, "No pudimos registrar el pedido. Probá de nuevo en un momento.");
 }
 
 /** Cotización del servidor (precios, recomendada, regalo, cupón, envío). La web muestra esto, no recalcula. */

@@ -619,7 +619,7 @@ export default function Menu() {
                             type="button"
                             className={styles.priceBtn}
                             disabled={isUnavailable}
-                            aria-label={`${label.charAt(0)} ${(showRegaloPrices && size !== "triple") || info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}, agregar ${burger.name} ${label}`}
+                            aria-label={`${label} ${(showRegaloPrices && size !== "triple") || info.hasDiscount ? `${formatMoney(info.basePrice)} ` : ""}${formatMoney(showRegaloPrices && size !== "triple" ? getRegaloPrice(info.basePrice) : info.finalPrice)}, agregar ${burger.name} ${label}`}
                             onClick={(evt) => {
                               evt.stopPropagation();
                               if (isUnavailable) {
@@ -628,7 +628,7 @@ export default function Menu() {
                               }
                               addBurgerToCart(burger, size, {}, { skipScroll: true });
                             }}>
-                            <span className={styles.priceBtnLabel} aria-hidden="true">{label.charAt(0)}</span>
+                            <span className={styles.priceBtnLabel} aria-hidden="true">{label}</span>
                             {showRegaloPrices && size !== "triple" ? (
                               <>
                                 <span className={styles.priceBtnOriginal}>

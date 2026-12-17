@@ -192,16 +192,34 @@ function emitChange() {
 }
 
 function getSnapshotKeyFromStatus(status) {
-  return `${status.dateKey}:${status.minutes}:${status.osOpen ?? "-"}:${status.osMessage ?? ""}`;
+  return `${status.dateKey}:${status.minutes}:${status.osOpen ?? "-"}:${status.osMessage ?? ""}:${status.bannerState?.type ?? "-"}`;
 }
 
 // Estado de la tienda que manda el OS (checkout web, bloque 4): horario + "cerrar la web hasta HH:MM".
 // Con el checkout contra el OS prendido, el OS decide si se puede pedir y la web solo lo muestra; si el OS
 // no responde queda null y vale el horario local de siempre (el servidor igual rechaza fuera de horario).
 let osStore = null;
+// Mientras se espera la primera respuesta del OS no se muestra el cartel de cerrado del horario local:
+// si no, el cliente ve "abrimos a las 19:30" y un segundo después el mensaje del OS, que dice otra cosa.
+// Si el OS no contesta en unos segundos, vuelve el cartel local.
+let osStorePending = false;
+
+/** Llamar al arrancar el pedido al OS. `waitMs`: cuánto esperar antes de volver al cartel local. */
+export function markOsStorePending(waitMs = 4000) {
+  osStorePending = true;
+  syncSnapshotAndEmit();
+  if (typeof setTimeout === "function") {
+    setTimeout(() => {
+      if (!osStorePending) return;
+      osStorePending = false;
+      syncSnapshotAndEmit();
+    }, waitMs);
+  }
+}
 
 /** @param {{open: boolean, message?: string, opensAt?: string|null}|null} store  lo que devuelve getStoreState */
 export function setOsStoreStatus(store, { testMode = false } = {}) {
+  osStorePending = false;
   osStore = store && typeof store.open === "boolean" ? store : null;
   // Modo prueba (?prueba=CLAVE confirmada por el OS): se ve abierto aunque el horario diga cerrado.
   if (testMode) osStore = { ...(osStore ?? {}), open: true, testMode: true };
@@ -752,7 +770,9 @@ export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}
       : { type: "closed", message: osStore.message || "Estamos cerrados." }
     : forceOpen && realBannerState.type === "closed"
       ? { type: "cooking", message: "modo de prueba: abierto." }
-      : realBannerState;
+      : osStorePending && realBannerState?.type === "closed"
+        ? null
+        : realBannerState;
 
   const isFlash15Active =
     parts.dateKey === FLASH_15_DATE_KEY && parts.minutes < FLASH_15_END_MINUTES;

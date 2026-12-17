@@ -313,6 +313,9 @@
   font-size: 0.95rem;
   letter-spacing: var(--tracking-tight);
   white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.1rem;
   cursor: pointer;
 }
 
@@ -328,9 +331,15 @@
   cursor: not-allowed;
 }
 
+/* El talle va escrito entero (simple, doble, triple) en una línea chica arriba del precio:
+   una letra suelta (S, D, T) no se entiende y la cuádruple ya se escribía entera. */
 .priceBtnLabel {
-  font-weight: 900;
-  text-transform: uppercase;
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
 }
 
 .priceBtnOriginal {

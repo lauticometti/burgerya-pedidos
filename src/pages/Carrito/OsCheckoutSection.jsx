@@ -150,6 +150,21 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   return (
     <Card className={styles.card}>
       <div className={styles.title}>Confirmá tu pedido</div>
+      {/* El WhatsApp es obligatorio: va primero y con título, no escondido debajo del cupón. */}
+      <label className={styles.fieldLabel} htmlFor="os-checkout-phone">
+        Tu WhatsApp <span className={styles.required}>(obligatorio)</span>
+      </label>
+      <TextInput
+        id="os-checkout-phone"
+        type="tel"
+        placeholder="11 2345 6789"
+        inputMode="numeric"
+        autoComplete="tel-national"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+      />
+      {phoneBad ? <div className={styles.error}>{PHONE_HELP}</div> : <div className={styles.hint}>Sin 0 ni 15. Te avisamos ahí cómo va tu pedido.</div>}
+
       {view.kind === "ok" && quote?.discountPesos > 0 ? (
         <div className={styles.row}>
           <span>Descuento {coupon?.code}</span>
@@ -168,8 +183,14 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
           <span className={styles.note}>Marcá tu ubicación en el mapa para confirmar el envío.</span>
         ) : quoteState.message ? (
           <span className={styles.error}>{quoteState.message}</span>
+        ) : outage ? (
+          // Solo acá se ofrece WhatsApp: el OS no responde y la barra de abajo pasa a "Enviar por WhatsApp".
+          <span className={styles.note}>
+            Nuestro sistema de pedidos no responde en este momento. Podés mandar este mismo pedido por WhatsApp con el
+            botón de abajo y lo tomamos igual.
+          </span>
         ) : (
-          <span className={styles.note}>No pudimos confirmar el total. Mandá el pedido por WhatsApp con el botón de abajo.</span>
+          <span className={styles.note}>No pudimos calcular el total todavía. Probá de nuevo en un momento.</span>
         )}
       </div>
       {view.changed ? (
@@ -204,16 +225,6 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       )}
       {coupon && !coupon.ok && couponCode ? <div className={styles.error}>{coupon.message}</div> : null}
 
-      <TextInput
-        type="tel"
-        placeholder="11 2345 6789"
-        inputMode="numeric"
-        autoComplete="tel-national"
-        aria-label="Tu WhatsApp"
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-      />
-      {phoneBad ? <div className={styles.error}>{PHONE_HELP}</div> : <div className={styles.hint}>Tu WhatsApp, sin 0 ni 15</div>}
       {isCash ? (
         <>
           <TextInput

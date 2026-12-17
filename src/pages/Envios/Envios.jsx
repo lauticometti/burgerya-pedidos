@@ -17,11 +17,10 @@ export default function Envios() {
       <BrandLogo />
       <TopNav />
 
-      <PageTitle>Envios</PageTitle>
+      <PageTitle>Envíos</PageTitle>
       <p className={styles.lead}>
-        Ingresando tu direccion en el mapa podes ver si llegamos hasta tu casa
-        y el costo exacto del envio. Es una referencia para vos; no modifica el
-        total del pedido automaticamente.
+        En el mapa podés ver si llegamos hasta tu casa. El envío exacto lo
+        calcula la web sola cuando marcás tu ubicación al hacer el pedido.
       </p>
 
       <div className={styles.mapCard}>
@@ -29,7 +28,7 @@ export default function Envios() {
           <div>
             <div className={styles.mapTitle}>Mapa interactivo</div>
             <div className={styles.mapHint}>
-              Usa la lupa del mapa, escribe calle y altura y toca Enter.
+              Tocá la lupa del mapa, escribí calle y altura y dale Enter.
             </div>
           </div>
           <a
@@ -37,22 +36,22 @@ export default function Envios() {
             href={MAP_FULL}
             target="_blank"
             rel="noreferrer">
-            Abrir en nueva pestana
+            Abrir en otra pestaña
           </a>
         </div>
         <div className={styles.mapFrame}>
           <iframe
-            title="Zonas de envio"
+            title="Zonas de envío"
             src={MAP_EMBED}
             loading="lazy"
             allowFullScreen
           />
         </div>
         <div className={styles.mapFoot}>
-          <div className={styles.tag}>Referencia</div>
+          <div className={styles.tag}>Zonas</div>
           <p className={styles.disclaimer}>
-            Los valores del envio son informativos; confirmamos el monto final
-            cuando tomamos tu pedido.
+            El mapa muestra hasta dónde llegamos. El costo del envío aparece en
+            tu total cuando marcás tu ubicación en el carrito.
           </p>
         </div>
       </div>
@@ -61,8 +60,8 @@ export default function Envios() {
         <div className={styles.tip}>
           <span className={styles.tipBadge}>1</span>
           <div className={styles.tipBody}>
-            Escribe la direccion completa (ej: "Av. Siempre Viva 742") para que
-            el mapa calcule la zona correcta.
+            Escribí la dirección completa (por ejemplo "Av. Siempre Viva 742")
+            para que el mapa te muestre la zona correcta.
           </div>
         </div>
         <div className={styles.tip}>
@@ -78,7 +77,7 @@ export default function Envios() {
           <Button variant="primary">Volver al carrito</Button>
         </Link>
         <Link to="/">
-          <Button variant="ghost">Volver al menu</Button>
+          <Button variant="ghost">Volver al menú</Button>
         </Link>
         <a href={MAP_FULL} target="_blank" rel="noreferrer">
           <Button variant="ghost">Abrir mapa completo</Button>

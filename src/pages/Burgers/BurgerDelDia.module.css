@@ -159,7 +159,20 @@
   font-weight: 900;
   letter-spacing: var(--tracking-tight);
   white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.1rem;
   cursor: pointer;
+}
+
+/* Talle escrito entero, chico, arriba del precio (igual que en el menú). */
+.priceBtnLabel {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
 }
 
 .sizeBtn:disabled {
