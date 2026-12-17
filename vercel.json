@@ -10,6 +10,10 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ],
+  "redirects": [
+    { "source": "/cv.html", "destination": "/trabajo", "permanent": false },
+    { "source": "/cv", "destination": "/trabajo", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/su-envio/:token", "destination": "https://burger-ya-os.web.app/su-envio/:token" },
     { "source": "/os-assets/:path*", "destination": "https://burger-ya-os.web.app/os-assets/:path*" },
