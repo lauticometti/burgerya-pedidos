@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { STEPS, discardReason, stepComplete, toPayload } from "./questions";
-import { sendToOs } from "./send";
+import { clearProgress, loadProgress, saveProgress } from "./progress";
+import { searchIsOpen, sendToOs } from "./send";
 
 const step = (key) => STEPS.find((s) => s.key === key);
 
@@ -49,5 +50,41 @@ describe("envío", () => {
     await expect(sendToOs("x", {})).rejects.toThrow("No pudimos enviar");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     await expect(sendToOs("x", {})).rejects.toThrow("No pudimos enviar");
+  });
+});
+
+describe("avance guardado", () => {
+  const memory = () => {
+    const map = new Map();
+    return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: (k) => map.delete(k) };
+  };
+  const passed = { mayor: "si", dias: "si", feriados: "si", horario: "si", cruce: "no" };
+
+  it("vuelve a la misma pregunta con las respuestas", () => {
+    const s = memory();
+    saveProgress(s, 5, passed);
+    expect(loadProgress(s)).toEqual({ index: 5, answers: passed });
+    clearProgress(s);
+    expect(loadProgress(s)).toBeNull();
+  });
+  it("no saltea preguntas sin responder, vence y aguanta basura", () => {
+    const s = memory();
+    saveProgress(s, 20, passed);
+    expect(loadProgress(s).index).toBe(5);
+    saveProgress(s, 5, passed, 0);
+    expect(loadProgress(s)).toBeNull();
+    s.setItem("burgerya:trabajo", "{roto");
+    expect(loadProgress(s)).toBeNull();
+    expect(loadProgress(null)).toBeNull();
+  });
+});
+
+describe("búsqueda abierta o cerrada", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it("solo la da por cerrada si el OS lo dice", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => ({ result: { open: false } }) }));
+    expect(await searchIsOpen("x")).toBe(false);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
+    expect(await searchIsOpen("x")).toBe(true);
   });
 });

@@ -169,3 +169,13 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+.restart {
+  display: block;
+  min-height: 44px;
+  margin: 16px auto 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+}

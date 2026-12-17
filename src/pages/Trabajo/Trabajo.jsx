@@ -2,18 +2,30 @@
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "../../components/brand/BrandLogo";
 import { STEPS, discardReason, stepComplete, toPayload } from "../../recruitment/questions";
-import { sendToOs } from "../../recruitment/send";
+import { clearProgress, loadProgress, saveProgress } from "../../recruitment/progress";
+import { searchIsOpen, sendToOs } from "../../recruitment/send";
 import { OS_FUNCTIONS_URL } from "../../utils/osCheckout";
 import styles from "./Trabajo.module.css";
 
 // Sin OS configurado: en una vista previa se puede recorrer (no se guarda nada); en producción se avisa.
 const PRODUCTION = typeof __VERCEL_ENV__ !== "undefined" && __VERCEL_ENV__ === "production";
 const PREVIEW = !OS_FUNCTIONS_URL && !PRODUCTION;
-const CLOSED = !OS_FUNCTIONS_URL && PRODUCTION;
+const UNAVAILABLE = !OS_FUNCTIONS_URL && PRODUCTION;
+
+// Con el storage bloqueado, acceder a window.localStorage ya falla.
+function storage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 export default function Trabajo() {
-  const [index, setIndex] = useState(-1); // -1 = presentación del puesto
-  const [answers, setAnswers] = useState({});
+  const [saved] = useState(() => loadProgress(storage()));
+  const [index, setIndex] = useState(saved?.index ?? -1); // -1 = presentación del puesto
+  const [answers, setAnswers] = useState(saved?.answers ?? {});
+  const [filled, setFilled] = useState(false); // búsqueda cerrada desde el OS
   const [result, setResult] = useState(null); // "enviado" | "descartado"
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -29,6 +41,22 @@ export default function Trabajo() {
       document.title = previous;
     };
   }, []);
+
+  useEffect(() => {
+    if (!OS_FUNCTIONS_URL) return;
+    searchIsOpen(OS_FUNCTIONS_URL).then((open) => setFilled(!open));
+  }, []);
+
+  useEffect(() => {
+    if (result) clearProgress(storage());
+    else if (index >= 0) saveProgress(storage(), index, answers);
+  }, [index, answers, result]);
+
+  function restart() {
+    clearProgress(storage());
+    setAnswers({});
+    go(-1);
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -71,7 +99,16 @@ export default function Trabajo() {
       <BrandLogo />
       {PREVIEW && <p className={styles.preview}>Vista previa: nada se envía ni se guarda.</p>}
 
-      {result ? (
+      {filled && !result ? (
+        <section>
+          <h1 ref={heading} tabIndex={-1} className={styles.title}>
+            ya cubrimos
+            <br />
+            el puesto.
+          </h1>
+          <p className={styles.lead}>Gracias por las ganas. Cuando volvamos a buscar, lo avisamos.</p>
+        </section>
+      ) : result ? (
         <section aria-live="polite">
           <h1 ref={heading} tabIndex={-1} className={styles.title}>
             {result === "descartado" ? "Gracias." : "Listo, ya lo tenemos."}
@@ -100,7 +137,7 @@ export default function Trabajo() {
             <dd>$50.000 por turno. Se paga todos los domingos.</dd>
           </dl>
           <p className={styles.truth}>Contestá con la verdad: se chequea en la prueba.</p>
-          {CLOSED ? (
+          {UNAVAILABLE ? (
             <p className={styles.lead}>Por ahora no estamos recibiendo postulaciones. Probá más tarde.</p>
           ) : (
             <button type="button" className={styles.primary} onClick={() => go(0)}>
@@ -165,6 +202,9 @@ export default function Trabajo() {
             </button>
           </div>
           {last && <p className={styles.help}>Usamos tus datos solo para esta búsqueda.</p>}
+          <button type="button" className={styles.restart} disabled={sending} onClick={restart}>
+            Empezar de nuevo
+          </button>
         </form>
       )}
     </main>
