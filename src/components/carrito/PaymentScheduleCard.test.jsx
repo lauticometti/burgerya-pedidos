@@ -1,3 +1,4 @@
+import { getAvailableSlotsMin30, minutesToHHMM } from "../../utils/timeSlots";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import PaymentScheduleCard from "./PaymentScheduleCard";
@@ -24,8 +25,15 @@ const render = (props) =>
   );
 
 describe("pedir para más tarde", () => {
-  it("está apagado", () => {
-    expect(LATER_ORDERS_ENABLED).toBe(false);
+  it("está prendido", () => {
+    expect(LATER_ORDERS_ENABLED).toBe(true);
+  });
+
+  it("los horarios arrancan a las 20:00 y terminan 23:30", () => {
+    const at = (hm) => getAvailableSlotsMin30(new Date(`2026-12-16T${hm}:00-03:00`)).map(minutesToHHMM);
+    expect(at("19:05")[0]).toBe("20:00");
+    expect(at("21:10")[0]).toBe("22:00");
+    expect(at("19:05").at(-1)).toBe("23:30");
   });
 
   it("apagado: botón deshabilitado, aviso de stock y sin selector de horario", () => {

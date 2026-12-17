@@ -21,7 +21,7 @@ async function postJson(url, body) {
       body: JSON.stringify(body),
     });
   } catch {
-    return { ok: false, status: 0, data: { message: "No pudimos buscar direcciones en este momento. Escribinos por WhatsApp." } };
+    return { ok: false, status: 0, data: { message: "No pudimos buscar direcciones en este momento. Usá tu ubicación o marcala en el mapa." } };
   }
   let data = null;
   try {
@@ -90,7 +90,7 @@ export default function DeliveryAddressField({ value, onTextChange, onResolved }
       if (seq !== requestSeqRef.current) return;
       setSuggestions([]);
       setStatus("unavailable");
-      setMessage("No pudimos buscar direcciones en este momento. Escribinos por WhatsApp.");
+      setMessage("No pudimos buscar direcciones en este momento. Usá tu ubicación o marcala en el mapa.");
     }
   }, []);
 

@@ -71,7 +71,7 @@ export default function Home() {
           <span className={styles.infoLabel}>Horario:</span> Miércoles a domingos 20:00 a 00:00
         </div>
         <div className={styles.infoItem}>
-          <span className={styles.infoLabel}>Cómo pedir:</span> Elegís en la web, pagás por WhatsApp
+          <span className={styles.infoLabel}>Cómo pedir:</span> Elegís en la web, confirmás ahí mismo
         </div>
       </div>
 

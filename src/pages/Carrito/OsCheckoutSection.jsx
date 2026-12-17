@@ -12,14 +12,16 @@ import {
   quoteOsOrder,
   trackingUrl,
 } from "../../utils/osCheckout";
+import { normalizeArPhone, PHONE_HELP } from "../../utils/phone";
 import { formatMoney } from "../../utils/formatMoney";
 import styles from "./OsCheckoutSection.module.css";
+import { saveCurrentOrder } from "../../utils/currentOrder";
 
 // Solo se muestra con VITE_OS_FUNCTIONS_URL (checkout contra Burger Ya OS).
 // El pedido se guarda en el servidor ANTES de mostrar el alias: el alias y el
 // botón YA TRANSFERÍ están en la página de seguimiento que devuelve el servidor.
 // El botón "Confirmar pedido" está en la barra de abajo (Carrito.jsx llama a `submit` por la ref).
-// WhatsApp aparece SOLO como último recurso: promo que el OS no maneja, o el OS caído (`fallback`).
+// WhatsApp aparece SOLO si el OS no responde (`fallback`). Si algo no se puede pedir, se le dice que lo saque.
 
 const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   { form, items, totals, hasPromo, canSend, isClosed, onState },
@@ -38,7 +40,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const [quote, setQuote] = React.useState(null);
   const [quoteState, setQuoteState] = React.useState({ loading: true, failed: false, message: null });
   const quoteKey = JSON.stringify([lines, form.deliveryMode, form.selectedLocation?.lat, form.selectedLocation?.lng, couponCode]);
-  const reason = hasPromo ? "tu pedido tiene una promo de la web" : unsupported;
+  const reason = hasPromo ? "tiene una promo que ya no está disponible" : unsupported;
   React.useEffect(() => {
     if (reason) return undefined;
     let alive = true;
@@ -68,12 +70,14 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   const view = confirmedTotalView(quote, totals.grandTotal, { ...quoteState, isDelivery: form.deliveryMode === "Delivery" });
   const isCash = form.pay === "Efectivo";
   const paysWithParsed = parsePaysWith(isCash ? paysWith : "", view.total ?? totals.grandTotal);
-  const phoneOk = String(phone).replace(/\D/g, "").length >= 8;
+  const phoneNorm = normalizeArPhone(phone);
+  const phoneOk = phoneNorm !== null;
+  const phoneBad = String(phone).trim() !== "" && !phoneOk;
   const coupon = quote?.coupon ?? null;
   const couponPending = Boolean(couponCode) && (quoteState.loading || !coupon || coupon.code !== normalize(couponCode));
-  const fallback = Boolean(reason) || outage;
+  const blocked = Boolean(reason) || outage;
   const canSubmit =
-    !fallback &&
+    !blocked &&
     !isClosed &&
     canSend &&
     phoneOk &&
@@ -90,7 +94,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       const base = buildOsPayload({
         idempotencyKey: "",
         form,
-        phone,
+        phone: phoneNorm ?? phone,
         consent,
         lines,
         grandTotal: view.total,
@@ -106,6 +110,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       } catch {
         /* sin storage: no hay carrito guardado que vaciar */
       }
+      saveCurrentOrder(result);
       window.location.assign(trackingUrl(result.token));
     } catch (err) {
       if (err.outage) setOutage(true);
@@ -117,13 +122,13 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   React.useImperativeHandle(ref, () => ({ submit }));
   const total = view.kind === "ok" ? view.total : null;
   React.useEffect(() => {
-    onState?.({ fallback, canSubmit, busy, total });
-  }, [fallback, canSubmit, busy, total, onState]);
+    onState?.({ fallback: outage && !reason, canSubmit, busy, total });
+  }, [outage, reason, canSubmit, busy, total, onState]);
 
   if (reason) {
     return (
       <Card className={styles.card}>
-        <div className={styles.note}>Este pedido va por WhatsApp ({reason}). Mandalo con el botón de abajo.</div>
+        <div className={styles.note}>No podemos tomar el pedido así: {reason}. Volvé a “1. pedido” y sacalo para seguir.</div>
       </Card>
     );
   }
@@ -192,12 +197,15 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       {coupon && !coupon.ok && couponCode ? <div className={styles.error}>{coupon.message}</div> : null}
 
       <TextInput
-        placeholder="Teléfono (obligatorio)"
-        inputMode="tel"
-        autoComplete="tel"
+        type="tel"
+        placeholder="11 2345 6789"
+        inputMode="numeric"
+        autoComplete="tel-national"
+        aria-label="Tu WhatsApp"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
       />
+      {phoneBad ? <div className={styles.error}>{PHONE_HELP}</div> : <div className={styles.hint}>Tu WhatsApp, sin 0 ni 15</div>}
       {isCash ? (
         <>
           <TextInput

@@ -9,7 +9,7 @@
 // CUPONES que cargan los dueños en el OS (el cliente escribe el código en el
 // paso 2). Las promos viejas de la web (Coca de regalo, picks, ofertas) no se
 // migraron: si el carrito trae algo de eso, va por WhatsApp. WhatsApp queda
-// SOLO como último recurso: promo no migrada o el OS caído. El servidor además
+// SOLO como respaldo cuando el OS no responde. El servidor además
 // compara el total que vio el cliente con el suyo y rechaza si no coinciden.
 
 import { safeRandomUUID } from "./uuid";
@@ -36,6 +36,9 @@ export function isOsCheckoutEnabled() {
 
 const ids = (list) => (list || []).map((x) => x?.id).filter(Boolean);
 const PAPAS_KEYS = {
+  // Sección "papas extra" del menú y página /papas.
+  "papas:chica": "porcion_extra",
+  "papas:grande": "porcion_grande_solas",
   "papas:chica:solas": "porcion_extra",
   "papas:porcion_extra": "porcion_extra",
   "papas:porcion_grande_solas": "porcion_grande_solas",

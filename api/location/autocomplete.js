@@ -16,7 +16,7 @@ import { isProductionWithoutRedis } from "../_lib/rateLimitStore.js";
 // proveedor.
 
 const MIN_QUERY_LENGTH = 4;
-const SAFE_UNAVAILABLE_MESSAGE = "No pudimos buscar direcciones en este momento. Escribinos por WhatsApp.";
+const SAFE_UNAVAILABLE_MESSAGE = "No pudimos buscar direcciones en este momento. Usá tu ubicación o marcala en el mapa.";
 
 function sendJson(res, status, body, cookie) {
   if (cookie) res.setHeader("Set-Cookie", cookie);
