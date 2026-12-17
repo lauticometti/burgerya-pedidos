@@ -316,6 +316,7 @@ export default function Carrito() {
   const osRef = React.useRef(null);
   const [osState, setOsState] = React.useState({ fallback: false, canSubmit: false, busy: false, total: null });
   const useOs = OS_CHECKOUT && step === 2 && !osState.fallback;
+  const allMissing = useOs ? [...missingFields, ...(osState.missing ?? [])] : missingFields;
 
   // Revalida la campaña con la hora de este instante, justo antes de abrir
   // WhatsApp: una pestaña abierta desde antes de las 21:00 (o con un horario
@@ -709,9 +710,9 @@ export default function Carrito() {
               Se abrirá WhatsApp con tu pedido listo para enviar.
             </div>
           )}
-          {missingFields.length > 0 && (
+          {allMissing.length > 0 && (
             <div className={styles.missing}>
-              Falta completar: {missingFields.join(", ")}.
+              Falta completar: {allMissing.join(", ")}.
             </div>
           )}
         </div>

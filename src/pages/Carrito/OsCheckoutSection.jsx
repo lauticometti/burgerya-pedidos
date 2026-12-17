@@ -86,6 +86,14 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
     !couponPending &&
     !paysWithParsed.error;
 
+  // Lo que el OS exige además de lo del formulario, para que "Falta completar" lo nombre y el
+  // botón gris nunca quede sin explicación.
+  const osMissing = [
+    !phoneOk ? (phoneBad ? "un WhatsApp válido" : "tu WhatsApp") : null,
+    paysWithParsed.error ? "con cuánto pagás" : null,
+  ].filter(Boolean);
+  const osMissingKey = osMissing.join("|");
+
   const submit = async () => {
     if (!canSubmit) return;
     setBusy(true);
@@ -122,8 +130,8 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
   React.useImperativeHandle(ref, () => ({ submit }));
   const total = view.kind === "ok" ? view.total : null;
   React.useEffect(() => {
-    onState?.({ fallback: outage && !reason, canSubmit, busy, total });
-  }, [outage, reason, canSubmit, busy, total, onState]);
+    onState?.({ fallback: outage && !reason, canSubmit, busy, total, missing: osMissingKey ? osMissingKey.split("|") : [] });
+  }, [outage, reason, canSubmit, busy, total, onState, osMissingKey]);
 
   if (reason) {
     return (

@@ -364,6 +364,8 @@ export default function App() {
             <Route path="/combos" element={<Navigate to="/" replace />} />
             <Route path="/papas" element={<Papas />} />
             <Route path="/envios" element={<Envios />} />
+            {/* Una dirección mal escrita vuelve al menú en vez de quedar en blanco. */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </>
         )}
       </Routes>
