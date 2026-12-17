@@ -5,6 +5,7 @@ import useModalOpen from "../../hooks/useModalOpen";
 import { readCurrentOrder } from "../../utils/currentOrder";
 import { trackingUrl } from "../../utils/osCheckout";
 import { toast } from "../../utils/toast";
+import usePulse from "../../hooks/usePulse";
 import styles from "./BottomNav.module.css";
 
 // Barra de navegación inferior, solo en celular (el CSS la oculta en pantallas
@@ -101,6 +102,7 @@ export default function BottomNav() {
   const onHome = pathname === "/";
   const pastMenu = usePastMenu(onHome);
   const count = cart.items.reduce((sum, item) => sum + (item.qty ?? 1), 0);
+  const pulse = usePulse(count);
   const hiddenRoute = pathname.startsWith("/carrito") || pathname.startsWith("/dbadmin");
   const visible = !hiddenRoute && !modalOpen;
 
@@ -160,7 +162,7 @@ export default function BottomNav() {
       <Link to="/carrito" className={styles.item} aria-label={`Carrito, ${count} ${count === 1 ? "producto" : "productos"}`}>
         <span className={styles.iconWrap}>
           <Icon name="carrito" filled={false} />
-          {count > 0 ? <span className={styles.badge}>{count > 99 ? "99+" : count}</span> : null}
+          {count > 0 ? <span className={`${styles.badge}${pulse ? ` ${styles.pulse}` : ""}`}>{count > 99 ? "99+" : count}</span> : null}
         </span>
         <span>Carrito</span>
       </Link>

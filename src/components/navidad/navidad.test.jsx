@@ -39,6 +39,10 @@ describe("barra de navegación inferior", () => {
     expect(css).toMatch(/@media \(min-width: 768px\)\s*{\s*\.nav\s*{\s*display: none;/);
     expect(css).toContain("env(safe-area-inset-bottom");
   });
+  it("en celular el carrito vive en la barra: sin el rectángulo 'ver pedido'", () => {
+    const bar = readFileSync("src/components/cart/BottomCartBar.module.css", "utf8");
+    expect(bar).toMatch(/@media \(max-width: 767px\)\s*{\s*\.bar\s*{\s*display: none;/);
+  });
   it("la página y las barras de abajo le dejan su lugar", () => {
     expect(readFileSync("src/components/layout/Page.module.css", "utf8")).toContain("var(--bottom-nav-h, 0px)");
     expect(readFileSync("src/components/layout/StickyBar.module.css", "utf8")).toContain("bottom: var(--bottom-nav-h, 0px)");

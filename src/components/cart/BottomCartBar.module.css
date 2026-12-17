@@ -35,3 +35,9 @@
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none; }
 }
+
+/* En celular el carrito ya está en la barra de navegación (components/nav):
+   sin esta barra. Oculta, su alto medido es 0 y no reserva espacio. */
+@media (max-width: 767px) {
+  .bar { display: none; }
+}

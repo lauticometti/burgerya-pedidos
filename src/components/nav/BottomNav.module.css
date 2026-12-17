@@ -58,6 +58,21 @@
   text-align: center;
 }
 
+/* Al sumar algo, el contador late una vez. */
+.pulse {
+  animation: badgePulse 450ms ease-out;
+}
+
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}
+
 /* Solo celular. */
 @media (min-width: 768px) {
   .nav {

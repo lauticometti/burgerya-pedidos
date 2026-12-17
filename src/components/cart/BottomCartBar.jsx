@@ -6,7 +6,8 @@ import usePulse from "../../hooks/usePulse";
 import useModalOpen from "../../hooks/useModalOpen";
 import styles from "./BottomCartBar.module.css";
 
-// Barra fija inferior "ver pedido · N · $total". Solo con ítems en el carrito;
+// Barra fija inferior "ver pedido · N · $total", solo en pantallas anchas (en
+// celular el carrito está en la barra de navegación). Solo con ítems en el carrito;
 // oculta en carrito/checkout (ahí ya está "continuar"), en el admin y mientras
 // hay un popup abierto. Publica su alto en --bottom-bar-h para que la página
 // deje espacio y el botón de WhatsApp se suba por encima.
