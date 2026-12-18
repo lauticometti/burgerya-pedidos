@@ -39,3 +39,23 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* Navidad: el punto del logo en rojo. */
+.xmasDot {
+  color: var(--xmas-red);
+}
+
+/* Navidad, nivel 2: gorro de Papá Noel sobre la "b". */
+.text {
+  position: relative;
+}
+
+.hat {
+  position: absolute;
+  left: -0.28em;
+  top: -0.62em;
+  width: 0.95em;
+  height: 0.72em;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}

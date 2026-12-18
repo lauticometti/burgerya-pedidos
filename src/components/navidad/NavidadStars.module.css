@@ -1,0 +1,19 @@
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.35; transform: scale(0.7) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; }
+}

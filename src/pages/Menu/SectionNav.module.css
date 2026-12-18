@@ -28,3 +28,15 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
 }
+
+/* Navidad, nivel 5: la línea de abajo pasa a rayas de bastón de caramelo. */
+.candy {
+  border-bottom: 0;
+  padding-bottom: calc(0.5rem + 6px);
+  background: repeating-linear-gradient(
+      135deg,
+      var(--xmas-red) 0 7px,
+      #fff 7px 14px
+    )
+    bottom / 100% 6px no-repeat;
+}

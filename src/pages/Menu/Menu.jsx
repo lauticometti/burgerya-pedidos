@@ -56,6 +56,7 @@ import PapasOptionModal from "../../components/papas/PapasOptionModal";
 import CokePromoModal from "../../components/carrito/CokePromoModal";
 import useCokePromoModal from "../Carrito/useCokePromoModal";
 import SectionNav from "./SectionNav";
+import InfoBlock from "../../components/info/InfoBlock";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { isCokePromoAvailable, canOfferCokePromo, isCokePromoEligibleSize } from "../../utils/cokePromo";
 import CokeGiftFeature from "../../components/promos/CokeGiftFeature";
@@ -838,6 +839,8 @@ export default function Menu() {
         <ScrollBar progress={bebidasProgress} />
         <ComingSoonDrinks items={[...cervezas, ...bebidas]} />
       </section>
+
+      <InfoBlock />
 
       <BurgerModal
         open={modalOpen}

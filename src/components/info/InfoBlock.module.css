@@ -1,0 +1,73 @@
+.block {
+  position: relative;
+  margin: 3rem 0 0;
+  padding: 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.holiday {
+  margin: 0 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hair);
+  font-size: clamp(1.35rem, 6vw, 1.7rem);
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
+}
+
+.closed {
+  color: var(--xmas-red);
+}
+
+.open {
+  color: var(--xmas-green);
+}
+
+.sep {
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Navidad, nivel 4: regalos apoyados sobre el borde del bloque. */
+.gifts {
+  position: absolute;
+  right: 14px;
+  top: -34px;
+  width: 64px;
+  height: 40px;
+  pointer-events: none;
+}
+
+/* Navidad, nivel 6: pinitos con estrella parados sobre el borde de arriba. */
+.pines {
+  position: absolute;
+  left: 18px;
+  top: -40px;
+  width: 56px;
+  height: 44px;
+  pointer-events: none;
+}
+
+/* Navidad, nivel 8 (24/12) y 9 (31/12). */
+.greeting {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 11vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.greetingDot {
+  color: var(--xmas-red);
+}
