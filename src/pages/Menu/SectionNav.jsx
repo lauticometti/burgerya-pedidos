@@ -1,3 +1,4 @@
+import { navidadLevel } from "../../components/navidad/navidadConfig";
 import styles from "./SectionNav.module.css";
 
 const SECTIONS = [
@@ -9,7 +10,7 @@ const SECTIONS = [
 
 export default function SectionNav({ active, onSelect }) {
   return (
-    <nav className={styles.nav} aria-label="Navegacion por secciones">
+    <nav className={`${styles.nav}${navidadLevel() >= 5 ? ` ${styles.candy}` : ""}`} aria-label="Navegacion por secciones">
       {SECTIONS.map(({ id, label }) => (
         <button
           key={id}

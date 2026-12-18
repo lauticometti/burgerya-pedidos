@@ -6,6 +6,22 @@ import styles from "./InfoBlock.module.css";
 export default function InfoBlock({ navidad = navidadLevel() >= 1, level = navidadLevel() }) {
   return (
     <aside className={styles.block} aria-label="Información del local">
+      {navidad && level >= 8 ? (
+        <p className={styles.greeting}>
+          {level >= 9 ? "feliz 2027" : "feliz navidad"}
+          <span className={styles.greetingDot}>.</span>
+        </p>
+      ) : null}
+      {navidad && level >= 6 ? (
+        <svg className={styles.pines} viewBox="0 0 56 44" aria-hidden="true">
+          <path d="M14 8 5 24h5L2 38h24L18 24h5z" fill="var(--xmas-green)" />
+          <rect x="12" y="38" width="4" height="4" fill="var(--hair-strong)" />
+          <path d="M14 2l1.2 2.6 2.8.3-2.1 1.9.6 2.8L14 8.2l-2.5 1.4.6-2.8L10 4.9l2.8-.3z" fill="var(--xmas-warm)" />
+          <path d="M40 16 33 28h4l-6 10h18l-6-10h4z" fill="var(--xmas-green)" opacity="0.85" />
+          <rect x="38" y="38" width="4" height="4" fill="var(--hair-strong)" />
+          <path d="M40 10l1 2.2 2.4.3-1.8 1.6.5 2.4L40 15.3l-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="var(--xmas-warm)" />
+        </svg>
+      ) : null}
       {navidad && level >= 4 ? (
         <svg className={styles.gifts} viewBox="0 0 64 40" aria-hidden="true">
           <rect x="4" y="16" width="26" height="22" rx="2" fill="var(--xmas-red)" />

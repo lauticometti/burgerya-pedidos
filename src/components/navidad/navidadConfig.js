@@ -7,10 +7,22 @@ export const NAVIDAD_ENABLED = true;
 export const NAVIDAD_ENDS = "2027-01-07"; // ese día ya no se ve
 
 // La deco crece sola: cada fecha de esta lista suma un nivel (ver NavidadDeco).
-// Nivel 1 = luces + punto rojo; 2 = gorro de Papá Noel; 3 = bolas colgando de
-// las luces; 4 = regalos en el bloque de info. Para sumar más deco: nueva fecha
-// acá + el elemento que la usa con navidadLevel() >= N.
-export const NAVIDAD_STEPS = ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"];
+// 1 (17/12) luces + punto rojo · 2 (18) gorro de Papá Noel · 3 (19) bolas
+// colgando de las luces · 4 (20) regalos en el bloque de info · 5 (21) bastón
+// de caramelo bajo las pestañas · 6 (22) pinitos en el bloque de info ·
+// 7 (23) estrellitas junto al logo · 8 (24) "feliz navidad." · 9 (31) "feliz 2027.".
+// Para sumar más deco: nueva fecha acá + el elemento que la usa con navidadLevel() >= N.
+export const NAVIDAD_STEPS = [
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-31",
+];
 
 const PRODUCTION_HOSTS = ["burgerya.com.ar", "www.burgerya.com.ar"];
 

@@ -21,7 +21,13 @@ describe("tema navideño", () => {
     expect(navidadLevel(day("2026-12-18"))).toBe(2);
     expect(navidadLevel(day("2026-12-19"))).toBe(3);
     expect(navidadLevel(day("2026-12-20"))).toBe(4);
-    expect(navidadLevel(day("2026-12-31"))).toBe(4);
+    expect(navidadLevel(day("2026-12-21"))).toBe(5);
+    expect(navidadLevel(day("2026-12-22"))).toBe(6);
+    expect(navidadLevel(day("2026-12-23"))).toBe(7);
+    expect(navidadLevel(day("2026-12-24"))).toBe(8);
+    expect(navidadLevel(day("2026-12-30"))).toBe(8);
+    expect(navidadLevel(day("2026-12-31"))).toBe(9);
+    expect(navidadLevel(day("2027-01-06"))).toBe(9);
     expect(navidadLevel(day("2027-01-07"))).toBe(0);
   });
 
@@ -43,6 +49,14 @@ describe("bloque de info", () => {
     expect(html).toContain("Malaspina 1602, Hurlingham");
     expect(html).toContain("Envíos a todo Hurlingham");
     expect(html).toContain("Miércoles a domingo de 20 a 00 (pedidos desde las 19:30)");
+  });
+
+  it("el saludo: 'feliz navidad.' desde el 24 y 'feliz 2027.' desde el 31", () => {
+    expect(renderToStaticMarkup(<InfoBlock navidad level={7} />)).not.toContain("feliz");
+    expect(renderToStaticMarkup(<InfoBlock navidad level={8} />)).toContain("feliz navidad");
+    const nuevo = renderToStaticMarkup(<InfoBlock navidad level={9} />);
+    expect(nuevo).toContain("feliz 2027");
+    expect(nuevo).not.toContain("feliz navidad");
   });
 
   it("después del 7/1: solo los datos fijos", () => {

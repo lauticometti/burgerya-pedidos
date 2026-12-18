@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import { navidadLevel } from "../navidad/navidadConfig";
+import NavidadStars from "../navidad/NavidadStars";
 import styles from "./BrandLogo.module.css";
 
 // Barra superior: logo a la izquierda y botón de tema a la derecha. Al carrito
@@ -30,6 +31,7 @@ export default function BrandLogo() {
           burger ya<span className={level >= 1 ? styles.xmasDot : undefined}>.</span>
         </div>
       </Link>
+      {level >= 7 ? <NavidadStars /> : null}
       <ThemeToggle />
     </div>
   );

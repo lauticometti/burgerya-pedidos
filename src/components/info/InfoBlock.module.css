@@ -47,3 +47,27 @@
   height: 40px;
   pointer-events: none;
 }
+
+/* Navidad, nivel 6: pinitos con estrella parados sobre el borde de arriba. */
+.pines {
+  position: absolute;
+  left: 18px;
+  top: -40px;
+  width: 56px;
+  height: 44px;
+  pointer-events: none;
+}
+
+/* Navidad, nivel 8 (24/12) y 9 (31/12). */
+.greeting {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 11vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.greetingDot {
+  color: var(--xmas-red);
+}
