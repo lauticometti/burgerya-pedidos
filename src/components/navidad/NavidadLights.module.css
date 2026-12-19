@@ -18,6 +18,20 @@
   top: calc(100% - 3px);
 }
 
+/* Segunda tira (24/12): más abajo, corrida media onda y más chica. */
+.second {
+  top: calc(100% + 9px);
+  left: calc(-100% / 16);
+  right: calc(100% / 16);
+  opacity: 0.95;
+}
+
+.second .bulb {
+  width: 7px;
+  height: 10px;
+  animation-duration: 3.1s;
+}
+
 .wire {
   position: absolute;
   inset: 0 0 auto 0;

@@ -6,10 +6,27 @@ import { getArgentinaTimeParts } from "../../utils/storeClosedMode";
 export const NAVIDAD_ENABLED = true;
 export const NAVIDAD_ENDS = "2027-01-07"; // ese día ya no se ve
 
-// Toda la deco va completa desde el primer día (luces fijas arriba, nieve,
-// guirnaldas, acebo en los títulos, bordes de bastón y el cierre con el
-// árbol). Lo único que cambia con la fecha es el saludo del final.
-export const NAVIDAD_NEW_YEAR_FROM = "2026-12-26"; // desde acá dice "feliz 2027."
+// La deco se revela por fecha (hora Argentina), con un salto grande por día.
+// Cada parte se prende desde su fecha y queda hasta el 25 inclusive:
+//   lights  (17/12) guirnalda fija arriba, se ve siempre al scrollear
+//   snow    (20/12) nieve + gorro y estrellas en el logo + pestañas de bastón
+//   titles  (21/12) gorrito, primera letra roja, acebo y guirnalda de pino en cada título
+//   cards   (22/12) separadores rojo/verde, bolas colgando, combos con borde de bastón, recomendada con gorro
+//   extra   (23/12) fondo con estrellitas, luces a los costados, cinta que corre arriba, cierre con árbol
+//   final   (24/12) "feliz navidad." en la cinta y en el cierre, doble guirnalda, cierre en verde oscuro
+// Desde el 26/12 pasa a Año Nuevo ("ny"): todo en dorado, papel picado en vez
+// de nieve, cierre con fuegos artificiales y "feliz 2027.". Se apaga el 7/1.
+export const NAVIDAD_FEATURES = [
+  ["lights", "2026-12-17"],
+  ["snow", "2026-12-20"],
+  ["titles", "2026-12-21"],
+  ["cards", "2026-12-22"],
+  ["extra", "2026-12-23"],
+  ["final", "2026-12-24"],
+];
+export const NAVIDAD_NEW_YEAR_FROM = "2026-12-26";
+export const NAVIDAD_HOLIDAY_UNTIL = "2027-01-01"; // último día que se ve el aviso de cerrado/abierto
+const NEW_YEAR_FEATURES = ["lights", "snow", "cards", "extra", "final", "ny"];
 
 const PRODUCTION_HOSTS = ["burgerya.com.ar", "www.burgerya.com.ar"];
 
@@ -40,14 +57,44 @@ export function isNavidadActive(parts) {
   return NAVIDAD_ENABLED && todayKey(parts) < NAVIDAD_ENDS;
 }
 
-// Saludo del cierre: "feliz navidad" hasta el 25, "feliz 2027" después.
-export function navidadGreeting(parts) {
-  if (!isNavidadActive(parts)) return null;
-  return todayKey(parts) >= NAVIDAD_NEW_YEAR_FROM ? "feliz 2027" : "feliz navidad";
+// Qué partes de la deco se ven hoy (Set vacío fuera de la temporada).
+export function navidadFeatures(parts) {
+  if (!isNavidadActive(parts)) return new Set();
+  const day = todayKey(parts);
+  if (day >= NAVIDAD_NEW_YEAR_FROM) return new Set(NEW_YEAR_FEATURES);
+  return new Set(NAVIDAD_FEATURES.filter(([, from]) => from <= day).map(([name]) => name));
 }
 
-// Marca <html data-navidad> para que los CSS de cada sección se decoren solos.
+export const hasNavidad = (feature, parts) => navidadFeatures(parts).has(feature);
+
+// Saludo: "feliz navidad" el 24 y 25, "feliz 2027" desde el 26; antes, nada.
+export function navidadGreeting(parts) {
+  const f = navidadFeatures(parts);
+  if (f.has("ny")) return "feliz 2027";
+  return f.has("final") ? "feliz navidad" : null;
+}
+
+// Aviso de los días de fiesta (hasta el 1/1).
+export function navidadHoliday(parts) {
+  if (!isNavidadActive(parts) || todayKey(parts) > NAVIDAD_HOLIDAY_UNTIL) return null;
+  if (todayKey(parts) >= NAVIDAD_NEW_YEAR_FROM) return { closed: "31 cerrado", open: "1/1 abierto" };
+  return { closed: "24 y 31 cerrado", open: "25 y 1/1 abierto" };
+}
+
+// Marca <html data-navidad="lights snow ..."> para que los CSS de cada sección
+// se decoren solos según el día.
 export function syncNavidadFlag(parts) {
   if (typeof document === "undefined") return;
-  document.documentElement.toggleAttribute("data-navidad", isNavidadActive(parts));
+  const f = [...navidadFeatures(parts)];
+  if (f.length) document.documentElement.setAttribute("data-navidad", f.join(" "));
+  else document.documentElement.removeAttribute("data-navidad");
+}
+
+// Texto de la cinta que corre arriba del menú (ver NavidadRibbon).
+export function ribbonText({ greeting, holiday }) {
+  const parts = [];
+  if (greeting) parts.push(greeting);
+  if (holiday) parts.push(holiday.closed, holiday.open);
+  parts.push("envíos a todo hurlingham");
+  return parts.join("  ✦  ") + "  ✦  ";
 }

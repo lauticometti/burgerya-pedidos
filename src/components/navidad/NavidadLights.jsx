@@ -1,4 +1,4 @@
-import { isNavidadActive } from "./navidadConfig";
+import { navidadFeatures } from "./navidadConfig";
 import styles from "./NavidadLights.module.css";
 
 // Guirnalda de lamparitas sobre un cable que cae en ondas.
@@ -28,10 +28,9 @@ const WIRE = Array.from({ length: SWAGS }, (_, s) => {
   return `M${x0} 2 Q${(x0 + x1) / 2} 22 ${x1} 2`;
 }).join(" ");
 
-export default function NavidadLights({ hanging = false }) {
-  if (!isNavidadActive()) return null;
+function Strand({ className }) {
   return (
-    <div className={`${styles.garland} ${hanging ? styles.hanging : styles.strip}`} aria-hidden="true">
+    <div className={className} aria-hidden="true">
       <svg className={styles.wire} viewBox="0 0 400 24" preserveAspectRatio="none">
         <path d={WIRE} fill="none" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -48,5 +47,18 @@ export default function NavidadLights({ hanging = false }) {
         />
       ))}
     </div>
+  );
+}
+
+// Desde el 24/12 cuelga una segunda tira más abajo, corrida media onda.
+export default function NavidadLights({ hanging = false }) {
+  const f = navidadFeatures();
+  if (!f.has("lights")) return null;
+  const place = hanging ? styles.hanging : styles.strip;
+  return (
+    <>
+      <Strand className={`${styles.garland} ${place}`} />
+      {hanging && f.has("final") ? <Strand className={`${styles.garland} ${place} ${styles.second}`} /> : null}
+    </>
   );
 }

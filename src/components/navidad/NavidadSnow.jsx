@@ -1,6 +1,6 @@
 import styles from "./NavidadSnow.module.css";
 
-// Nieve liviana: pocos copos, solo transform/opacity, detrás de la barra
+// Nieve liviana (desde el 20/12; en Año Nuevo, papel picado dorado): pocos copos, solo transform/opacity, detrás de la barra
 // fija y de "ver pedido" (no tapa nada y no se puede tocar).
 const FLAKES = Array.from({ length: 30 }, (_, i) => {
   const r = (n) => ((i * 9301 + n * 49297) % 233280) / 233280; // pseudoazar fijo
@@ -14,13 +14,13 @@ const FLAKES = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
-export default function NavidadSnow() {
+export default function NavidadSnow({ confetti = false }) {
   return (
-    <div className={styles.snow} aria-hidden="true">
+    <div className={`${styles.snow}${confetti ? ` ${styles.confetti}` : ""}`} aria-hidden="true">
       {FLAKES.map((f, i) => (
         <span
           key={i}
-          className={f.star ? `${styles.flake} ${styles.star}` : styles.flake}
+          className={f.star && !confetti ? `${styles.flake} ${styles.star}` : styles.flake}
           style={{
             left: f.left,
             width: f.size,
@@ -30,7 +30,7 @@ export default function NavidadSnow() {
             animationDelay: f.delay,
             "--drift": f.drift,
           }}>
-          {f.star ? "❄" : null}
+          {f.star && !confetti ? "❄" : null}
         </span>
       ))}
     </div>

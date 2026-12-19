@@ -30,6 +30,23 @@
   100% { transform: translate3d(0, 110vh, 0); }
 }
 
+/* Año Nuevo: papelitos rectangulares que giran mientras caen. */
+.confetti .flake {
+  border-radius: 1px;
+  height: auto !important;
+  aspect-ratio: 1 / 1.8;
+  animation-name: confettiFall;
+}
+
+.confetti .flake:nth-child(3n) { background: var(--xmas-red); }
+.confetti .flake:nth-child(3n + 1) { background: var(--xmas-green); }
+
+@keyframes confettiFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift), 55vh, 0) rotate(260deg); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(520deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
 }

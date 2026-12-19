@@ -58,6 +58,7 @@ import useCokePromoModal from "../Carrito/useCokePromoModal";
 import SectionNav from "./SectionNav";
 import InfoBlock from "../../components/info/InfoBlock";
 import NavidadLights from "../../components/navidad/NavidadLights";
+import NavidadRibbon from "../../components/navidad/NavidadRibbon";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { isCokePromoAvailable, canOfferCokePromo, isCokePromoEligibleSize } from "../../utils/cokePromo";
 import CokeGiftFeature from "../../components/promos/CokeGiftFeature";
@@ -406,6 +407,7 @@ export default function Menu() {
 
   return (
     <Page>
+      <NavidadRibbon />
       {/* Barra fija: logo + botón de tema + pestañas, visible durante todo el scroll. */}
       <div className={styles.stickyTop} ref={stickyTopRef}>
         <BrandLogo />

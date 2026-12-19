@@ -209,3 +209,11 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* Navidad, desde el 22/12 (ver components/navidad): borde de bastón. */
+:global(html[data-navidad~="cards"]) .card {
+  border: 4px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    repeating-linear-gradient(135deg, var(--xmas-red) 0 10px, var(--xmas-snow) 10px 20px, var(--xmas-green) 20px 30px, var(--xmas-snow) 30px 40px) border-box;
+}

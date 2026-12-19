@@ -6,7 +6,7 @@
   border-radius: var(--radius);
 }
 
-/* Navidad: borde de bastón de caramelo y todo centrado. */
+/* Navidad, desde el 23/12: borde de bastón de caramelo y todo centrado. */
 .xmas {
   margin-top: 3.5rem;
   padding: 1.5rem 1.25rem 1.5rem;
@@ -17,7 +17,7 @@
   text-align: center;
 }
 
-.tree {
+.art {
   display: block;
   width: min(260px, 78%);
   height: auto;
@@ -68,3 +68,40 @@
   font-size: 0.95rem;
   line-height: 1.4;
 }
+
+/* 24/12: cierre en verde noche con estrellitas; texto claro. */
+.final {
+  color: #fff;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 95%, transparent) padding-box,
+    radial-gradient(1.5px 1.5px at 82% 12%, #fff 95%, transparent) padding-box,
+    radial-gradient(2px 2px at 68% 34%, #ffe08a 95%, transparent) padding-box,
+    radial-gradient(1.5px 1.5px at 22% 46%, #fff 95%, transparent) padding-box,
+    radial-gradient(2px 2px at 90% 58%, #ffe08a 95%, transparent) padding-box,
+    radial-gradient(1.5px 1.5px at 8% 70%, #fff 95%, transparent) padding-box,
+    linear-gradient(180deg, #0b2a1b, #06180f) padding-box,
+    repeating-linear-gradient(135deg, var(--xmas-red) 0 12px, #fff 12px 24px, var(--xmas-green) 24px 36px, #fff 36px 48px) border-box;
+  --xmas-green: #2f9a5c;
+  --xmas-red: #e5484d;
+}
+
+.final .greeting {
+  font-size: clamp(3rem, 17vw, 4.4rem);
+}
+
+.final .closed { color: #ff8a8f; }
+.final .open { color: #9be8b4; }
+.final .sep { color: rgba(255, 255, 255, 0.6); }
+.final .holiday { border-bottom-color: rgba(255, 255, 255, 0.2); }
+.final .greetingDot { color: #ff5a60; }
+
+/* Año Nuevo: noche negra con dorado. */
+.ny {
+  background:
+    linear-gradient(180deg, #111, #000) padding-box,
+    repeating-linear-gradient(135deg, var(--xmas-warm) 0 12px, #fff 12px 24px) border-box;
+}
+
+.ny .closed,
+.ny .greetingDot { color: var(--xmas-warm); }
+.ny .open { color: #e9e9e9; }

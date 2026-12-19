@@ -45,6 +45,9 @@
   --xmas-wire: #2b2b2b; /* cable de la guirnalda */
   --xmas-white: #ffd98a; /* lamparita blanca cálida */
   --xmas-snow: #a9c4dd; /* nieve: celeste para que se vea sobre blanco */
+  --xmas-pine: #2f8f57;
+  --xmas-pine-dark: #1d6a3e;
+  --xmas-glow: rgba(217, 146, 46, 0.28);
 }
 
 /* Oscuro. Sin elección guardada sigue al sistema; data-theme en <html> (botón
@@ -79,6 +82,9 @@
     --xmas-wire: #5c5c5c;
     --xmas-white: #fff1c9;
     --xmas-snow: #ffffff;
+    --xmas-pine: #3a9a62;
+    --xmas-pine-dark: #24734a;
+    --xmas-glow: rgba(240, 180, 76, 0.22);
   }
 }
 
@@ -110,6 +116,9 @@
   --xmas-wire: #5c5c5c;
   --xmas-white: #fff1c9;
   --xmas-snow: #ffffff;
+  --xmas-pine: #3a9a62;
+  --xmas-pine-dark: #24734a;
+  --xmas-glow: rgba(240, 180, 76, 0.22);
 }
 
 :root[data-theme="light"] {
@@ -176,4 +185,19 @@ select:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
   box-shadow: 0 0 0 1000px var(--bg) inset;
   transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Navidad, desde el 23/12 (components/navidad): fondo con estrellitas y copos
+   muy suaves. Un solo SVG chiquito que se repite: no pesa nada. */
+html[data-navidad~="extra"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg opacity='.16'%3E%3Ccircle cx='18' cy='22' r='2.2' fill='%23d63a3f'/%3E%3Ccircle cx='96' cy='40' r='2' fill='%232f8f57'/%3E%3Ccircle cx='60' cy='104' r='2.2' fill='%23e0a23c'/%3E%3Ccircle cx='124' cy='118' r='1.8' fill='%23d63a3f'/%3E%3Cpath d='M44 60l2 5 5 .5-4 3.5 1.2 5L44 71l-4.2 3 1.2-5-4-3.5 5-.5z' fill='%23e0a23c'/%3E%3Cpath d='M112 80v14M105 87h14M107 82l10 10M117 82l-10 10' stroke='%237aa7cc' stroke-width='1.4'/%3E%3Cpath d='M24 120v10M19 125h10' stroke='%237aa7cc' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Año Nuevo (desde el 26/12): la misma deco pasa a dorado y plata. */
+html:root[data-navidad~="ny"] {
+  --xmas-red: #c9962e;
+  --xmas-green: #9aa3ad;
+  --xmas-warm: #e8c25a;
+  --xmas-white: #fff4d6;
+  --xmas-snow: #e8c25a;
 }
