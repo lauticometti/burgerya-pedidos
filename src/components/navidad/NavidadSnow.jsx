@@ -2,11 +2,11 @@ import styles from "./NavidadSnow.module.css";
 
 // Nieve liviana: pocos copos, solo transform/opacity, detrás de la barra
 // fija y de "ver pedido" (no tapa nada y no se puede tocar).
-const FLAKES = Array.from({ length: 22 }, (_, i) => {
+const FLAKES = Array.from({ length: 30 }, (_, i) => {
   const r = (n) => ((i * 9301 + n * 49297) % 233280) / 233280; // pseudoazar fijo
   return {
     left: `${Math.round(r(1) * 100)}%`,
-    size: 4 + Math.round(r(2) * 6),
+    size: 4 + Math.round(r(2) * 7),
     duration: `${(9 + r(3) * 9).toFixed(1)}s`,
     delay: `${(-r(4) * 18).toFixed(1)}s`,
     drift: `${Math.round((r(5) - 0.5) * 60)}px`,

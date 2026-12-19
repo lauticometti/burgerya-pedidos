@@ -63,7 +63,7 @@ describe("bloque de info", () => {
 describe("deco en toda la web", () => {
   const menuCss = readFileSync("src/pages/Menu/Menu.module.css", "utf8");
   it("títulos, separadores y burgers se decoran con html[data-navidad]", () => {
-    expect(menuCss).toContain(":global(html[data-navidad]) .sectionTitle::after");
+    expect(menuCss).toContain(":global(html[data-navidad]) .sectionTitle::before");
     expect(menuCss).toContain(":global(html[data-navidad]) .burgerCard");
   });
 
