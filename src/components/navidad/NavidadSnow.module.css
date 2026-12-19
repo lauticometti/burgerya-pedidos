@@ -1,0 +1,35 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 39; /* bajo la barra fija (40), "ver pedido" (45) y popups (50+) */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: var(--xmas-snow);
+  opacity: 0.85;
+  will-change: transform;
+  animation: fall linear infinite;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--xmas-snow);
+  line-height: 1;
+}
+
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--drift), 55vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}

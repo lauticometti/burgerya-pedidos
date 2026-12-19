@@ -42,6 +42,9 @@
   --xmas-red: #b3202a;
   --xmas-green: #1d5c38;
   --xmas-warm: #d9922e;
+  --xmas-wire: #2b2b2b; /* cable de la guirnalda */
+  --xmas-white: #ffd98a; /* lamparita blanca cálida */
+  --xmas-snow: #a9c4dd; /* nieve: celeste para que se vea sobre blanco */
 }
 
 /* Oscuro. Sin elección guardada sigue al sistema; data-theme en <html> (botón
@@ -73,6 +76,9 @@
     --xmas-red: #e5484d;
     --xmas-green: #3a9a62;
     --xmas-warm: #f0b44c;
+    --xmas-wire: #5c5c5c;
+    --xmas-white: #fff1c9;
+    --xmas-snow: #ffffff;
   }
 }
 
@@ -101,6 +107,9 @@
   --xmas-red: #e5484d;
   --xmas-green: #3a9a62;
   --xmas-warm: #f0b44c;
+  --xmas-wire: #5c5c5c;
+  --xmas-white: #fff1c9;
+  --xmas-snow: #ffffff;
 }
 
 :root[data-theme="light"] {

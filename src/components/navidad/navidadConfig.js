@@ -6,23 +6,10 @@ import { getArgentinaTimeParts } from "../../utils/storeClosedMode";
 export const NAVIDAD_ENABLED = true;
 export const NAVIDAD_ENDS = "2027-01-07"; // ese día ya no se ve
 
-// La deco crece sola: cada fecha de esta lista suma un nivel (ver NavidadDeco).
-// 1 (17/12) luces + punto rojo · 2 (18) gorro de Papá Noel · 3 (19) bolas
-// colgando de las luces · 4 (20) regalos en el bloque de info · 5 (21) bastón
-// de caramelo bajo las pestañas · 6 (22) pinitos en el bloque de info ·
-// 7 (23) estrellitas junto al logo · 8 (24) "feliz navidad." · 9 (31) "feliz 2027.".
-// Para sumar más deco: nueva fecha acá + el elemento que la usa con navidadLevel() >= N.
-export const NAVIDAD_STEPS = [
-  "2026-12-17",
-  "2026-12-18",
-  "2026-12-19",
-  "2026-12-20",
-  "2026-12-21",
-  "2026-12-22",
-  "2026-12-23",
-  "2026-12-24",
-  "2026-12-31",
-];
+// Toda la deco va completa desde el primer día (luces fijas arriba, nieve,
+// guirnaldas, acebo en los títulos, bordes de bastón y el cierre con el
+// árbol). Lo único que cambia con la fecha es el saludo del final.
+export const NAVIDAD_NEW_YEAR_FROM = "2026-12-26"; // desde acá dice "feliz 2027."
 
 const PRODUCTION_HOSTS = ["burgerya.com.ar", "www.burgerya.com.ar"];
 
@@ -53,9 +40,14 @@ export function isNavidadActive(parts) {
   return NAVIDAD_ENABLED && todayKey(parts) < NAVIDAD_ENDS;
 }
 
-// 0 si no hay Navidad; si no, cuántas fechas de NAVIDAD_STEPS ya llegaron.
-export function navidadLevel(parts) {
-  if (!isNavidadActive(parts)) return 0;
-  const day = todayKey(parts);
-  return NAVIDAD_STEPS.filter((d) => d <= day).length;
+// Saludo del cierre: "feliz navidad" hasta el 25, "feliz 2027" después.
+export function navidadGreeting(parts) {
+  if (!isNavidadActive(parts)) return null;
+  return todayKey(parts) >= NAVIDAD_NEW_YEAR_FROM ? "feliz 2027" : "feliz navidad";
+}
+
+// Marca <html data-navidad> para que los CSS de cada sección se decoren solos.
+export function syncNavidadFlag(parts) {
+  if (typeof document === "undefined") return;
+  document.documentElement.toggleAttribute("data-navidad", isNavidadActive(parts));
 }

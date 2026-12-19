@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { isNavidadActive, navidadLevel, resolvePreviewDay } from "./navidadConfig";
+import { isNavidadActive, navidadGreeting, resolvePreviewDay } from "./navidadConfig";
 import InfoBlock from "../info/InfoBlock";
 
 const day = (dateKey) => ({ dateKey });
@@ -15,20 +15,13 @@ describe("tema navideño", () => {
     expect(isNavidadActive(day("2027-02-01"))).toBe(false);
   });
 
-  it("la deco suma un nivel por día y no baja hasta el final", () => {
-    expect(navidadLevel(day("2026-12-16"))).toBe(0);
-    expect(navidadLevel(day("2026-12-17"))).toBe(1);
-    expect(navidadLevel(day("2026-12-18"))).toBe(2);
-    expect(navidadLevel(day("2026-12-19"))).toBe(3);
-    expect(navidadLevel(day("2026-12-20"))).toBe(4);
-    expect(navidadLevel(day("2026-12-21"))).toBe(5);
-    expect(navidadLevel(day("2026-12-22"))).toBe(6);
-    expect(navidadLevel(day("2026-12-23"))).toBe(7);
-    expect(navidadLevel(day("2026-12-24"))).toBe(8);
-    expect(navidadLevel(day("2026-12-30"))).toBe(8);
-    expect(navidadLevel(day("2026-12-31"))).toBe(9);
-    expect(navidadLevel(day("2027-01-06"))).toBe(9);
-    expect(navidadLevel(day("2027-01-07"))).toBe(0);
+  it("el saludo del cierre: 'feliz navidad' hasta el 25 y 'feliz 2027' después", () => {
+    expect(navidadGreeting(day("2026-12-16"))).toBe("feliz navidad");
+    expect(navidadGreeting(day("2026-12-19"))).toBe("feliz navidad");
+    expect(navidadGreeting(day("2026-12-25"))).toBe("feliz navidad");
+    expect(navidadGreeting(day("2026-12-26"))).toBe("feliz 2027");
+    expect(navidadGreeting(day("2027-01-06"))).toBe("feliz 2027");
+    expect(navidadGreeting(day("2027-01-07"))).toBeNull();
   });
 
   it("?navidad=fecha solo funciona fuera de producción", () => {
@@ -42,8 +35,10 @@ describe("tema navideño", () => {
 });
 
 describe("bloque de info", () => {
-  it("con Navidad: aviso de las fiestas + datos fijos", () => {
-    const html = renderToStaticMarkup(<InfoBlock navidad level={1} />);
+  it("con Navidad: árbol, saludo, aviso de las fiestas + datos fijos", () => {
+    const html = renderToStaticMarkup(<InfoBlock navidad greeting="feliz navidad" />);
+    expect(html).toContain("<svg");
+    expect(html).toContain("feliz navidad");
     expect(html).toContain("24 y 31 cerrado");
     expect(html).toContain("25 y 1/1 abierto");
     expect(html).toContain("Malaspina 1602, Hurlingham");
@@ -51,18 +46,36 @@ describe("bloque de info", () => {
     expect(html).toContain("Miércoles a domingo de 20 a 00 (pedidos desde las 19:30)");
   });
 
-  it("el saludo: 'feliz navidad.' desde el 24 y 'feliz 2027.' desde el 31", () => {
-    expect(renderToStaticMarkup(<InfoBlock navidad level={7} />)).not.toContain("feliz");
-    expect(renderToStaticMarkup(<InfoBlock navidad level={8} />)).toContain("feliz navidad");
-    const nuevo = renderToStaticMarkup(<InfoBlock navidad level={9} />);
+  it("desde el 26: 'feliz 2027.'", () => {
+    const nuevo = renderToStaticMarkup(<InfoBlock navidad greeting="feliz 2027" />);
     expect(nuevo).toContain("feliz 2027");
     expect(nuevo).not.toContain("feliz navidad");
   });
 
   it("después del 7/1: solo los datos fijos", () => {
-    const html = renderToStaticMarkup(<InfoBlock navidad={false} level={0} />);
+    const html = renderToStaticMarkup(<InfoBlock navidad={false} greeting={null} />);
     expect(html).not.toContain("cerrado");
+    expect(html).not.toContain("<svg");
     expect(html).toContain("Malaspina 1602, Hurlingham");
+  });
+});
+
+describe("deco en toda la web", () => {
+  const menuCss = readFileSync("src/pages/Menu/Menu.module.css", "utf8");
+  it("títulos, separadores y burgers se decoran con html[data-navidad]", () => {
+    expect(menuCss).toContain(":global(html[data-navidad]) .sectionTitle::after");
+    expect(menuCss).toContain(":global(html[data-navidad]) .burgerCard");
+  });
+
+  it("las luces cuelgan de la barra fija del menú (acompañan el scroll)", () => {
+    expect(readFileSync("src/pages/Menu/Menu.jsx", "utf8")).toContain("<NavidadLights hanging />");
+  });
+
+  it("la nieve no se puede tocar y queda bajo 'ver pedido'", () => {
+    const snow = readFileSync("src/components/navidad/NavidadSnow.module.css", "utf8");
+    expect(snow).toContain("pointer-events: none");
+    expect(snow).toContain("z-index: 39");
+    expect(snow).toContain("prefers-reduced-motion");
   });
 });
 

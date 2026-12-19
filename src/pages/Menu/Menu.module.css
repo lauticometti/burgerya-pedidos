@@ -488,3 +488,73 @@
   color: var(--ink);
   font-weight: 900;
 }
+
+/* ── Navidad ──
+   Se prende sola con <html data-navidad> (components/navidad/NavidadEffects)
+   y se va el 7/1. Precios, botones y "ver pedido" no se tocan. */
+
+/* Ramito de acebo al lado de cada título. */
+:global(html[data-navidad]) .sectionTitle::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.48em;
+  margin-left: 0.06em;
+  vertical-align: 0.3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cpath d='M30 30C20 27 9 31 2 23c6-2 4-8 2-13 10 2 19-2 26 20z' fill='%232f7d4f'/%3E%3Cpath d='M30 30c10-3 21 1 28-7-6-2-4-8-2-13-10 2-19-2-26 20z' fill='%23246b41'/%3E%3Ccircle cx='25' cy='31' r='6.5' fill='%23d63a3f'/%3E%3Ccircle cx='35' cy='31' r='6.5' fill='%23c42f35'/%3E%3Ccircle cx='30' cy='23' r='6.5' fill='%23e04a4f'/%3E%3Ccircle cx='28' cy='21' r='1.8' fill='%23fff' opacity='.7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Guirnalda de cuentas rojas, doradas y verdes debajo de cada título. */
+:global(html[data-navidad]) .sectionHead::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-top: 0.75rem;
+  background:
+    radial-gradient(circle at 7px 7px, var(--xmas-red) 4px, transparent 4.5px) 0 0 / 42px 14px repeat-x,
+    radial-gradient(circle at 7px 7px, var(--xmas-warm) 4px, transparent 4.5px) 14px 0 / 42px 14px repeat-x,
+    radial-gradient(circle at 7px 7px, var(--xmas-green) 4px, transparent 4.5px) 28px 0 / 42px 14px repeat-x,
+    linear-gradient(var(--xmas-wire), var(--xmas-wire)) 0 6px / 100% 2px no-repeat;
+}
+
+/* Las líneas que separan cada producto pasan a rojo y verde. */
+:global(html[data-navidad]) .burgerCard,
+:global(html[data-navidad]) .papasCard,
+:global(html[data-navidad]) .bebidaCard {
+  border-top: 3px solid var(--xmas-red);
+  border-image: repeating-linear-gradient(90deg, var(--xmas-red) 0 14px, var(--xmas-green) 14px 28px) 1;
+}
+
+/* Una bola colgando del borde de cada burger. */
+:global(html[data-navidad]) .burgerCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 46%;
+  width: 1px;
+  height: 12px;
+  background: var(--xmas-wire);
+  pointer-events: none;
+}
+
+:global(html[data-navidad]) .burgerCard::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: calc(46% - 6px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.2), inset 2px 2px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+:global(html[data-navidad]) .burgerCard:nth-child(3n + 2)::after {
+  background: var(--xmas-green);
+}
+
+:global(html[data-navidad]) .burgerCard:nth-child(3n)::after {
+  background: var(--xmas-warm);
+}
