@@ -29,3 +29,17 @@ export function burgerThumbSrcSet(pathname = "") {
   const full = resolvePublicPath(pathname);
   return `${small} 600w, ${full} 900w`;
 }
+
+
+// Para miniaturas cuyo tamaño en pantalla depende del tamaño de la foto (combos):
+// siempre baja la de 600 px pero el navegador la mide como si fuera la de 900 px
+// (sizes="900px"), así se ve exactamente igual que antes.
+// Devuelve {} si la foto no tiene versión chica.
+export function burgerFixedThumbProps(pathname = "") {
+  const match = /^\/burgers\/([a-z0-9-]+)\.webp$/.exec(pathname || "");
+  if (!match || !BURGER_THUMBS.has(match[1])) return {};
+  return {
+    srcSet: `${resolvePublicPath(`/burgers/${match[1]}-600.webp`)} 600w`,
+    sizes: "900px",
+  };
+}

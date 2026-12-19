@@ -5,7 +5,7 @@ import { useListingPageActions } from "../../hooks/useListingPageActions";
 import useEscapeToClose from "../../hooks/useEscapeToClose";
 import CloseButton from "../../components/ui/CloseButton";
 import ProductName from "../../components/ui/ProductName";
-import { resolvePublicPath, burgerThumbSrcSet } from "../../utils/assetPath";
+import { resolvePublicPath, burgerFixedThumbProps } from "../../utils/assetPath";
 import { getBurgerPriceInfo } from "../../utils/burgerPricing";
 import {
   getBurgerSizeUnavailableReason,
@@ -78,8 +78,7 @@ export default function CombosSection({
                 <img
                   className={styles.burgerImg}
                   src={resolvePublicPath(burger.img)}
-                  srcSet={burgerThumbSrcSet(burger.img)}
-                  sizes="(max-width: 600px) 30vw, 200px"
+                  {...burgerFixedThumbProps(burger.img)}
                   alt=""
                   loading="lazy"
                 />
