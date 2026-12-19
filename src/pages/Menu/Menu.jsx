@@ -8,7 +8,7 @@ import BrandLogo from "../../components/brand/BrandLogo";
 import Page from "../../components/layout/Page";
 import { getOpeningCopy } from "../../constants/openingCopy";
 import { useCart } from "../../store/useCart";
-import { resolvePublicPath } from "../../utils/assetPath";
+import { resolvePublicPath, burgerThumbSrcSet } from "../../utils/assetPath";
 import {
   getEffectiveNotice,
   getUnavailableReason,
@@ -587,6 +587,8 @@ export default function Menu() {
                   <img
                     className={`${styles.burgerImg}${burger.id === "smoklahoma" ? ` ${styles.burgerImgSmoklahoma}` : ""}`}
                     src={resolvePublicPath(burger.img || "/burgers/placeholder.svg")}
+                    srcSet={burgerThumbSrcSet(burger.img)}
+                    sizes="(max-width: 600px) 40vw, 240px"
                     alt={burger.name}
                     width={900}
                     height={560}

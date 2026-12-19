@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import Trabajo from "./pages/Trabajo/Trabajo";
+import { lazyPage, preloadWhenIdle } from "./utils/lazyPage";
 import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
 import TopNotices from "./components/alerts/TopNotices";
@@ -13,9 +13,7 @@ import Menu from "./pages/Menu/Menu";
 // Para reactivar: descomentar este import, la ruta en <Routes> y el link en
 // src/components/TopNav.jsx. El armador (pages/Promos/) queda intacto.
 // import Promos from "./pages/Promos/Promos";
-import Carrito from "./pages/Carrito/Carrito";
 import Papas from "./pages/Papas/Papas";
-import Envios from "./pages/Envios/Envios";
 import CheeseburgerDay from "./pages/CheeseburgerDay/CheeseburgerDay";
 import SoldOut from "./pages/SoldOut/SoldOut";
 import { getArgentinaTimeParts } from "./utils/storeClosedMode";
@@ -24,6 +22,13 @@ import {
   CHEESEBURGER_DAY_DATE,
 } from "./pages/CheeseburgerDay/cheeseburgerDayConfig";
 import { SOLD_OUT_ENABLED } from "./pages/SoldOut/soldOutConfig";
+
+// Carrito, envíos y /trabajo se bajan aparte para que el menú cargue antes.
+// El carrito y envíos se bajan solos apenas el menú termina de cargar.
+const Carrito = lazyPage(() => import("./pages/Carrito/Carrito"));
+const Envios = lazyPage(() => import("./pages/Envios/Envios"));
+const Trabajo = lazyPage(() => import("./pages/Trabajo/Trabajo"));
+preloadWhenIdle([Carrito, Envios]);
 
 // Para reactivar el sitio: cambiar MAINTENANCE_MODE a false
 const MAINTENANCE_MODE = false;
