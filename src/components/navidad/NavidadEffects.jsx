@@ -5,7 +5,8 @@ import NavidadLights from "./NavidadLights";
 import NavidadSnow from "./NavidadSnow";
 
 // Marca <html data-navidad="..."> antes del primer pintado (los CSS de cada
-// sección se decoran solos según el día) y pone nieve y luces laterales. En el menú las
+// sección se decoran solos según el día) y pone las luces de los costados (sin nieve: Lauti la sacó el 19/12; en
+// Año Nuevo cae papel picado). En el menú las
 // luces van colgadas de la barra fija (ver Menu.jsx); en el resto, arriba.
 syncNavidadFlag();
 
@@ -17,8 +18,8 @@ export default function NavidadEffects({ onMenu = false }) {
   if (!f.has("lights")) return null;
   return (
     <>
-      {f.has("snow") ? <NavidadSnow confetti={f.has("ny")} /> : null}
-      {f.has("extra") ? <NavidadSideLights /> : null}
+      {f.has("ny") ? <NavidadSnow confetti /> : null}
+      {f.has("snow") ? <NavidadSideLights /> : null}
       {onMenu ? null : <NavidadLights />}
     </>
   );

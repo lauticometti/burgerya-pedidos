@@ -115,7 +115,12 @@ describe("deco en toda la web", () => {
     expect(readFileSync("src/pages/Menu/Menu.jsx", "utf8")).toContain("<NavidadLights hanging />");
   });
 
-  it("la nieve no se puede tocar y queda bajo 'ver pedido'", () => {
+  it("sin nieve en Navidad (solo papel picado en Año Nuevo)", () => {
+    const fx = readFileSync("src/components/navidad/NavidadEffects.jsx", "utf8");
+    expect(fx).toContain('f.has("ny") ? <NavidadSnow confetti />');
+  });
+
+  it("el papel picado no se puede tocar y queda bajo 'ver pedido'", () => {
     const snow = readFileSync("src/components/navidad/NavidadSnow.module.css", "utf8");
     expect(snow).toContain("pointer-events: none");
     expect(snow).toContain("z-index: 39");

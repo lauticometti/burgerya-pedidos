@@ -9,13 +9,12 @@ export const NAVIDAD_ENDS = "2027-01-07"; // ese día ya no se ve
 // La deco se revela por fecha (hora Argentina), con un salto grande por día.
 // Cada parte se prende desde su fecha y queda hasta el 25 inclusive:
 //   lights  (17/12) guirnalda fija arriba, se ve siempre al scrollear
-//   snow    (20/12) nieve + gorro y estrellas en el logo + pestañas de bastón
+//   snow    (20/12) luces a los costados + gorro y estrellas en el logo + pestañas de bastón (sin nieve)
 //   titles  (21/12) gorrito, primera letra roja, acebo y guirnalda de pino en cada título
 //   cards   (22/12) separadores rojo/verde, bolas colgando, combos con borde de bastón, recomendada con gorro
-//   extra   (23/12) fondo con estrellitas, luces a los costados, cinta que corre arriba, cierre con árbol
+//   extra   (23/12) fondo con estrellitas, cinta que corre arriba, cierre con árbol
 //   final   (24/12) "feliz navidad." en la cinta y en el cierre, doble guirnalda, cierre en verde oscuro
-// Desde el 26/12 pasa a Año Nuevo ("ny"): todo en dorado, papel picado en vez
-// de nieve, cierre con fuegos artificiales y "feliz 2027.". Se apaga el 7/1.
+// Desde el 26/12 pasa a Año Nuevo ("ny"): todo en dorado, papel picado, cierre con fuegos artificiales y "feliz 2027.". Se apaga el 7/1.
 export const NAVIDAD_FEATURES = [
   ["lights", "2026-12-17"],
   ["snow", "2026-12-20"],

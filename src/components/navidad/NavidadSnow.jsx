@@ -1,6 +1,7 @@
 import styles from "./NavidadSnow.module.css";
 
-// Nieve liviana (desde el 20/12; en Año Nuevo, papel picado dorado): pocos copos, solo transform/opacity, detrás de la barra
+// Papel picado de Año Nuevo (desde el 26/12). Sirve también como nieve, pero
+// la nieve no se usa: pocos copos, solo transform/opacity, detrás de la barra
 // fija y de "ver pedido" (no tapa nada y no se puede tocar).
 const FLAKES = Array.from({ length: 30 }, (_, i) => {
   const r = (n) => ((i * 9301 + n * 49297) % 233280) / 233280; // pseudoazar fijo
