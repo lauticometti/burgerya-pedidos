@@ -95,8 +95,10 @@
 .final .holiday { border-bottom-color: rgba(255, 255, 255, 0.2); }
 .final .greetingDot { color: #ff5a60; }
 
-/* Año Nuevo: noche negra con dorado. */
+/* Año Nuevo: noche negra con dorado y plata. */
 .ny {
+  --xmas-green: #d7dbe0;
+  --xmas-red: #f06a6f;
   background:
     linear-gradient(180deg, #111, #000) padding-box,
     repeating-linear-gradient(135deg, var(--xmas-warm) 0 12px, #fff 12px 24px) border-box;
