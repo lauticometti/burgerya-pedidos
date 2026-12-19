@@ -536,8 +536,9 @@
   background:
     radial-gradient(circle at 10px 19px, var(--xmas-red) 5.5px, transparent 6px) 0 0 / 64px 26px repeat-x,
     radial-gradient(circle at 10px 19px, var(--xmas-warm) 5.5px, transparent 6px) 32px 0 / 64px 26px repeat-x,
-    radial-gradient(9px 6px at 50% 5px, var(--xmas-pine-dark) 96%, transparent) 0 0 / 14px 11px repeat-x,
-    radial-gradient(9px 6px at 50% 7px, var(--xmas-pine) 96%, transparent) 7px 0 / 14px 11px repeat-x;
+    linear-gradient(90deg, transparent 9.5px, var(--xmas-wire) 9.5px 10.5px, transparent 10.5px) 0 6px / 32px 8px repeat-x,
+    radial-gradient(8px 7px at 50% 0, var(--xmas-pine-dark) 95%, transparent) 0 0 / 16px 9px repeat-x,
+    radial-gradient(8px 7px at 50% 0, var(--xmas-pine) 95%, transparent) 8px 2px / 16px 9px repeat-x;
 }
 
 :global(html[data-navidad~="titles"]) .featuredWrap::before {
