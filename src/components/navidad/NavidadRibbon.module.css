@@ -1,0 +1,42 @@
+.ribbon {
+  position: relative;
+  margin: 0 calc(-1 * var(--page-padding)) 0.25rem;
+  overflow: hidden;
+  background: var(--xmas-red);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding: 0.45rem 0;
+  animation: run 28s linear infinite;
+}
+
+.track span {
+  padding-right: 0;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes run {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

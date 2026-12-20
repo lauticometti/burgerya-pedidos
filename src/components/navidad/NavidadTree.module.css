@@ -1,0 +1,55 @@
+.tree {
+  overflow: visible;
+}
+
+.ground { fill: var(--xmas-snow); opacity: 0.7; }
+.trunk { fill: #6b4226; }
+.leaves { fill: var(--xmas-green); }
+.leavesShade { fill: #000; opacity: 0.14; }
+
+.tinsel {
+  fill: none;
+  stroke: var(--xmas-warm);
+  stroke-width: 2;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+
+.light {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+.red { fill: var(--xmas-red); }
+.warm { fill: var(--xmas-warm); }
+.green { fill: #8fe3a7; }
+.white { fill: var(--xmas-white); }
+
+.star {
+  fill: var(--xmas-warm);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px var(--xmas-warm));
+  animation: shine 3s ease-in-out infinite;
+}
+
+.giftRed { fill: var(--xmas-red); }
+.giftGreen { fill: #2a7a4b; }
+.giftWarm { fill: var(--xmas-warm); }
+.ribbon { fill: var(--xmas-warm); }
+.ribbonRed { fill: var(--xmas-red); }
+.bow { fill: none; stroke: var(--xmas-warm); stroke-width: 3; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes shine {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.88); opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .star { animation: none; }
+}

@@ -1,0 +1,28 @@
+/* Cable vertical en zigzag suave con lamparitas de colores. Dos capas que
+   se prenden y apagan alternadas (solo opacidad). */
+.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 39;
+  width: 12px;
+  pointer-events: none;
+  background:
+    radial-gradient(4px 5px at 6px 14px, var(--xmas-red) 90%, transparent) 0 0 / 12px 84px repeat-y,
+    radial-gradient(4px 5px at 6px 42px, var(--xmas-warm) 90%, transparent) 0 0 / 12px 84px repeat-y,
+    radial-gradient(4px 5px at 6px 70px, var(--xmas-green) 90%, transparent) 0 0 / 12px 84px repeat-y,
+    linear-gradient(var(--xmas-wire), var(--xmas-wire)) 5.5px 0 / 1px 100% no-repeat;
+  animation: sideBlink 2.6s ease-in-out infinite;
+}
+
+.left { left: 1px; }
+.right { right: 1px; animation-delay: 1.3s; }
+
+@keyframes sideBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side { animation: none; }
+}

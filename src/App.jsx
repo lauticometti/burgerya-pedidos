@@ -4,7 +4,7 @@ import { useStoreStateVersion } from "./utils/osStoreState";
 import ToastHost from "./components/ToastHost/ToastHost";
 import TopNotices from "./components/alerts/TopNotices";
 import BottomCartBar from "./components/cart/BottomCartBar";
-import NavidadLights from "./components/navidad/NavidadLights";
+import NavidadEffects from "./components/navidad/NavidadEffects";
 import OrderFab from "./components/cart/OrderFab";
 import Menu from "./pages/Menu/Menu";
 // PROMOS DADAS DE BAJA (2026-08-14). La pagina seguia viva: no habia link en la
@@ -353,7 +353,7 @@ export default function App() {
   return (
     <>
       <ToastHost />
-      <NavidadLights />
+      <NavidadEffects onMenu={pathname === "/" && !isCheeseburgerDayActive} />
       <TopNotices />
       <Routes>
         <Route path="/dbadmin" element={DBADMIN_ROUTE_ELEMENT} />
