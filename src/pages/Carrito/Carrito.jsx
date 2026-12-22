@@ -40,6 +40,7 @@ import { normalizeDbardoCode, getDbardoBlockedMessage } from "../../utils/coupon
 import CartUpsellBanner from "./CartUpsellBanner";
 import CartDipUpsellBanner from "./CartDipUpsellBanner";
 import CartDrinksBlock from "./CartDrinksBlock";
+import CartPapasBlock from "./CartPapasBlock";
 import ClosedInlineNotice from "../../components/alerts/ClosedInlineNotice";
 import { buildPapasMejoras } from "../../utils/papasUpgradeOptions";
 import { getStoreNow, getArgentinaTimeParts, useStoreStatus } from "../../utils/storeClosedMode";
@@ -505,6 +506,14 @@ export default function Carrito() {
               />
             )}
           </div>
+          {cart.items.length > 0 ? (
+            <CartPapasBlock
+              onAdd={(item) => {
+                cart.add(item);
+                toast.added(item.name);
+              }}
+            />
+          ) : null}
           {cart.items.length > 0 ? (
             <CartDrinksBlock
               onAdd={(item) => {

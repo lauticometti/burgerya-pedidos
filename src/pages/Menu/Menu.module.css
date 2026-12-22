@@ -63,7 +63,7 @@
 
 /* Línea de horario arriba de la recomendada. */
 .openingLine {
-  margin: 0 0 1.25rem;
+  margin: 0.5rem 0 1.25rem;
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--muted);
