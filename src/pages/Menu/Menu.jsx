@@ -31,6 +31,8 @@ import {
 import { toast } from "../../utils/toast";
 import { createDipItem } from "../../utils/cartItemBuilders";
 import ComboPremiumBanner from "./ComboPremiumBanner";
+import Combo3Banner from "./Combo3Banner";
+import { isCombo3Day } from "../../utils/combo3Promo";
 import ComboCompletoBanner, { isComboCompletoActive } from "./ComboCompletoBanner";
 import DomingoCrazyBanner from "./DomingoCrazyBanner";
 import { addDomingoCrazyBurger } from "./domingoCrazyOrder";
@@ -485,6 +487,8 @@ export default function Menu() {
               burgersListRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
             }
           />
+        ) : isCombo3Day(storeDateKey) ? (
+          <Combo3Banner burgersById={burgersById} bebidas={bebidas} />
         ) : isComboCompletoActive(storeParts) ? (
           <ComboCompletoBanner onAdd={(text) => toast.added(text)} />
         ) : featuredBurger ? (
