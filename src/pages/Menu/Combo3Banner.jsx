@@ -8,6 +8,7 @@ import {
   COMBO3_DRINK_IDS,
   COMBO3_PRICE,
   buildCombo3Message,
+  combo3DatosCompletos,
 } from "../../utils/combo3Promo";
 import styles from "./Combo3Banner.module.css";
 
@@ -20,6 +21,7 @@ export default function Combo3Banner({ burgersById, bebidas }) {
   );
   const [picks, setPicks] = useState([0, 1, 2].map((i) => options[i % options.length]?.id));
   const [drinkPicks, setDrinkPicks] = useState([0, 0, 0].map(() => drinks[0]?.id));
+  const [datos, setDatos] = useState({ nombre: "", entrega: "", direccion: "", pago: "" });
   if (options.length === 0 || drinks.length === 0) return null;
 
   const setPick = (slot, id) => setPicks((p) => p.map((v, i) => (i === slot ? id : v)));
@@ -28,8 +30,10 @@ export default function Combo3Banner({ burgersById, bebidas }) {
   const burgerNames = picks.map((id) => burgersById[id]?.name || "");
   const drinkNames = drinkPicks.map((id) => drinkLabel(drinks.find((d) => d.id === id) || drinks[0]));
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    buildCombo3Message(burgerNames, drinkNames),
+    buildCombo3Message(burgerNames, drinkNames, datos),
   )}`;
+  const completos = combo3DatosCompletos(datos);
+  const setDato = (key, value) => setDatos((d) => ({ ...d, [key]: value }));
 
   return (
     <div className={styles.wrapper}>
@@ -74,9 +78,65 @@ export default function Combo3Banner({ burgersById, bebidas }) {
         ))}
       </div>
 
-      <a className={styles.cta} href={href} target="_blank" rel="noreferrer">
-        pedila por whatsapp.
-      </a>
+      <div className={styles.datos}>
+        <input
+          className={styles.field}
+          type="text"
+          placeholder="tu nombre"
+          aria-label="Tu nombre"
+          autoComplete="name"
+          value={datos.nombre}
+          onChange={(e) => setDato("nombre", e.target.value)}
+        />
+        <div className={styles.toggle}>
+          {[
+            ["delivery", "delivery"],
+            ["retiro", "retiro en el local"],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={datos.entrega === value}
+              className={`${styles.toggleBtn} ${datos.entrega === value ? styles.toggleOn : ""}`}
+              onClick={() => setDato("entrega", value)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        {datos.entrega === "delivery" ? (
+          <input
+            className={styles.field}
+            type="text"
+            placeholder="dirección y entre calles"
+            aria-label="Dirección"
+            autoComplete="street-address"
+            value={datos.direccion}
+            onChange={(e) => setDato("direccion", e.target.value)}
+          />
+        ) : null}
+        <div className={styles.toggle}>
+          {["efectivo", "transferencia"].map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={datos.pago === value}
+              className={`${styles.toggleBtn} ${datos.pago === value ? styles.toggleOn : ""}`}
+              onClick={() => setDato("pago", value)}>
+              {value}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {completos ? (
+        <a className={styles.cta} href={href} target="_blank" rel="noreferrer">
+          pedila por whatsapp.
+        </a>
+      ) : (
+        <button type="button" className={`${styles.cta} ${styles.ctaOff}`} disabled>
+          completá tus datos.
+        </button>
+      )}
     </div>
   );
 }

@@ -36,3 +36,17 @@
   background: var(--text); color: var(--bg); text-align: center; text-decoration: none;
   font-size: 1.2rem; font-weight: 900; letter-spacing: var(--tracking-tight);
 }
+.datos { display: grid; gap: 0.5rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 2px solid var(--line); }
+.field {
+  width: 100%; padding: 0.6rem 0.7rem; border: 2px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; font-weight: 700;
+}
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.toggleBtn {
+  padding: 0.55rem 0.5rem; border: 2px solid var(--hair, #ddd); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit; font-weight: 900; font-size: 0.95rem;
+  letter-spacing: var(--tracking-tight); text-transform: lowercase;
+}
+.toggleOn { border-color: var(--line); }
+.cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+.ctaOff { opacity: 0.35; cursor: not-allowed; }
