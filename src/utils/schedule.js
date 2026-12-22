@@ -62,6 +62,8 @@ export const DATE_OVERRIDES = {
   "2026-09-18": [],
   // Feriado lunes 9/11: abrimos con el horario de noche normal.
   "2026-11-09": [{ open: "19:30", close: "00:00" }],
+  // Martes 22/12: abrimos con el horario de noche normal (promo de 3 dobles).
+  "2026-12-22": [{ open: "19:30", close: "00:00" }],
 };
 
 // ---------------------------------------------------------------------------
