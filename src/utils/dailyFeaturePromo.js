@@ -16,8 +16,9 @@ export const ARGENTINA_ACCENT_THEME = false;
 // Smoklahoma (mapping normal de los martes). Precios promo: reutiliza
 // PRICES_CHEESE vía findPricesForBurgerId (ya está en el mapping de los
 // lunes). El mapping normal del martes (Smoklahoma) vuelve solo mañana.
-export const DAILY_FEATURE_OVERRIDE_ID = "cheese";
-export const DAILY_FEATURE_OVERRIDE_DATE = "2026-12-08";
+// ACTIVO 2026-12-22 (martes): sin recomendada; arriba va la promo de 3 dobles (Combo3Banner).
+export const DAILY_FEATURE_OVERRIDE_ID = "off";
+export const DAILY_FEATURE_OVERRIDE_DATE = "2026-12-22";
 
 // Texto del eyebrow cuando usás override manual. null = muestra "RECOMENDADA DEL <DÍA>" normal.
 // Mismo motivo que el cartel de la tele: avisa por qué cambió antes de mostrar la nueva burger.
