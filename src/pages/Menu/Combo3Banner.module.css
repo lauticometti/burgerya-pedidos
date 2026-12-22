@@ -1,38 +1,49 @@
-.wrapper { margin: 0 0 3rem; }
+.card {
+  margin: 0 0 2.5rem;
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  text-transform: lowercase;
+}
 .eyebrow {
-  display: inline-block; margin: 0 0 0.6rem; padding: 0.1rem 0.45rem;
-  background: #ffc62a; color: #000;
-  font-size: 1.05rem; font-weight: 900; letter-spacing: var(--tracking-tight);
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.05rem 0.4rem;
+  background: #ffc62a;
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
 .title {
-  margin: 0; font-size: clamp(2rem, 11vw, 3.4rem); font-weight: 900;
-  line-height: 0.92; letter-spacing: var(--tracking-tight); text-transform: lowercase;
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
 }
-.sub { margin: 0.4rem 0 0; font-size: 1.2rem; font-weight: 900; letter-spacing: var(--tracking-tight); }
-.price {
-  margin: 0.6rem 0 1rem; font-size: clamp(2.6rem, 15vw, 4.5rem); font-weight: 900;
-  line-height: 1; letter-spacing: var(--tracking-tight);
-}
-.slots { display: grid; gap: 0.9rem; border-top: 2px solid var(--line); padding-top: 0.9rem; }
-.slot { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.6rem; align-items: center; }
-.slotNum { font-size: 1.3rem; font-weight: 900; }
-.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-.choice {
-  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
-  padding: 0.3rem 0.2rem; border: 2px solid transparent; border-radius: 10px;
-  background: none; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 900;
-  letter-spacing: var(--tracking-tight); cursor: pointer;
-}
-.choiceOn { border-color: var(--line); }
-.choice:disabled { opacity: 0.4; cursor: not-allowed; }
-.choiceImg { width: 100%; max-height: 3.6rem; object-fit: contain; filter: var(--photo-shadow); }
-.drink {
-  grid-column: 2; width: 100%; padding: 0.5rem 0.6rem; border: 2px solid var(--line);
-  border-radius: 10px; background: var(--bg); color: var(--text);
-  font: inherit; font-weight: 700; font-size: 0.95rem;
-}
+.detail { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.price { margin: 0; font-size: 1.35rem; font-weight: 900; letter-spacing: var(--tracking-tight); white-space: nowrap; }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.75rem 0; }
+.thumb { width: 100%; max-height: 5.5rem; object-fit: contain; filter: var(--photo-shadow); }
 .cta {
-  display: block; margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 12px;
-  background: var(--text); color: var(--bg); text-align: center; text-decoration: none;
-  font-size: 1.2rem; font-weight: 900; letter-spacing: var(--tracking-tight);
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+  cursor: pointer;
 }
+.slot { display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.4rem; align-items: center; }
+.slotNum { font-size: 0.95rem; font-weight: 900; }
+.burgerImg { max-height: 3.6rem !important; aspect-ratio: auto !important; }
+.drinkRow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+.drinkBtn { padding: 0.3rem 0.1rem; font-size: 0.6rem; }
+.drinkImg { max-height: 3.4rem !important; aspect-ratio: auto !important; }

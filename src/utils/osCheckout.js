@@ -55,6 +55,11 @@ export function cartToOsLines(items) {
     const qty = Number(it.qty);
     // Regalo de papas por monto: la línea de $0 la agrega el servidor; la web no la manda.
     if (meta.promoGiftId === "gift-papas-30k" || String(it.key) === "gift:papas:30k") continue;
+    // Promo de 3 dobles: el sistema la abre en cada burger y cada bebida y le pone el precio.
+    if (meta.promo3?.burgerIds?.length === 3 && meta.promo3?.drinkIds?.length === 3) {
+      lines.push({ type: "promo3", productId: "promo3", qty, burgerIds: [...meta.promo3.burgerIds], drinkIds: [...meta.promo3.drinkIds] });
+      continue;
+    }
     if (meta.type === "burger" && meta.burgerId && meta.size) {
       // La recomendada del día la calcula el servidor (única oferta que se migró); cualquier otra oferta va por WhatsApp.
       const knownOffer = meta.offerId === "daily_feature";
