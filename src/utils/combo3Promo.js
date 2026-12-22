@@ -46,7 +46,7 @@ export function buildCombo3CartItem(burgers, drinks) {
     papas: [],
     meta: {
       type: "promo",
-      allowQty: true,
+      allowQty: false,
       picks: burgers.map((b) => ({ id: b.id, name: `${b.name} doble` })),
       description: `con papas · ${drinks.map((d) => d.label).join(", ")}`,
       promo3: { burgerIds, drinkIds },
