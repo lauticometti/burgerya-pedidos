@@ -189,3 +189,19 @@ export function splitCountdown(ms) {
   const total = Math.max(0, Math.floor(ms / 1000));
   return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60].map(pad);
 }
+
+// Noche del 24 y del 31: de 20 a 00 la web manda a la gente a D BARDO
+// ("festejá con nuestros amigos"). Para sacarlo: DBARDO_NIGHT_ENABLED = false.
+export const DBARDO_NIGHT_ENABLED = true;
+export const DBARDO_NIGHT_URL = "https://www.instagram.com/dbardo.hur/";
+export const DBARDO_NIGHT_DAYS = ["2026-12-24", "2026-12-31"];
+const DBARDO_NIGHT_FROM = 20 * 60; // 20:00 hasta las 00:00
+
+export function isDbardoNight(parts) {
+  if (!DBARDO_NIGHT_ENABLED) return false;
+  const p = nowParts(parts);
+  return DBARDO_NIGHT_DAYS.includes(p.dateKey) && (p.minutes ?? 0) >= DBARDO_NIGHT_FROM;
+}
+
+// ¿Hoy hay noche de D BARDO? (para saber si vale la pena mirar el reloj)
+export const isDbardoNightDay = (parts) => DBARDO_NIGHT_ENABLED && DBARDO_NIGHT_DAYS.includes(todayKey(parts));

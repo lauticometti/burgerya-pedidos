@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { isLowEndDevice, isNavidadActive, navidadBanner, splitCountdown, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
+import { isDbardoNight, isLowEndDevice, isNavidadActive, navidadBanner, splitCountdown, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
 import { BannerView } from "./NavidadBanner";
 import { DATE_OVERRIDES } from "../../utils/schedule";
 import InfoBlock from "../info/InfoBlock";
@@ -73,6 +73,17 @@ describe("tema navideño", () => {
     expect(html).toContain("feliz nochebuena");
     expect(html).toContain(">04<");
     expect(html).toContain("para navidad");
+  });
+
+  it("el 24 y el 31 de 20 a 00 la web manda a D BARDO", () => {
+    const at = (d, minutes) => isDbardoNight({ dateKey: d, minutes });
+    expect(at("2026-12-24", 19 * 60 + 59)).toBe(false);
+    expect(at("2026-12-24", 20 * 60)).toBe(true);
+    expect(at("2026-12-24", 23 * 60 + 59)).toBe(true);
+    expect(at("2026-12-25", 0)).toBe(false);
+    expect(at("2026-12-31", 21 * 60)).toBe(true);
+    expect(at("2027-01-01", 0)).toBe(false);
+    expect(at("2026-12-23", 21 * 60)).toBe(false);
   });
 
   it("el 24 y el 31 la web está cerrada", () => {
