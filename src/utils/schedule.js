@@ -64,6 +64,9 @@ export const DATE_OVERRIDES = {
   "2026-11-09": [{ open: "19:30", close: "00:00" }],
   // Martes 22/12: abrimos con el horario de noche normal (promo de 3 dobles).
   "2026-12-22": [{ open: "19:30", close: "00:00" }],
+  // Nochebuena y fin de año: cerrado todo el día (el 25 y el 1/1 abrimos).
+  "2026-12-24": [],
+  "2026-12-31": [],
 };
 
 // ---------------------------------------------------------------------------

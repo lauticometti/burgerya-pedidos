@@ -61,6 +61,7 @@ import SectionNav from "./SectionNav";
 import InfoBlock from "../../components/info/InfoBlock";
 import NavidadLights from "../../components/navidad/NavidadLights";
 import NavidadRibbon from "../../components/navidad/NavidadRibbon";
+import NavidadBanner from "../../components/navidad/NavidadBanner";
 import { MATCH_DAY_CAMPAIGN } from "../../utils/dailyFeaturePromo";
 import { isCokePromoAvailable, canOfferCokePromo, isCokePromoEligibleSize } from "../../utils/cokePromo";
 import CokeGiftFeature from "../../components/promos/CokeGiftFeature";
@@ -416,6 +417,7 @@ export default function Menu() {
         <SectionNav active={activeSection} onSelect={scrollToSection} />
         <NavidadLights hanging />
       </div>
+      <NavidadBanner />
       <ArgentinaNamesNotice />
       <ClosedInlineNotice />
       {openingCopy ? <p className={styles.openingLine}>{openingCopy}</p> : null}

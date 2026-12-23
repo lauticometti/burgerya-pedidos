@@ -9,7 +9,7 @@ import styles from "./BrandLogo.module.css";
 export default function BrandLogo() {
   const xmas = navidadFeatures();
   const navidad = xmas.has("lights");
-  const hat = xmas.has("snow") && !xmas.has("ny");
+  const hat = xmas.has("sides") && !xmas.has("ny");
   function scrollToTop() {
     if (typeof window === "undefined") return;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -33,7 +33,7 @@ export default function BrandLogo() {
           burger ya<span className={navidad ? styles.xmasDot : undefined}>.</span>
         </div>
       </Link>
-      {xmas.has("snow") ? <NavidadStars /> : null}
+      {xmas.has("sides") ? <NavidadStars /> : null}
       <ThemeToggle />
     </div>
   );

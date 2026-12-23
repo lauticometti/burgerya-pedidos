@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { isNavidadActive, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
+import { isLowEndDevice, isNavidadActive, navidadBanner, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
+import { BannerView, splitCountdown } from "./NavidadBanner";
+import { DATE_OVERRIDES } from "../../utils/schedule";
 import InfoBlock from "../info/InfoBlock";
 
 const day = (dateKey) => ({ dateKey });
@@ -15,29 +17,75 @@ describe("tema navideño", () => {
     expect(isNavidadActive(day("2027-02-01"))).toBe(false);
   });
 
-  it("se revela por día con saltos grandes y pasa a Año Nuevo el 26", () => {
+  it("se revela por día con saltos grandes, y el Año Nuevo también paso a paso", () => {
     const f = (d) => [...navidadFeatures(day(d))].join(" ");
     expect(f("2026-12-16")).toBe("");
     expect(f("2026-12-19")).toBe("lights");
-    expect(f("2026-12-20")).toBe("lights snow");
-    expect(f("2026-12-21")).toBe("lights snow titles");
-    expect(f("2026-12-22")).toBe("lights snow titles cards");
-    expect(f("2026-12-23")).toBe("lights snow titles cards extra");
-    expect(f("2026-12-24")).toBe("lights snow titles cards extra final");
-    expect(f("2026-12-25")).toBe("lights snow titles cards extra final");
-    expect(f("2026-12-26")).toContain("ny");
-    expect(f("2026-12-26")).not.toContain("titles");
-    expect(f("2027-01-06")).toContain("ny");
+    expect(f("2026-12-20")).toBe("lights sides");
+    expect(f("2026-12-21")).toBe("lights sides titles");
+    expect(f("2026-12-22")).toBe("lights sides titles cards");
+    expect(f("2026-12-23")).toBe("lights sides titles cards extra");
+    expect(f("2026-12-24")).toBe("lights sides titles cards extra final snow");
+    expect(f("2026-12-25")).toBe("lights sides titles cards extra final snow");
+    expect(f("2026-12-26")).toBe("ny lights");
+    expect(f("2026-12-27")).toBe("ny lights sides");
+    expect(f("2026-12-28")).toBe("ny lights sides cards");
+    expect(f("2026-12-29")).toBe("ny lights sides cards extra");
+    expect(f("2026-12-30")).toBe("ny lights sides cards extra final");
+    expect(f("2026-12-31")).toBe("ny lights sides cards extra final confetti");
+    expect(f("2027-01-06")).toBe("ny lights sides cards extra final confetti");
     expect(f("2027-01-07")).toBe("");
   });
 
-  it("'feliz navidad' recién el 24 y 25; 'feliz 2027' desde el 26", () => {
-    expect(navidadGreeting(day("2026-12-19"))).toBeNull();
+  it("saludos: nochebuena el 24, navidad el 25, y el año nuevo de a poco", () => {
     expect(navidadGreeting(day("2026-12-23"))).toBeNull();
-    expect(navidadGreeting(day("2026-12-24"))).toBe("feliz navidad");
+    expect(navidadGreeting(day("2026-12-24"))).toBe("feliz nochebuena");
     expect(navidadGreeting(day("2026-12-25"))).toBe("feliz navidad");
-    expect(navidadGreeting(day("2026-12-26"))).toBe("feliz 2027");
+    expect(navidadGreeting(day("2026-12-26"))).toBeNull();
+    expect(navidadGreeting(day("2026-12-29"))).toBe("se viene el 2027");
+    expect(navidadGreeting(day("2026-12-31"))).toBe("feliz año nuevo");
+    expect(navidadGreeting(day("2027-01-01"))).toBe("feliz 2027");
     expect(navidadGreeting(day("2027-01-07"))).toBeNull();
+  });
+
+  it("cartel de arriba: 24 nochebuena con reloj, 25 a la mañana el saludo, 31 y 1/1 igual con el año nuevo", () => {
+    const at = (d, minutes) => navidadBanner({ dateKey: d, minutes });
+    expect(at("2026-12-23", 1200)).toBeNull();
+    const noche = at("2026-12-24", 1200);
+    expect(noche.eyebrow).toBe("burger ya te desea");
+    expect(noche.title).toBe("feliz nochebuena");
+    expect(noche.countdownTo).toBe(Date.parse("2026-12-25T00:00:00-03:00"));
+    const navidad = at("2026-12-25", 60);
+    expect(navidad.title).toBe("feliz navidad");
+    expect(navidad.body).toBe("de parte de todo el equipo de burger ya, nos vemos a la noche.");
+    expect(at("2026-12-25", 19 * 60 + 30)).toBeNull();
+    expect(at("2026-12-31", 600).countdownTo).toBe(Date.parse("2027-01-01T00:00:00-03:00"));
+    expect(at("2027-01-01", 120).title).toBe("feliz 2027");
+    expect(at("2027-01-01", 20 * 60)).toBeNull();
+  });
+
+  it("la cuenta regresiva se arma en horas, minutos y segundos", () => {
+    expect(splitCountdown(3 * 3600e3 + 5 * 60e3 + 9e3)).toEqual(["03", "05", "09"]);
+    expect(splitCountdown(-5)).toEqual(["00", "00", "00"]);
+    const html = renderToStaticMarkup(
+      <BannerView banner={navidadBanner({ dateKey: "2026-12-24", minutes: 1200 })} now={Date.parse("2026-12-24T20:00:00-03:00")} />,
+    );
+    expect(html).toContain("feliz nochebuena");
+    expect(html).toContain(">04<");
+    expect(html).toContain("para navidad");
+  });
+
+  it("el 24 y el 31 la web está cerrada", () => {
+    expect(DATE_OVERRIDES["2026-12-24"]).toEqual([]);
+    expect(DATE_OVERRIDES["2026-12-31"]).toEqual([]);
+  });
+
+  it("celus viejos o con ahorro de datos ven la deco quieta", () => {
+    expect(isLowEndDevice({ hardwareConcurrency: 4 })).toBe(true);
+    expect(isLowEndDevice({ deviceMemory: 2, hardwareConcurrency: 8 })).toBe(true);
+    expect(isLowEndDevice({ connection: { saveData: true }, hardwareConcurrency: 8 })).toBe(true);
+    expect(isLowEndDevice({ deviceMemory: 4, hardwareConcurrency: 8 })).toBe(false);
+    expect(isLowEndDevice({})).toBe(false);
   });
 
   it("aviso de las fiestas: 24/31 y 25/1-1, después solo 31 y 1/1, y se va el 2/1", () => {
@@ -47,16 +95,17 @@ describe("tema navideño", () => {
     expect(navidadHoliday(day("2027-01-02"))).toBeNull();
   });
 
-  it("la cinta no dice 'feliz navidad' antes del 24", () => {
+  it("la cinta no saluda antes del 24", () => {
     const antes = ribbonText({ greeting: navidadGreeting(day("2026-12-23")), holiday: navidadHoliday(day("2026-12-23")) });
     expect(antes).not.toContain("feliz");
     expect(antes).toContain("24 y 31 cerrado");
-    expect(ribbonText({ greeting: "feliz navidad", holiday: null })).toContain("feliz navidad");
+    expect(ribbonText({ greeting: "feliz nochebuena", holiday: null })).toContain("feliz nochebuena");
   });
 
   it("?navidad=fecha solo funciona fuera de producción", () => {
     const search = "?navidad=2026-12-20";
-    expect(resolvePreviewDay({ search, vercelEnv: "preview", hostname: "x.vercel.app" })).toBe("2026-12-20");
+    expect(resolvePreviewDay({ search, vercelEnv: "preview", hostname: "x.vercel.app" })).toBe("2026-12-20T21:00:00");
+    expect(resolvePreviewDay({ search: "?navidad=2026-12-24T23:59:50", vercelEnv: "preview", hostname: "x.vercel.app" })).toBe("2026-12-24T23:59:50");
     expect(resolvePreviewDay({ search, vercelEnv: "production", hostname: "burgerya.com.ar" })).toBeNull();
     expect(resolvePreviewDay({ search, vercelEnv: "preview", hostname: "burgerya.com.ar" })).toBeNull();
     expect(resolvePreviewDay({ search, vercelEnv: "", hostname: "localhost", isDev: false })).toBeNull();
@@ -82,17 +131,21 @@ describe("bloque de info", () => {
     expect(html).not.toContain("feliz");
   });
 
-  it("23/12 árbol sin saludo; 24/12 árbol + 'feliz navidad.'", () => {
+  it("23/12 árbol sin saludo; 24 'feliz nochebuena.'; 25 'feliz navidad.'", () => {
     expect(render("2026-12-23")).toContain("<svg");
     expect(render("2026-12-23")).not.toContain("feliz");
-    expect(render("2026-12-24")).toContain("feliz navidad");
+    expect(render("2026-12-24")).toContain("feliz nochebuena");
+    expect(render("2026-12-25")).toContain("feliz navidad");
   });
 
-  it("Año Nuevo: 'feliz 2027.' y sin 'feliz navidad'", () => {
+  it("Año Nuevo: 28 sin fuegos ni saludo; 29 fuegos y 'se viene el 2027'; 1/1 'feliz 2027.'", () => {
     const html = render("2026-12-28");
-    expect(html).toContain("feliz 2027");
     expect(html).toContain("31 cerrado");
-    expect(html).not.toContain("feliz navidad");
+    expect(html).not.toContain("<svg");
+    expect(html).not.toContain("feliz");
+    expect(render("2026-12-29")).toContain("se viene el 2027");
+    expect(render("2026-12-29")).toContain("<svg");
+    expect(render("2027-01-02")).toContain("feliz 2027");
   });
 
   it("después del 7/1: solo los datos fijos", () => {
@@ -115,9 +168,11 @@ describe("deco en toda la web", () => {
     expect(readFileSync("src/pages/Menu/Menu.jsx", "utf8")).toContain("<NavidadLights hanging />");
   });
 
-  it("sin nieve en Navidad (solo papel picado en Año Nuevo)", () => {
+  it("nieve solo el 24 y 25; papel picado desde el 31; quietos si no hay animación", () => {
     const fx = readFileSync("src/components/navidad/NavidadEffects.jsx", "utf8");
-    expect(fx).toContain('f.has("ny") ? <NavidadSnow confetti />');
+    expect(fx).toContain('f.has("snow") || f.has("confetti")');
+    const snow = readFileSync("src/components/navidad/NavidadSnow.module.css", "utf8");
+    expect(snow).toContain(":global(html[data-navidad-lite]) .flake");
   });
 
   it("el papel picado no se puede tocar y queda bajo 'ver pedido'", () => {

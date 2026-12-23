@@ -11,7 +11,8 @@
   top: -20px;
   border-radius: 50%;
   background: var(--xmas-snow);
-  opacity: 0.85;
+  opacity: 0.9;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12);
   will-change: transform;
   animation: fall linear infinite;
 }
@@ -47,6 +48,12 @@
   100% { transform: translate3d(0, 110vh, 0) rotate(520deg); }
 }
 
+/* Sin animación (reducir movimiento o celu viejo): copos quietos. */
 @media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
+  .flake { top: var(--y); animation: none; }
+}
+
+:global(html[data-navidad-lite]) .flake {
+  top: var(--y);
+  animation: none;
 }
