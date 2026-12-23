@@ -18,6 +18,36 @@ const MAX = 3;
 const expand = (counts, order) => order.flatMap((id) => Array(counts[id] || 0).fill(id));
 const total = (counts) => Object.values(counts).reduce((a, b) => a + b, 0);
 
+function Tile({ label, count, disabled, onClick }) {
+  return (
+  <button
+    type="button"
+    className={`${styles.tile} ${count ? styles.tileOn : ""}`}
+    disabled={disabled}
+    onClick={onClick}>
+    <span>{label}</span>
+    {count ? <span className={styles.count}>{count}</span> : null}
+  </button>
+  );
+}
+
+function Section({ title, n, onClear, children }) {
+  return (
+  <div className={styles.section}>
+    <div className={styles.sectionHead}>
+      <span className={styles.sectionTitle}>{title}</span>
+      <span className={styles.sectionCount}>{n}/{MAX}</span>
+      {n ? (
+        <button type="button" className={styles.clear} onClick={onClear}>
+          borrar
+        </button>
+      ) : null}
+    </div>
+    {children}
+  </div>
+  );
+}
+
 export default function Combo3Banner({ burgersById }) {
   const cart = useCart();
   const { canAddItem } = useListingPageActions();
@@ -53,32 +83,6 @@ export default function Combo3Banner({ burgersById }) {
     toast.added("3 dobles a elección");
     close();
   }
-
-  const Tile = ({ label, count, disabled, onClick }) => (
-    <button
-      type="button"
-      className={`${styles.tile} ${count ? styles.tileOn : ""}`}
-      disabled={disabled}
-      onClick={onClick}>
-      <span>{label}</span>
-      {count ? <span className={styles.count}>{count}</span> : null}
-    </button>
-  );
-
-  const Section = ({ title, n, onClear, children }) => (
-    <div className={styles.section}>
-      <div className={styles.sectionHead}>
-        <span className={styles.sectionTitle}>{title}</span>
-        <span className={styles.sectionCount}>{n}/{MAX}</span>
-        {n ? (
-          <button type="button" className={styles.clear} onClick={onClear}>
-            borrar
-          </button>
-        ) : null}
-      </div>
-      {children}
-    </div>
-  );
 
   return (
     <div className={styles.card}>
