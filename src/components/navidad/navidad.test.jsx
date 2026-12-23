@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { isLowEndDevice, isNavidadActive, navidadBanner, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
-import { BannerView, splitCountdown } from "./NavidadBanner";
+import { isLowEndDevice, isNavidadActive, navidadBanner, splitCountdown, navidadFeatures, navidadGreeting, navidadHoliday, resolvePreviewDay, ribbonText } from "./navidadConfig";
+import { BannerView } from "./NavidadBanner";
 import { DATE_OVERRIDES } from "../../utils/schedule";
 import InfoBlock from "../info/InfoBlock";
 

@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
-import { navidadBanner, navidadNowMs } from "./navidadConfig";
+import { navidadBanner, navidadNowMs, splitCountdown } from "./navidadConfig";
 import styles from "./NavidadBanner.module.css";
 
 // Cartel grande arriba del menú en los días de fiesta (24, 25 a la mañana,
 // 31 y 1/1 a la mañana; ver navidadBanner en navidadConfig.js). El 24 y el 31
 // cuenta hasta las 00; a esa hora cambia solo al saludo del día siguiente.
-const pad = (n) => String(n).padStart(2, "0");
-
-export function splitCountdown(ms) {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60].map(pad);
-}
-
 export function BannerView({ banner, now }) {
   const parts = banner.countdownTo ? splitCountdown(banner.countdownTo - now) : null;
   return (

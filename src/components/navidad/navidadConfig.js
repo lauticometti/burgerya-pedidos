@@ -181,3 +181,11 @@ export function ribbonText({ greeting, holiday }) {
   parts.push("envíos a todo hurlingham");
   return parts.join("  ✦  ") + "  ✦  ";
 }
+
+// Cuenta regresiva del cartel: ["HH", "MM", "SS"].
+const pad = (n) => String(n).padStart(2, "0");
+
+export function splitCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60].map(pad);
+}
