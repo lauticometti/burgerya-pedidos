@@ -43,6 +43,9 @@ export default function CartGroupsList({
         <div className={classes.groupItems}>
           {groupItems.map((item, index) => {
             const isPromo = item.meta?.type === "promo";
+            // La promo de 3 dobles va cerrada: sin agregados ni cambios por burger,
+            // así el precio coincide con el del sistema.
+            const isPromo3 = Boolean(item.meta?.promo3);
             // Solo burgers con papas incluidas: nunca papas sueltas, extras ni dips.
             const canImprovePapas = canUpgradeFries(item);
             const canAddExtras = item.meta?.type === "burger";
@@ -67,7 +70,7 @@ export default function CartGroupsList({
                     onDecrease={() => onSetQty(item.key, item.qty - 1)}
                     onIncrease={() => onSetQty(item.key, item.qty + 1)}
                     onRemove={() => onRemove(item, group.key, index)}
-                  promoPicks={isPromo ? item.meta?.picks || [] : []}
+                  promoPicks={isPromo && !isPromo3 ? item.meta?.picks || [] : []}
                     onPromoNoteChange={(pickIndex, value) => {
                     onSetPromoPicks(item.key, withPromoNote(item, pickIndex, value));
                   }}
