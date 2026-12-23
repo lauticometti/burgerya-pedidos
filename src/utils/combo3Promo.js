@@ -2,7 +2,10 @@
 // papas y 3 bebidas de 600 a elección por $50.000 (el envío aparte, como
 // siempre). El cliente la arma en un popup y entra al carrito como una línea;
 // el sistema la abre en ítems comunes (cada burger y cada bebida) para PEDIDOS
-// y la comanda. Se apaga sola al cambiar de día.
+// y la comanda. Apagada con COMBO3_ENABLED. Para
+// reusarla: flag en true y la fecha nueva en COMBO3_DATE_KEYS (el OS tiene su
+// propia lista de fechas en PROMO3).
+export const COMBO3_ENABLED = false;
 export const COMBO3_DATE_KEYS = ["2026-12-22"];
 export const COMBO3_PRICE = 50000;
 export const COMBO3_BURGER_IDS = ["american", "lautiboom", "bacon"];
@@ -15,8 +18,8 @@ export const COMBO3_DRINK_IDS = [
   "smart_water_591",
 ];
 
-export function isCombo3Day(dateKey) {
-  return COMBO3_DATE_KEYS.includes(dateKey);
+export function isCombo3Day(dateKey, enabled = COMBO3_ENABLED) {
+  return enabled && COMBO3_DATE_KEYS.includes(dateKey);
 }
 
 /** Texto del WhatsApp (por si el sistema no contesta): un pedido claro para cargar tal cual. */

@@ -3,9 +3,12 @@ import { buildCombo3CartItem, buildCombo3Message, isCombo3Day } from "./combo3Pr
 import { cartToOsLines } from "./osCheckout";
 
 describe("combo3Promo", () => {
-  it("solo el día de la promo", () => {
-    expect(isCombo3Day("2026-12-22")).toBe(true);
-    expect(isCombo3Day("2026-12-23")).toBe(false);
+  it("apagada no aparece ni el día de la promo", () => {
+    expect(isCombo3Day("2026-12-22")).toBe(false);
+  });
+  it("prendida, solo el día de la promo", () => {
+    expect(isCombo3Day("2026-12-22", true)).toBe(true);
+    expect(isCombo3Day("2026-12-23", true)).toBe(false);
   });
   it("arma un pedido claro para WhatsApp", () => {
     const t = buildCombo3Message(["American", "Bacon", "Bacon"], ["Coca 600", "Sprite 600", "Coca Zero 600"]);

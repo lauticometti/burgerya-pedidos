@@ -16,6 +16,7 @@ import {
 import { useStoreStatus, getPricingDateForWhen } from "../utils/storeClosedMode";
 import { useWhenSelection } from "../utils/regaloCampaign";
 import { buildBurgerVariantDraft } from "../utils/cartKeys";
+import { isCombo3Day } from "../utils/combo3Promo";
 import { DOMINGO_CRAZY_OFFER_ID } from "../utils/domingoCrazy";
 import { TRIPLE_PROMO_OFFER_ID } from "../utils/triplePromo";
 import {
@@ -375,6 +376,22 @@ export function CartProvider({ children }) {
   useEffect(() => {
     dispatch({ type: "SYNC_COKE_GIFTS", active: isCokePromoAvailable() });
   }, [state.items, dateKey, minutes]);
+
+  // Promo de 3 dobles apagada o vencida: se saca del carrito guardado, para que
+  // nadie la pida a $50.000 fuera de su día.
+  useEffect(() => {
+    if (isCombo3Day(dateKey)) return;
+    const keys = Object.values(state.items)
+      .filter((item) => item.meta?.promo3)
+      .map((item) => item.key);
+    if (!keys.length) return;
+    dispatch({ type: "REMOVE_MANY", keys });
+    toast.show("La promo de 3 dobles ya terminó y la sacamos de tu pedido.", {
+      key: "promo3-ended",
+      kind: "promo",
+      ms: 4500,
+    });
+  }, [state.items, dateKey]);
 
   const api = useMemo(() => {
     const items = Object.values(state.items);
