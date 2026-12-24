@@ -192,7 +192,7 @@ export function splitCountdown(ms) {
 // Noche del 24 y del 31: de 20 a 00 la web manda a la gente a D BARDO
 // ("festejá con nuestros amigos"). Para sacarlo: DBARDO_NIGHT_ENABLED = false.
 export const DBARDO_NIGHT_ENABLED = true;
-export const DBARDO_NIGHT_URL = "https://www.instagram.com/dbardo.hur/";
+export const DBARDO_NIGHT_URL = "https://dbardo.vercel.app/";
 export const DBARDO_NIGHT_DAYS = ["2026-12-24", "2026-12-31"];
 const DBARDO_NIGHT_FROM = 20 * 60; // 20:00 hasta las 00:00
 
