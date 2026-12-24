@@ -710,10 +710,14 @@ export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}
   const promoStatus = getFridayPromoStatus(parts);
   const dailyFeature = getDailyFeature(resolvedDate);
   const nextOpenText = getNextOpenText(parts);
+  // Un día marcado cerrado en la web ([] en DATE_OVERRIDES, ej. nochebuena) manda sobre el OS, que no
+  // conoce esas fechas y lo daría por abierto. El modo de prueba del OS queda igual.
+  const closedDate = DATE_OVERRIDES[parts.dateKey]?.length === 0;
+  const os = closedDate && !osStore?.testMode ? null : osStore;
   // Con el checkout del OS prendido, el OS decide (el servidor igual rechaza fuera de horario); si no, el
   // horario local y el modo de prueba.
-  const isOpenNow = osStore
-    ? osStore.open
+  const isOpenNow = os
+    ? os.open
     : forceOpen ||
       (!FORCE_CLOSED &&
         !isTempClosureActive(parts) &&
@@ -742,14 +746,14 @@ export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}
 
   // Con el OS mandando: cerrado = su mensaje; abierto = nunca un cartel de cerrado del horario local.
   const realBannerState = getBannerState(parts);
-  const bannerState = osStore
-    ? osStore.open
-      ? osStore.testMode
+  const bannerState = os
+    ? os.open
+      ? os.testMode
         ? { type: "cooking", message: "modo de prueba: los pedidos que hagas son de PRUEBA." }
         : realBannerState?.type === "closed"
           ? null
           : realBannerState
-      : { type: "closed", message: osStore.message || "Estamos cerrados." }
+      : { type: "closed", message: os.message || "Estamos cerrados." }
     : forceOpen && realBannerState.type === "closed"
       ? { type: "cooking", message: "modo de prueba: abierto." }
       : realBannerState;
@@ -778,8 +782,8 @@ export function getStoreStatus(date = null, { forceOpen = TEST_FORCE_OPEN } = {}
     nextOpenText,
     bannerState,
     showClosedBanner: bannerState?.type === "closed",
-    osOpen: osStore ? osStore.open : null,
-    osMessage: osStore && !osStore.open ? osStore.message || "" : null,
+    osOpen: os ? os.open : null,
+    osMessage: os && !os.open ? os.message || "" : null,
   };
 }
 

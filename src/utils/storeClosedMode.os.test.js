@@ -34,3 +34,18 @@ describe("estado de la tienda que manda el OS", () => {
     expect(getStoreStatus(CLOSED_LOCAL).isClosed).toBe(true);
   });
 });
+
+describe("día marcado cerrado en la web (nochebuena y fin de año)", () => {
+  it.each(["2026-12-24T19:45:00-03:00", "2026-12-31T21:00:00-03:00"])("%s: cerrado aunque el OS diga abierto", (iso) => {
+    setOsStoreStatus({ open: true });
+    const s = getStoreStatus(new Date(iso));
+    expect(s.isOpenNow).toBe(false);
+    expect(s.isClosed).toBe(true);
+    expect(s.bannerState.type).toBe("closed");
+  });
+
+  it("el modo de prueba del OS sigue abierto", () => {
+    setOsStoreStatus({ open: true }, { testMode: true });
+    expect(getStoreStatus(new Date("2026-12-24T19:45:00-03:00")).isOpenNow).toBe(true);
+  });
+});
