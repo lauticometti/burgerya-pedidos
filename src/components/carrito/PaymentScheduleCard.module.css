@@ -92,9 +92,30 @@
 }
 
 .splitPayLabel {
+  flex: 1;
   font-size: 0.875rem;
   font-weight: 900;
   color: var(--muted);
+}
+
+/* Signo $ delante del monto. */
+.moneyInput {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+}
+
+.moneyInput input {
+  flex: 1;
+  min-width: 0;
+}
+
+.splitSummary {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
 }
 
 .slotButton {
