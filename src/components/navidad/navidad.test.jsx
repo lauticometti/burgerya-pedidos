@@ -25,8 +25,8 @@ describe("tema navideño", () => {
     expect(f("2026-12-21")).toBe("lights sides titles");
     expect(f("2026-12-22")).toBe("lights sides titles cards");
     expect(f("2026-12-23")).toBe("lights sides titles cards extra");
-    expect(f("2026-12-24")).toBe("lights sides titles cards extra final snow");
-    expect(f("2026-12-25")).toBe("lights sides titles cards extra final snow");
+    expect(f("2026-12-24")).toBe("lights sides titles cards extra final");
+    expect(f("2026-12-25")).toBe("lights sides titles cards extra final");
     expect(f("2026-12-26")).toBe("ny lights");
     expect(f("2026-12-27")).toBe("ny lights sides");
     expect(f("2026-12-28")).toBe("ny lights sides cards");
@@ -179,11 +179,11 @@ describe("deco en toda la web", () => {
     expect(readFileSync("src/pages/Menu/Menu.jsx", "utf8")).toContain("<NavidadLights hanging />");
   });
 
-  it("nieve solo el 24 y 25; papel picado desde el 31; quietos si no hay animación", () => {
+  it("sin nieve; papel picado desde el 31; no se muestra si no hay animación", () => {
     const fx = readFileSync("src/components/navidad/NavidadEffects.jsx", "utf8");
     expect(fx).toContain('f.has("snow") || f.has("confetti")');
     const snow = readFileSync("src/components/navidad/NavidadSnow.module.css", "utf8");
-    expect(snow).toContain(":global(html[data-navidad-lite]) .flake");
+    expect(snow).toContain(":global(html[data-navidad-lite]) .snow");
   });
 
   it("el papel picado no se puede tocar y queda bajo 'ver pedido'", () => {

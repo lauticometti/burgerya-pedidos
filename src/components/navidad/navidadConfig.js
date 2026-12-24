@@ -14,7 +14,6 @@ export const NAVIDAD_ENDS = "2027-01-07"; // ese día ya no se ve
 //   cards    separadores de colores, bolas colgando, combos con borde a rayas, recomendada destacada
 //   extra    fondo con estrellitas, cinta que corre arriba, cierre grande (árbol o fuegos artificiales)
 //   final    doble guirnalda y cierre de noche (verde en Navidad, negro en Año Nuevo)
-//   snow     nieve que cae (24 y 25)
 //   confetti papel picado dorado (desde el 31)
 //   ny       modo Año Nuevo: todo pasa a dorado y plata
 // Además, arriba del menú: el 24 cartel de nochebuena con cuenta regresiva y
@@ -28,7 +27,7 @@ export const NAVIDAD_CALENDAR = [
   ["2026-12-21", ["lights", "sides", "titles"]],
   ["2026-12-22", ["lights", "sides", "titles", "cards"]],
   ["2026-12-23", XMAS],
-  ["2026-12-24", [...XMAS, "final", "snow"]],
+  ["2026-12-24", [...XMAS, "final"]],
   ["2026-12-26", ["ny", "lights"]],
   ["2026-12-27", ["ny", "lights", "sides"]],
   ["2026-12-28", ["ny", "lights", "sides", "cards"]],

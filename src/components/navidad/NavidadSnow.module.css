@@ -48,12 +48,11 @@
   100% { transform: translate3d(0, 110vh, 0) rotate(520deg); }
 }
 
-/* Sin animación (reducir movimiento o celu viejo): copos quietos. */
+/* Sin animación (reducir movimiento o celu viejo): no se muestra nada; quietos parecían un error. */
 @media (prefers-reduced-motion: reduce) {
-  .flake { top: var(--y); animation: none; }
+  .snow { display: none; }
 }
 
-:global(html[data-navidad-lite]) .flake {
-  top: var(--y);
-  animation: none;
+:global(html[data-navidad-lite]) .snow {
+  display: none;
 }
