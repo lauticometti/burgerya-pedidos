@@ -26,7 +26,7 @@
 
 .greeting {
   margin: 0 0 0.9rem;
-  font-size: clamp(2.6rem, 15vw, 3.6rem);
+  font-size: clamp(2rem, 12vw, 3.6rem);
   font-weight: 900;
   letter-spacing: var(--tracking-tight);
   line-height: 0.95;
@@ -86,7 +86,7 @@
 }
 
 .final .greeting {
-  font-size: clamp(3rem, 17vw, 4.4rem);
+  font-size: clamp(2rem, 12vw, 4.4rem);
 }
 
 .final .closed { color: #ff8a8f; }
