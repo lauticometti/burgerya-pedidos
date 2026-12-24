@@ -26,3 +26,8 @@
 @media (prefers-reduced-motion: reduce) {
   .side { animation: none; }
 }
+
+/* Celus viejos: quieto (ver isLowEndDevice en navidadConfig.js). */
+:global(html[data-navidad-lite]) .side {
+  animation: none;
+}

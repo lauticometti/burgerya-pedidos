@@ -10,7 +10,7 @@ const SECTIONS = [
 
 export default function SectionNav({ active, onSelect }) {
   return (
-    <nav className={`${styles.nav}${hasNavidad("snow") ? ` ${styles.candy}` : ""}`} aria-label="Navegacion por secciones">
+    <nav className={`${styles.nav}${hasNavidad("sides") ? ` ${styles.candy}` : ""}`} aria-label="Navegacion por secciones">
       {SECTIONS.map(({ id, label }) => (
         <button
           key={id}

@@ -1,0 +1,57 @@
+/* Colores de D BARDO: carmesí, negro y blanco. */
+.page {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  min-height: 100svh;
+  padding: 2rem 1.25rem;
+  background: #101010;
+  color: #fff;
+  text-align: center;
+}
+
+.brand {
+  margin: 0;
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: 1.5rem;
+}
+
+.dot { color: #c8102e; }
+
+.closed {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.75;
+  text-transform: lowercase;
+}
+
+.title {
+  margin: 0;
+  max-width: 20rem;
+  font-size: clamp(2.4rem, 13vw, 3.6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tight);
+  text-transform: lowercase;
+}
+
+.button {
+  margin-top: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: #c8102e;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.note {
+  margin: 0.4rem 0 0;
+  max-width: 19rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.7;
+}

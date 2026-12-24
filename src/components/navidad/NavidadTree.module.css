@@ -53,3 +53,9 @@
   .light,
   .star { animation: none; }
 }
+
+/* Celus viejos: quieto (ver isLowEndDevice en navidadConfig.js). */
+:global(html[data-navidad-lite]) .light,
+:global(html[data-navidad-lite]) .star {
+  animation: none;
+}

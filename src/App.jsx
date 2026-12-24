@@ -22,6 +22,8 @@ import {
   CHEESEBURGER_DAY_DATE,
 } from "./pages/CheeseburgerDay/cheeseburgerDayConfig";
 import { SOLD_OUT_ENABLED } from "./pages/SoldOut/soldOutConfig";
+import DbardoNight from "./components/navidad/DbardoNight";
+import useDbardoNight from "./components/navidad/useDbardoNight";
 
 // Carrito, envíos y /trabajo se bajan aparte para que el menú cargue antes.
 // El carrito y envíos se bajan solos apenas el menú termina de cargar.
@@ -324,8 +326,11 @@ export default function App() {
   // Stock del OS: cuando llega, se vuelve a dibujar (ver utils/osStoreState.js).
   useStoreStateVersion();
   const { pathname } = useLocation();
+  const dbardoNight = useDbardoNight();
   // Búsqueda de planchero: se ve aunque el local esté cerrado o sold out, y sin carrito ni botón de WhatsApp.
   if (/^\/trabajo\/?$/.test(pathname)) return <Trabajo />;
+  // 24 y 31 de 20 a 00: la web manda a D BARDO (ver navidad/navidadConfig.js).
+  if (dbardoNight) return <DbardoNight />;
   // Sold out: tapa toda la web con el aviso.
   // Para desactivar: SOLD_OUT_ENABLED = false en pages/SoldOut/soldOutConfig.js.
   if (SOLD_OUT_ENABLED) {
