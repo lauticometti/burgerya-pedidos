@@ -1,5 +1,6 @@
 import Card from "../ui/Card";
 import { TextareaField, TextInput } from "../ui/FormFields";
+import { formatMoney } from "../../utils/formatMoney";
 import { resolveMixedPayment } from "../../utils/checkoutTotals";
 import { LATER_ORDERS_ENABLED, LATER_ORDERS_OFF_MESSAGE } from "../../utils/laterOrders";
 import styles from "./PaymentScheduleCard.module.css";
@@ -83,27 +84,40 @@ export default function PaymentScheduleCard({
         </div>
 
         {isMixed ? (
-          <div className={styles.splitPayRow}>
-            <div className={styles.splitPayField}>
-              <label className={styles.splitPayLabel}>Efectivo</label>
-              <TextInput
-                type="text"
-                inputMode="numeric"
-                placeholder="$0"
-                value={mixed.cash == null ? payCashAmount : String(mixed.cash)}
-                onChange={(e) => handleCashChange(e.target.value)}
-              />
+          <div>
+            <div className={styles.splitPayRow}>
+              <label className={styles.splitPayField}>
+                <span className={styles.splitPayLabel}>Pagás en efectivo al recibir</span>
+                <span className={styles.moneyInput}>
+                  <span aria-hidden="true">$</span>
+                  <TextInput
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="0"
+                    value={mixed.cash == null ? payCashAmount : String(mixed.cash)}
+                    onChange={(e) => handleCashChange(e.target.value)}
+                  />
+                </span>
+              </label>
+              <label className={styles.splitPayField}>
+                <span className={styles.splitPayLabel}>Transferís ahora</span>
+                <span className={styles.moneyInput}>
+                  <span aria-hidden="true">$</span>
+                  <TextInput
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="0"
+                    value={mixed.transfer == null ? "" : String(mixed.transfer)}
+                    onChange={(e) => handleTransferChange(e.target.value)}
+                  />
+                </span>
+              </label>
             </div>
-            <div className={styles.splitPayField}>
-              <label className={styles.splitPayLabel}>Transferencia</label>
-              <TextInput
-                type="text"
-                inputMode="numeric"
-                placeholder="$0"
-                value={mixed.transfer == null ? "" : String(mixed.transfer)}
-                onChange={(e) => handleTransferChange(e.target.value)}
-              />
-            </div>
+            {mixed.valid ? (
+              <p className={styles.splitSummary} aria-live="polite">
+                Transferís {formatMoney(mixed.transfer)} ahora y pagás {formatMoney(mixed.cash)} en efectivo
+              </p>
+            ) : null}
           </div>
         ) : null}
 

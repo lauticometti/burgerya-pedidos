@@ -4,12 +4,13 @@ import { readCurrentOrder } from "../../utils/currentOrder";
 import { trackingUrl } from "../../utils/osCheckout";
 import { chromeIntentUrl, isAndroid, isInAppBrowser, NO_JUMP_PARAM, safariUrl } from "../../utils/inAppBrowser";
 import styles from "./TopNotices.module.css";
+import InstallBanner from "./InstallBanner";
 
 const JUMP_KEY = "burgerya:salto-navegador";
 
 // Avisos arriba de la web: salir del navegador de Instagram y volver al pedido en curso.
 export default function TopNotices() {
-  useLocation(); // vuelve a leer el pedido guardado al cambiar de página
+  const { pathname } = useLocation(); // vuelve a leer el pedido guardado al cambiar de página
   const ua = navigator.userAgent;
   const inApp = isInAppBrowser(ua);
   const android = isAndroid(ua);
@@ -68,6 +69,7 @@ export default function TopNotices() {
           <b>Ver seguimiento →</b>
         </a>
       )}
+      {!inApp && pathname === "/" && <InstallBanner />}
     </>
   );
 }
