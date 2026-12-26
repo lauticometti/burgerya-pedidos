@@ -3,6 +3,8 @@ import Card from "../ui/Card";
 import { TextareaField } from "../ui/FormFields";
 import CloseButton from "../ui/CloseButton";
 import { ItemModifiersDisplay } from "./ItemModifiersList";
+import { ChangeTags } from "./CartChanges";
+import { itemChanges } from "../../utils/itemChanges";
 import BurgerNotice from "../burgers/BurgerNotice";
 import ProductName from "../ui/ProductName";
 import styles from "./CartItemCard.module.css";
@@ -202,28 +204,7 @@ export default function CartItemCard({
                 <div className={styles.promoPickName}>
                   {index + 1}. {pick.name || pick.id}
                 </div>
-                {pick.extras?.length ? (
-                  <div className={styles.metaSmall}>
-                    Agregados:{" "}
-                    {pick.extras.map((extra) => extra.name).join(joiner)}
-                  </div>
-                ) : null}
-                {pick.papas?.length ? (
-                  <div className={styles.metaSmall}>
-                    Mejorar papas:{" "}
-                    {pick.papas.map((extra) => extra.name).join(joiner)}
-                  </div>
-                ) : null}
-                {pick.note?.trim() ? (
-                  <div className={styles.metaSmall}>
-                    Aclaración: {pick.note.trim()}
-                  </div>
-                ) : null}
-                {pick.removedIngredients?.length ? (
-                  <div className={styles.metaSmall}>
-                    {pick.removedIngredients.map((rem) => `- Sin ${rem.label || rem.id}`).join(" | ")}
-                  </div>
-                ) : null}
+                <ChangeTags changes={itemChanges(pick)} />
               </div>
               <div className={styles.promoPickActions}>
                 <div className={styles.promoPickPrimary}>

@@ -6,6 +6,8 @@
 import styles from "./CartItemCard.module.css";
 import { FRIES_UPGRADE_LABELS } from "../../utils/friesUpgrade";
 import { formatExtrasNames } from "../../utils/extrasFormatting";
+import { itemChanges } from "../../utils/itemChanges";
+import { ChangeTags } from "./CartChanges";
 
 /**
  * Display removed ingredients list
@@ -72,12 +74,5 @@ export function ItemModifiersDisplay({
   note = "",
   joiner = " + ",
 }) {
-  return (
-    <>
-      <RemovedIngredientsList items={removedIngredients} />
-      <ExtrasList items={extras} joiner={joiner} />
-      <PapasList items={papas} joiner={joiner} />
-      <ItemNote text={note} />
-    </>
-  );
+  return <ChangeTags changes={itemChanges({ removedIngredients, extras, papas, note })} />;
 }

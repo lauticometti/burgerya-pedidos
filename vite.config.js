@@ -10,6 +10,15 @@ export default defineConfig(({ mode }) => {
   const ghBase = `/${repo}/`;
   const base = envBase || (env.GITHUB_ACTIONS ? ghBase : "/");
 
+  // Identifica cada publicación: la web abierta lo compara con /version.json (utils/appVersion.js).
+  const buildId = process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36);
+  const versionFile = {
+    name: "version-json",
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ v: buildId }) });
+    },
+  };
+
   return {
     // Cache de dependencias propia para el modo https: dos servidores con
     // distinta config que comparten node_modules/.vite se invalidan entre si
@@ -20,6 +29,7 @@ export default defineConfig(({ mode }) => {
     // bloquean la geolocalizacion y crypto.randomUUID en IPs de red local.
     plugins: [
       react(),
+      versionFile,
       apiDevMiddlewarePlugin(env),
       ...(mode === "lan-https" ? [basicSsl()] : []),
     ],
@@ -27,6 +37,7 @@ export default defineConfig(({ mode }) => {
     // Para el modo de prueba (src/utils/testMode.js): entorno del build en Vercel.
     define: {
       __VERCEL_ENV__: JSON.stringify(process.env.VERCEL_ENV || ""),
+      __BUILD_ID__: JSON.stringify(buildId),
     },
   };
 });
