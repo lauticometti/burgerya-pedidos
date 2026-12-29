@@ -490,7 +490,7 @@ export default function Menu() {
             }
           />
         ) : isCombo3Day(storeDateKey) ? (
-          <Combo3Banner burgersById={burgersById} />
+          <Combo3Banner burgersById={burgersById} dateKey={storeDateKey} />
         ) : isComboCompletoActive(storeParts) ? (
           <ComboCompletoBanner onAdd={(text) => toast.added(text)} />
         ) : featuredBurger ? (

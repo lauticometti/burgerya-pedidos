@@ -169,14 +169,17 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
       ) : null}
 
       {coupon?.ok && couponCode ? (
-        <div className={styles.row}>
-          <span className={styles.ok}>
-            Cupón {coupon.code} aplicado ({coupon.label})
-          </span>
-          <Button size="xs" onClick={removeCoupon}>
-            Quitar
-          </Button>
-        </div>
+        <>
+          <div className={styles.row}>
+            <span className={styles.ok}>
+              Cupón {coupon.code.toLowerCase()} aplicado ({coupon.label})
+            </span>
+            <Button size="xs" onClick={removeCoupon}>
+              Quitar
+            </Button>
+          </div>
+          {view.kind === "ok" ? <CouponPerk coupon={coupon} discountPesos={quote?.discountPesos ?? 0} /> : null}
+        </>
       ) : (
         <div className={styles.couponRow}>
           <TextInput
@@ -235,3 +238,25 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
 const normalize = (code) => String(code || "").toUpperCase().replace(/[\s_-]+/g, "");
 
 export default OsCheckoutSection;
+
+/**
+ * Mensaje para el cliente con código: que sienta que tiene algo solo para él. Si además armó la promo del día,
+ * el servidor le cobra la promo a precio normal y le aplica su % (no se suman): le mostramos que igual le conviene.
+ */
+export function CouponPerk({ coupon, discountPesos }) {
+  const swap = coupon?.promoSwap;
+  if (swap && swap.withCouponPesos < swap.withPromoPesos) {
+    return (
+      <div className={styles.perk}>
+        <b>tu {coupon.label} es solo para vos.</b> y es mejor que la promo de hoy: pagás {formatMoney(swap.withCouponPesos)} en vez de{" "}
+        {formatMoney(swap.withPromoPesos)}.
+      </div>
+    );
+  }
+  if (!(discountPesos > 0)) return null;
+  return (
+    <div className={styles.perk}>
+      <b>{coupon.label} solo para vos.</b> te ahorrás {formatMoney(discountPesos)}.
+    </div>
+  );
+}

@@ -18,7 +18,8 @@ export const ARGENTINA_ACCENT_THEME = false;
 // lunes). El mapping normal del martes (Smoklahoma) vuelve solo mañana.
 // ACTIVO 2026-12-22 (martes): sin recomendada; arriba va la promo de 3 dobles (Combo3Banner).
 export const DAILY_FEATURE_OVERRIDE_ID = "off";
-export const DAILY_FEATURE_OVERRIDE_DATE = "2026-12-22";
+// ACTIVO 2026-12-29 (martes): sin recomendada; arriba va la promo de 3 Cheese dobles.
+export const DAILY_FEATURE_OVERRIDE_DATE = "2026-12-29";
 
 // Texto del eyebrow cuando usás override manual. null = muestra "RECOMENDADA DEL <DÍA>" normal.
 // Mismo motivo que el cartel de la tele: avisa por qué cambió antes de mostrar la nueva burger.
