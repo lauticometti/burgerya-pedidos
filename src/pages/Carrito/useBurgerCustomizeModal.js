@@ -61,7 +61,16 @@ export default function useBurgerCustomizeModal({ cart, burgersById, extraItems 
     (modifiers) => {
       if (!modalItem) return;
       cart.applyBurgerLineModifiers(modalItem, scope, modifiers);
-      toast.success("Cambios aplicados.");
+      const total = modalItem.qty;
+      const size = modalItem.meta?.size;
+      const what = `${modalItem.name}${size ? ` ${size}` : ""}`;
+      const message =
+        scope === "one" && total > 1
+          ? `Cambiaste 1 de ${total} ${what}`
+          : total > 1
+            ? `Cambiaste las ${total} ${what}`
+            : `Cambiaste tu ${what}`;
+      toast.success(message, { ms: 4500 });
       closeModal();
     },
     [modalItem, scope, cart, closeModal],

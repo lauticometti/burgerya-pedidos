@@ -141,7 +141,7 @@ const OsCheckoutSection = React.forwardRef(function OsCheckoutSection(
 
   return (
     <Card className={styles.card}>
-      <div className={styles.title}>Confirmá tu pedido</div>
+      <div className={styles.title}>Tus datos</div>
       {view.kind === "ok" && quote?.discountPesos > 0 ? (
         <div className={styles.row}>
           <span>Descuento {coupon?.code}</span>

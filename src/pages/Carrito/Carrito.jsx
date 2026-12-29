@@ -58,6 +58,7 @@ import { getComboDrinksTotal, stripComboDrinks } from "../../utils/combos";
 import RegaloBanner from "../../components/promos/RegaloBanner";
 import OsCheckoutSection from "./OsCheckoutSection";
 import CartChanges from "../../components/carrito/CartChanges";
+import ConfirmOrderScreen from "../../components/carrito/ConfirmOrderScreen";
 import { reloadIfNewVersion } from "../../utils/appVersion";
 import { isOsCheckoutEnabled } from "../../utils/osCheckout";
 
@@ -324,6 +325,7 @@ export default function Carrito() {
   const osRef = React.useRef(null);
   const [osState, setOsState] = React.useState({ fallback: false, canSubmit: false, busy: false, total: null });
   const useOs = OS_CHECKOUT && step === 2 && !osState.fallback;
+  const [reviewing, setReviewing] = React.useState(false);
 
   // Revalida la campaña con la hora de este instante, justo antes de abrir
   // WhatsApp: una pestaña abierta desde antes de las 21:00 (o con un horario
@@ -757,7 +759,7 @@ export default function Carrito() {
             <Button
               variant="primary"
               disabled={!osState.canSubmit}
-              onClick={() => osRef.current?.submit()}>
+              onClick={() => setReviewing(true)}>
               {isClosed ? closedActionLabel : osState.busy ? "Registrando…" : "Confirmar pedido"}
             </Button>
           </div>
@@ -815,6 +817,17 @@ export default function Carrito() {
           </div>
         )}
       </StickyBar>
+
+      <ConfirmOrderScreen
+        open={reviewing && useOs}
+        items={cart.items}
+        total={osState.total ?? grandTotal}
+        onConfirm={() => {
+          setReviewing(false);
+          osRef.current?.submit();
+        }}
+        onClose={() => setReviewing(false)}
+      />
 
       <PromoPickModifiersModal
         open={modifyOpen}

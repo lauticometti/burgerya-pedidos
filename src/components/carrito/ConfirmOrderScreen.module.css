@@ -1,0 +1,76 @@
+/* Pantalla completa: un solo paso a la vista. */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 520px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  background: var(--soft);
+  font-size: 1.1rem;
+  text-transform: lowercase;
+}
+
+.qty {
+  font-weight: 900;
+}
+
+.picks {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.actions {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.actions button {
+  width: 100%;
+  min-height: 52px;
+}

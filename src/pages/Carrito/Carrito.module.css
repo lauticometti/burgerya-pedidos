@@ -71,14 +71,13 @@
   display: block;
 }
 
-/* Sin línea negra entre ítems: a lo sumo una gris de 1px. */
+/* Cada producto en su caja gris: que se vea que es el carrito. */
 .groupItems > div {
-  border-top: 0;
-  padding: 0.9rem 0;
-}
-
-.groupItems > div + div {
-  border-top: 1px solid var(--hair);
+  margin-top: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  background: var(--soft);
 }
 
 .addRow {
