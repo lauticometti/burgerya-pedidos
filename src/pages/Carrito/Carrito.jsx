@@ -57,6 +57,8 @@ import { getRegaloCartDiscount } from "../../utils/cartLineTotals";
 import { getComboDrinksTotal, stripComboDrinks } from "../../utils/combos";
 import RegaloBanner from "../../components/promos/RegaloBanner";
 import OsCheckoutSection from "./OsCheckoutSection";
+import CartChanges from "../../components/carrito/CartChanges";
+import { reloadIfNewVersion } from "../../utils/appVersion";
 import { isOsCheckoutEnabled } from "../../utils/osCheckout";
 
 // Oculta temporalmente el banner de upsell de bebida en el carrito (queda
@@ -115,6 +117,11 @@ export default function Carrito() {
         metaRobots.setAttribute("content", "index, follow");
       }
     };
+  }, []);
+
+  // Web abierta desde antes de una publicación: al entrar al carrito se recarga sola (el carrito queda guardado).
+  React.useEffect(() => {
+    reloadIfNewVersion();
   }, []);
 
   const [step, setStep] = React.useState(1); // 1: Chequear pedido, 2: Datos y pago
@@ -467,6 +474,8 @@ export default function Carrito() {
           2. entrega y pago
         </Button>
       </div>
+
+      <CartChanges items={cart.items} detailed={step === 2} />
 
       {step === 1 ? (
         <>
