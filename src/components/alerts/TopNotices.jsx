@@ -7,6 +7,17 @@ import styles from "./TopNotices.module.css";
 import InstallBanner from "./InstallBanner";
 
 const JUMP_KEY = "burgerya:salto-navegador";
+const HIDE_KEY = "burgerya:aviso-instagram-oculto";
+// Si a este tiempo la página sigue a la vista, el salto no funcionó.
+const JUMP_CHECK_MS = 1500;
+
+const readHidden = () => {
+  try {
+    return window.sessionStorage.getItem(HIDE_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 // Avisos arriba de la web: salir del navegador de Instagram y volver al pedido en curso.
 export default function TopNotices() {
@@ -14,7 +25,9 @@ export default function TopNotices() {
   const ua = navigator.userAgent;
   const inApp = isInAppBrowser(ua);
   const android = isAndroid(ua);
-  const [dismissed, setDismissed] = useState(false);
+  const browser = android ? "Chrome" : "Safari";
+  const [hidden, setHidden] = useState(readHidden);
+  const [showHelp, setShowHelp] = useState(false);
   const [copied, setCopied] = useState(false);
   const order = readCurrentOrder();
 
@@ -31,8 +44,26 @@ export default function TopNotices() {
     window.location.href = chromeIntentUrl(window.location.href);
   }, [inApp, android]);
 
+  const hide = () => {
+    setHidden(true);
+    try {
+      window.sessionStorage.setItem(HIDE_KEY, "1");
+    } catch {
+      // sin storage se oculta solo hasta recargar
+    }
+  };
+
+  // Intenta abrir el navegador; si Instagram lo frena, muestra cómo hacerlo a mano.
+  const openBrowser = () => {
+    const href = window.location.href;
+    window.location.href = android ? chromeIntentUrl(href) : safariUrl(href);
+    window.setTimeout(() => {
+      if (document.visibilityState === "visible") setShowHelp(true);
+    }, JUMP_CHECK_MS);
+  };
+
   const copy = async () => {
-    const link = window.location.origin + "/";
+    const link = window.location.href;
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -43,24 +74,29 @@ export default function TopNotices() {
 
   return (
     <>
-      {inApp && !dismissed && (
-        <section className={styles.notice} role="alert">
-          <b>Estás dentro de Instagram</b>
-          <p>
-            Si salís de acá podés perder tu pedido. Abrilo en {android ? "Chrome" : "Safari"}
-            {android ? "" : ": tocá ··· arriba a la derecha y elegí “Abrir en navegador externo”"}.
-          </p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href={android ? chromeIntentUrl(window.location.href) : safariUrl(window.location.href)}>
-              Abrir en {android ? "Chrome" : "Safari"}
-            </a>
-            <button type="button" onClick={copy}>
-              {copied ? "Link copiado" : "Copiar link"}
+      {inApp && !hidden && (
+        <section className={styles.strip} aria-label="Estás dentro de Instagram">
+          <div className={styles.row}>
+            <span className={styles.text}>Estás en Instagram</span>
+            <button type="button" className={styles.open} onClick={openBrowser}>
+              Abrir en {browser}
             </button>
-            <button type="button" onClick={() => setDismissed(true)}>
-              Seguir acá
+            <button type="button" className={styles.close} onClick={hide} aria-label="Cerrar aviso">
+              ×
             </button>
           </div>
+          {showHelp && (
+            <div className={styles.help}>
+              <span>
+                {android
+                  ? "Tocá ⋮ arriba a la derecha y elegí “Abrir en Chrome”."
+                  : "Tocá ··· arriba a la derecha y elegí “Abrir en navegador externo”."}
+              </span>
+              <button type="button" onClick={copy}>
+                {copied ? "Copiado" : "Copiar link"}
+              </button>
+            </div>
+          )}
         </section>
       )}
       {order && (
